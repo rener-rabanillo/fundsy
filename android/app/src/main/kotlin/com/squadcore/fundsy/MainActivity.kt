@@ -1,5 +1,6 @@
 package com.squadcore.fundsy
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// A FragmentActivity, which local_auth's biometric prompt needs.
+class MainActivity : FlutterFragmentActivity()
