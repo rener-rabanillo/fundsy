@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reusable category card widget used across different tabs
 /// (Incomes, Expenses, Goals, Payables, Receivables) in the Fundsy app.

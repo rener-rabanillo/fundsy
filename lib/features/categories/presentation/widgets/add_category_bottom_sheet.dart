@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A bottom sheet widget that allows users to add a new category with dynamic input fields
 /// based on the selected category type (Income, Expense, Goal, Payable, Receivable).
