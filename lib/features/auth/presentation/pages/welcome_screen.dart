@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'signup_screen.dart';
-import 'login_screen.dart';
+
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/app/navigation/main_app_navigator.dart';
 
@@ -32,12 +33,7 @@ class WelcomeScreen extends StatelessWidget {
                   child: Text(
                     'LOGO PLACEHOLDER',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 11,
-                      letterSpacing: 1,
-                    ),
+                    style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
                   ),
                 ),
               ),
@@ -47,21 +43,13 @@ class WelcomeScreen extends StatelessWidget {
               const Text(
                 'Take control of your\nfinancial health.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                  height: 1.2,
-                ),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.primary, height: 1.2),
               ),
               const SizedBox(height: 12),
               const Text(
                 'Manage your personal finances easily, securely, and smartly.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey,
-                ),
+                style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
               const Spacer(),
 
@@ -72,24 +60,15 @@ class WelcomeScreen extends StatelessWidget {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
                   ),
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const SignupScreen()),
-                    );
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => const SignupScreen()));
                   },
                   child: const Text(
                     'Get started',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                 ),
               ),
@@ -101,9 +80,7 @@ class WelcomeScreen extends StatelessWidget {
                 height: 52,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     side: const BorderSide(color: AppColors.primary, width: 1.5),
                     backgroundColor: Colors.white,
                   ),
@@ -118,14 +95,8 @@ class WelcomeScreen extends StatelessWidget {
                         duration: const Duration(seconds: 2),
                         backgroundColor: AppColors.primary,
                         behavior: SnackBarBehavior.floating,
-                        margin: EdgeInsets.only(
-                          bottom: MediaQuery.of(context).size.height - 180,
-                          left: 16,
-                          right: 16,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                        margin: EdgeInsets.only(bottom: MediaQuery.of(context).size.height - 180, left: 16, right: 16),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                     );
 
@@ -135,18 +106,14 @@ class WelcomeScreen extends StatelessWidget {
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(builder: (context) => const MainAppNavigator()),
-                              (route) => false,
+                          (route) => false,
                         );
                       }
                     });
                   },
                   child: const Text(
                     'Continue as guest',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                 ),
               ),

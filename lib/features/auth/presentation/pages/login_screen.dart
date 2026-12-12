@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'signup_screen.dart';
 import '../validators/auth_validators.dart';
+
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/app/navigation/main_app_navigator.dart';
 
@@ -35,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => const MainAppNavigator()),
-          (route) => false,
+      (route) => false,
     );
   }
 
@@ -72,12 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Text(
                       'LOGO PLACEHOLDER',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 10,
-                        letterSpacing: 1,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 1),
                     ),
                   ),
                 ),
@@ -86,20 +83,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 // Header Title with AppColors.primary Brand Color
                 const Text(
                   'Welcome back!',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.primary),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'Log in to your account',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
-                  ),
-                ),
+                const Text('Log in to your account', style: TextStyle(fontSize: 14, color: Colors.grey)),
                 const SizedBox(height: 28),
 
                 // Email Input Field
@@ -152,10 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     labelStyle: TextStyle(color: Colors.grey.shade600),
                     prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
+                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
                       onPressed: () {
                         setState(() {
                           _obscurePassword = !_obscurePassword;
@@ -210,19 +194,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       elevation: 0,
                     ),
                     onPressed: _handleLogin,
                     child: const Text(
                       'Log in',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                   ),
                 ),
@@ -234,10 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Expanded(child: Divider(color: Colors.grey.shade300)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Text(
-                        'Or',
-                        style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
-                      ),
+                      child: Text('Or', style: TextStyle(color: Colors.grey.shade500, fontSize: 14)),
                     ),
                     Expanded(child: Divider(color: Colors.grey.shade300)),
                   ],
@@ -248,9 +223,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 52),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     side: BorderSide(color: Colors.grey.shade300),
                     backgroundColor: Colors.white,
                   ),
@@ -260,7 +233,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(builder: (context) => const MainAppNavigator()),
-                          (route) => false,
+                      (route) => false,
                     );
                   },
                   child: Row(
@@ -279,11 +252,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(width: 12),
                       const Text(
                         'Continue with Google',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                        ),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
                       ),
                     ],
                   ),
@@ -294,10 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
-                      "Don't have an account? ",
-                      style: TextStyle(color: Colors.grey),
-                    ),
+                    const Text("Don't have an account? ", style: TextStyle(color: Colors.grey)),
                     GestureDetector(
                       onTap: () {
                         Navigator.pushReplacement(
@@ -307,10 +273,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                       child: const Text(
                         'Sign up',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
                       ),
                     ),
                   ],

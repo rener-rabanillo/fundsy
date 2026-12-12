@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/app/navigation/main_app_navigator.dart';
@@ -53,7 +53,7 @@ class _OtpScreenState extends State<OtpScreen> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => const MainAppNavigator()),
-          (route) => false,
+      (route) => false,
     );
   }
 
@@ -98,12 +98,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   child: Text(
                     'LOGO PLACEHOLDER',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 11,
-                      letterSpacing: 1,
-                    ),
+                    style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
                   ),
                 ),
               ),
@@ -112,19 +107,12 @@ class _OtpScreenState extends State<OtpScreen> {
               // Title Header
               const Text(
                 'Enter Verification Code',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary),
               ),
               const SizedBox(height: 8),
               const Text(
                 'We have sent a 6-digit verification code to your email address. Please enter it below.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey,
-                ),
+                style: TextStyle(fontSize: 14, color: Colors.grey),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 32),
@@ -146,11 +134,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly, // Blocks letters and special characters
                 ],
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 8,
-                ),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, letterSpacing: 8),
                 textAlign: TextAlign.center,
                 decoration: InputDecoration(
                   counterText: '',
@@ -173,10 +157,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide(
-                      color: _hasError ? Colors.redAccent : AppColors.primary,
-                      width: 2.0,
-                    ),
+                    borderSide: BorderSide(color: _hasError ? Colors.redAccent : AppColors.primary, width: 2.0),
                   ),
                 ),
               ),
@@ -190,11 +171,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     padding: const EdgeInsets.only(left: 4.0),
                     child: Text(
                       _errorMessage,
-                      style: const TextStyle(
-                        color: Colors.redAccent,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: const TextStyle(color: Colors.redAccent, fontSize: 13, fontWeight: FontWeight.w500),
                     ),
                   ),
                 ),
@@ -209,19 +186,13 @@ class _OtpScreenState extends State<OtpScreen> {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _hasError ? Colors.redAccent : AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
                   ),
                   onPressed: _verifyOtp, // Calls our validation function
                   child: const Text(
                     'Verify Code',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                 ),
               ),
@@ -240,19 +211,12 @@ class _OtpScreenState extends State<OtpScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          "Didn't receive the code? ",
-                          style: TextStyle(color: Colors.grey, fontSize: 13),
-                        ),
+                        const Text("Didn't receive the code? ", style: TextStyle(color: Colors.grey, fontSize: 13)),
                         GestureDetector(
                           onTap: _resendCode, // Triggers inline resend message
                           child: const Text(
                             'Resend',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF8BC34A),
-                              fontSize: 14,
-                            ),
+                            style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF8BC34A), fontSize: 14),
                           ),
                         ),
                       ],
@@ -264,11 +228,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     const SizedBox(height: 8),
                     Text(
                       _resendMessage,
-                      style: const TextStyle(
-                        color: Color(0xFF8BC34A),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: const TextStyle(color: Color(0xFF8BC34A), fontSize: 13, fontWeight: FontWeight.w500),
                       textAlign: TextAlign.center,
                     ),
                   ],

@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'login_screen.dart';
 import 'otp_screen.dart';
 import '../validators/auth_validators.dart';
+
 import 'package:fundsy/app/themes/app_colors.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -36,10 +38,7 @@ class _SignupScreenState extends State<SignupScreen> {
     // Stop navigation if any registration field fails validation
     if (!_formKey.currentState!.validate()) return;
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const OtpScreen()),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (context) => const OtpScreen()));
   }
 
   @override
@@ -75,12 +74,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: Text(
                       'LOGO PLACEHOLDER',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 10,
-                        letterSpacing: 1,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 1),
                     ),
                   ),
                 ),
@@ -89,19 +83,12 @@ class _SignupScreenState extends State<SignupScreen> {
                 // Header Title with AppColors.primary Brand Color
                 const Text(
                   'Get started for free!',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.primary),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Sign up to create your financial account',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
                 const SizedBox(height: 20),
 
@@ -190,10 +177,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     labelStyle: TextStyle(color: Colors.grey.shade600),
                     prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
+                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
                       onPressed: () {
                         setState(() {
                           _obscurePassword = !_obscurePassword;
@@ -232,20 +216,14 @@ class _SignupScreenState extends State<SignupScreen> {
                   obscureText: _obscureConfirmPassword,
                   textInputAction: TextInputAction.done,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) => AuthValidators.validateConfirmPassword(
-                    value,
-                    _passwordController.text,
-                  ),
+                  validator: (value) => AuthValidators.validateConfirmPassword(value, _passwordController.text),
                   onFieldSubmitted: (_) => _handleSignUp(),
                   decoration: InputDecoration(
                     labelText: 'Confirm Password',
                     labelStyle: TextStyle(color: Colors.grey.shade600),
                     prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
+                      icon: Icon(_obscureConfirmPassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
                       onPressed: () {
                         setState(() {
                           _obscureConfirmPassword = !_obscureConfirmPassword;
@@ -286,10 +264,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     children: [
                       TextSpan(
                         text: 'Terms of Service',
-                        style: TextStyle(
-                          color: Colors.red,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -304,19 +279,13 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF8BC34A), // Accent Green
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       elevation: 0,
                     ),
                     onPressed: _handleSignUp,
                     child: const Text(
                       'Sign up',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                   ),
                 ),
@@ -328,10 +297,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     Expanded(child: Divider(color: Colors.grey.shade300)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                      child: Text(
-                        'Or',
-                        style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
-                      ),
+                      child: Text('Or', style: TextStyle(color: Colors.grey.shade500, fontSize: 13)),
                     ),
                     Expanded(child: Divider(color: Colors.grey.shade300)),
                   ],
@@ -342,17 +308,12 @@ class _SignupScreenState extends State<SignupScreen> {
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     side: BorderSide(color: Colors.grey.shade300),
                     backgroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const OtpScreen()),
-                    );
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => const OtpScreen()));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -370,11 +331,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       const SizedBox(width: 12),
                       const Text(
                         'Continue with Google',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                        ),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
                       ),
                     ],
                   ),
@@ -385,10 +342,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
-                      "Already have an account? ",
-                      style: TextStyle(color: Colors.grey, fontSize: 13),
-                    ),
+                    const Text("Already have an account? ", style: TextStyle(color: Colors.grey, fontSize: 13)),
                     GestureDetector(
                       onTap: () {
                         Navigator.pushReplacement(
@@ -398,11 +352,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       child: const Text(
                         'Log in',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                          fontSize: 13,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 13),
                       ),
                     ),
                   ],
