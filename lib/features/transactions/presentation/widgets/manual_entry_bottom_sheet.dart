@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A bottom sheet widget that allows users to manually add Inflow, Outflow, or Transfer transactions.
 class ManualEntryBottomSheet extends StatefulWidget {
@@ -38,12 +38,7 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
         color: colorScheme.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28.0)),
       ),
-      padding: EdgeInsets.only(
-        left: 20,
-        right: 20,
-        top: 20,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-      ),
+      padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: MediaQuery.of(context).viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -104,7 +99,10 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
             const SizedBox(height: 20),
 
             // Payee Field (Optional)
-            const Text('Payee (optional)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+            const Text(
+              'Payee (optional)',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+            ),
             const SizedBox(height: 6),
             TextField(
               controller: _payeeController,
@@ -113,15 +111,24 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
                 hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
                 filled: true,
                 fillColor: Colors.grey.shade50,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
             const SizedBox(height: 16),
 
             // Amount Field
-            const Text('Amount', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+            const Text(
+              'Amount',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+            ),
             const SizedBox(height: 6),
             TextField(
               controller: _amountController,
@@ -131,8 +138,14 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
                 hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
                 filled: true,
                 fillColor: Colors.grey.shade50,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
@@ -141,31 +154,54 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
             // Conditional Account / Transfer fields based on selected tab
             if (_selectedTabIndex == 2) ...[
               // Source Account for Transfer
-              const Text('Source Account', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+              const Text(
+                'Source Account',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+              ),
               const SizedBox(height: 6),
               _buildDropdownField('Select account', _selectedAccount, (val) => setState(() => _selectedAccount = val)),
               const SizedBox(height: 16),
 
               // Destination Account for Transfer
-              const Text('Destination Account', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+              const Text(
+                'Destination Account',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+              ),
               const SizedBox(height: 6),
-              _buildDropdownField('Select destination', _selectedDestinationAccount, (val) => setState(() => _selectedDestinationAccount = val)),
+              _buildDropdownField(
+                'Select destination',
+                _selectedDestinationAccount,
+                (val) => setState(() => _selectedDestinationAccount = val),
+              ),
             ] else ...[
               // Single Account for Inflow/Outflow
-              const Text('Account', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+              const Text(
+                'Account',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+              ),
               const SizedBox(height: 6),
               _buildDropdownField('Select account', _selectedAccount, (val) => setState(() => _selectedAccount = val)),
               const SizedBox(height: 16),
 
               // Category (Optional) for Inflow/Outflow
-              const Text('Category (optional)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+              const Text(
+                'Category (optional)',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+              ),
               const SizedBox(height: 6),
-              _buildDropdownField('Select category', _selectedCategory, (val) => setState(() => _selectedCategory = val)),
+              _buildDropdownField(
+                'Select category',
+                _selectedCategory,
+                (val) => setState(() => _selectedCategory = val),
+              ),
             ],
             const SizedBox(height: 16),
 
             // Notes Field
-            const Text('Notes', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C))),
+            const Text(
+              'Notes',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1A0B8C)),
+            ),
             const SizedBox(height: 6),
             TextField(
               controller: _notesController,
@@ -175,8 +211,14 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
                 hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
                 filled: true,
                 fillColor: Colors.grey.shade50,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: Colors.grey.shade200)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
@@ -193,7 +235,10 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       side: const BorderSide(color: Color(0xFF1A0B8C)),
                     ),
-                    child: const Text('Cancel', style: TextStyle(color: Color(0xFF1A0B8C), fontWeight: FontWeight.bold)),
+                    child: const Text(
+                      'Cancel',
+                      style: TextStyle(color: Color(0xFF1A0B8C), fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -201,9 +246,8 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
                   child: ElevatedButton(
                     onPressed: () {
                       Navigator.pop(context);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Transaction Added Successfully!')),
-                      );
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(const SnackBar(content: Text('Transaction Added Successfully!')));
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF1A0B8C),
@@ -234,10 +278,7 @@ class _ManualEntryBottomSheetState extends State<ManualEntryBottomSheet> {
         decoration: BoxDecoration(
           color: isSelected ? activeColor.withValues(alpha: 0.1) : Colors.grey.shade50,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected ? activeColor : Colors.grey.shade200,
-            width: isSelected ? 1.5 : 1,
-          ),
+          border: Border.all(color: isSelected ? activeColor : Colors.grey.shade200, width: isSelected ? 1.5 : 1),
         ),
         child: Text(
           title,
