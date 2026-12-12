@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/app/themes/app_typography.dart';
 
@@ -16,6 +16,7 @@ abstract final class AppComponents {
       color: AppColors.onSurface,
     ),
     titleTextStyle: AppTypography.typography.titleMedium!.copyWith(
+      fontWeight: FontWeight.w700,
       color: AppColors.onSurface,
     ),
   );
@@ -29,35 +30,39 @@ abstract final class AppComponents {
       color: AppColors.onDarkSurface,
     ),
     titleTextStyle: AppTypography.typography.titleMedium!.copyWith(
+      fontWeight: FontWeight.w700,
       color: AppColors.onDarkSurface,
     ),
   );
   //
   // Navigation Bar Light Theme
   //
+  // A very light blue indicator behind the light blue selected icon; the
+  // selected label is the darker brand blue so it stays readable.
+  //
   static final navigationBarThemeData = NavigationBarThemeData(
     backgroundColor: AppColors.scaffoldBackground,
     elevation: 0.0,
-    indicatorColor: AppColors.primary,
+    indicatorColor: AppColors.primaryLight,
     indicatorShape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(24.0),
     ),
     labelTextStyle: WidgetStateTextStyle.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
-        return AppTypography.typography.labelSmall!.copyWith(
-          fontWeight: FontWeight.w500,
-          color: AppColors.primary,
+        return AppTypography.typography.labelLarge!.copyWith(
+          fontWeight: FontWeight.w300,
+          color: AppColors.primaryDark,
         );
       }
-      return AppTypography.typography.labelSmall!.copyWith(
-        fontWeight: FontWeight.w400,
+      return AppTypography.typography.labelLarge!.copyWith(
+        fontWeight: FontWeight.w300,
         color: AppColors.onSurfaceVariant,
       );
     }),
     iconTheme: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
         return IconThemeData(
-          color: AppColors.onPrimary,
+          color: AppColors.primary,
         );
       }
       return IconThemeData(
@@ -69,25 +74,28 @@ abstract final class AppComponents {
   //
   // Navigation Bar Dark Theme
   //
+  // A dark blue tint indicator behind the light blue icon and label (the
+  // light blue reads well on the dark background).
+  //
   static final darkNavigationBarThemeData = navigationBarThemeData.copyWith(
     backgroundColor: AppColors.darkScaffoldBackground,
-    indicatorColor: AppColors.onDarkSurface,
+    indicatorColor: AppColors.primary.withValues(alpha: 0.2),
     labelTextStyle: WidgetStateTextStyle.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
-        return AppTypography.typography.labelSmall!.copyWith(
-          fontWeight: FontWeight.w500,
-          color: AppColors.onDarkSurface,
+        return AppTypography.typography.labelLarge!.copyWith(
+          fontWeight: FontWeight.w300,
+          color: AppColors.primary,
         );
       }
-      return AppTypography.typography.labelSmall!.copyWith(
-        fontWeight: FontWeight.w400,
+      return AppTypography.typography.labelLarge!.copyWith(
+        fontWeight: FontWeight.w300,
         color: AppColors.onDarkSurfaceVariant,
       );
     }),
     iconTheme: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
         return IconThemeData(
-          color: AppColors.darkScaffoldBackground,
+          color: AppColors.primary,
         );
       }
       return IconThemeData(
@@ -108,8 +116,8 @@ abstract final class AppComponents {
   // Floating Action Button Dark Theme
   //
   static final darkFloatingActionButtonThemeData = floatingActionButtonThemeData.copyWith(
-    backgroundColor: AppColors.onDarkSurface,
-    foregroundColor: AppColors.darkScaffoldBackground,
+    backgroundColor: AppColors.primary,
+    foregroundColor: AppColors.onPrimary,
   );
   //
   // Icon Light Theme
