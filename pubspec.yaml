@@ -9,57 +9,86 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^2.0.0
-  decimal: ^3.2.6
   fl_chart: ^1.2.0
-  flutter_local_notifications: ^22.3.2
+  flutter_local_notifications: ^23.0.4
   flutter_timezone: ^5.1.1
+  google_mlkit_text_recognition: ^1.0.3
+  image_picker: ^1.1.2
   material_symbols_icons: ^4.2960.0
   path: ^1.9.1
   provider: ^6.1.5+1
   shared_preferences: ^2.5.6
+  speech_to_text: ^7.5.0
   sqflite: ^2.4.4+2
   timezone: ^0.11.2
-
-  # Added dependencies for OCR, Camera, and Voice Recognition features
-  image_picker: ^1.1.2
-  google_mlkit_text_recognition: ^0.14.0
-  speech_to_text: ^7.5.0
+  material_ui: ^1.12.0
+  camera: ^0.12.2
+  crypto: ^3.0.8
+  csv: ^8.0.0
+  dio: ^5.11.1
+  file_picker: ^13.4.1
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  go_router: ^18.1.5
+  intl: ^0.20.3
+  local_auth: ^3.0.2
+  path_provider: ^2.1.6
+  uuid: ^4.6.0
+  money2: ^6.3.1
+  flutter_svg: ^2.5.1
+  flutter_colorpicker: ^1.1.0
+  workmanager: ^0.10.10
+  connectivity_plus: ^7.3.2
+  internet_connection_checker_plus: ^3.1.3
+  # Pinned below 2.7: later versions compile a C library during every build,
+  # which makes `flutter test` need Visual Studio's C++ tools on Windows, and
+  # 3.x needs Dart 3.14.
+  pdfrx: '>=2.6.6 <2.7.0'
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
 
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - assets/images/
-
+    - assets/icons/
   fonts:
     - family: Poppins
       fonts:
-        - asset: assets/fonts/Poppins-Light.ttf
+        - asset: assets/fonts/Poppins/Poppins-Light.ttf
           style: normal
           weight: 300
-        - asset: assets/fonts/Poppins-LightItalic.ttf
+        - asset: assets/fonts/Poppins/Poppins-LightItalic.ttf
           style: italic
           weight: 300
-        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins/Poppins-Regular.ttf
           style: normal
           weight: 400
-        - asset: assets/fonts/Poppins-Italic.ttf
+        - asset: assets/fonts/Poppins/Poppins-Italic.ttf
           style: italic
           weight: 400
-        - asset: assets/fonts/Poppins-Medium.ttf
+        - asset: assets/fonts/Poppins/Poppins-Medium.ttf
           style: normal
           weight: 500
-        - asset: assets/fonts/Poppins-MediumItalic.ttf
+        - asset: assets/fonts/Poppins/Poppins-MediumItalic.ttf
           style: italic
           weight: 500
-        - asset: assets/fonts/Poppins-Bold.ttf
+        - asset: assets/fonts/Poppins/Poppins-Bold.ttf
           style: normal
           weight: 700
-        - asset: assets/fonts/Poppins-BoldItalic.ttf
+        - asset: assets/fonts/Poppins/Poppins-BoldItalic.ttf
           style: italic
           weight: 700
+    - family: Fascinate
+      fonts:
+        - asset: assets/fonts/Fascinate/Fascinate-Regular.ttf
+          style: normal
+          weight: 400
