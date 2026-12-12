@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/app/navigation/user%20settings/user_profile_state.dart';
 

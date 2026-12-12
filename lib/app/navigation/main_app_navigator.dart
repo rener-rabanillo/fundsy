@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:fundsy/features/home/presentation/pages/home_screen.dart';
 import 'package:fundsy/features/accounts/presentation/pages/accounts_screen.dart';
