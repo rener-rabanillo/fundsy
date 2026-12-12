@@ -1,0 +1,2293 @@
+{
+  "@@locale": "en",
+  "appName": "Fundsy",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonOk": "OK",
+  "commonClose": "Close",
+  "commonTryAgain": "Try again",
+  "commonSeeMore": "See more",
+  "commonClear": "Clear",
+  "commonSomethingWentWrong": "Something went wrong. Please try again.",
+  "drawerAccount": "Account",
+  "drawerPreferences": "Preferences",
+  "drawerSecurity": "Security",
+  "drawerPrivacyPolicy": "Privacy Policy",
+  "logOut": "Log out",
+  "logOutConfirmTitle": "Log out?",
+  "logOutConfirmBody": "Your data stays on this device. Log in again to pick up where you left off.",
+  "logOutFailed": "Couldn’t log out. Please try again.",
+  "profileDetails": "Details",
+  "profileName": "Name",
+  "profileEmail": "Email",
+  "profileEmailReadOnly": "Your email can’t be changed.",
+  "profileNameRequired": "Enter your name.",
+  "profileNameTooLong": "Use 50 characters or fewer.",
+  "profileNameSaved": "Name saved.",
+  "profileNameSaveFailed": "Couldn’t save your name. Please try again.",
+  "profileLoadFailed": "Couldn’t load your account.",
+  "profileMissing": "No account details yet.",
+  "profileMissingMessage": "Log out and log in again to set up your account.",
+  "profileManage": "Manage",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This permanently erases your accounts, transactions, budgets, goals and preferences on this device. It can’t be undone.",
+  "deleteAccountFailed": "Couldn’t delete your account. Please try again.",
+  "preferencesAppearance": "Appearance",
+  "preferencesTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystemDescription": "Follow your device’s setting.",
+  "preferencesLanguageAndRegion": "Language & region",
+  "preferencesLanguage": "Language",
+  "languageEnglish": "English",
+  "languageFilipino": "Filipino",
+  "preferencesCurrency": "Currency",
+  "currencyPickerTitle": "Choose a currency",
+  "currencySearchHint": "Search by name, code or country",
+  "currencyNoResults": "No currency matches “{query}”.",
+  "@currencyNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "currencyChangeNote": "Amounts aren’t converted when you change the currency: only the symbol changes.",
+  "preferencesNotifications": "Notifications",
+  "notificationsEnabled": "Enable notifications",
+  "notificationsEnabledDescription": "Reminders for due dates, goals and scheduled transactions.",
+  "dailyReminder": "Daily reminder to log expenses",
+  "dailyReminderDescription": "A notification every day to record your expenses.",
+  "dailyReminderTime": "Time",
+  "dailyReminderSaveFailed": "Couldn’t save the daily reminder. Please try again.",
+  "preferencesSaveFailed": "Couldn’t save your preferences. Please try again.",
+  "preferencesSync": "Sync",
+  "syncOffline": "You’re offline. Changes are saved on this device and sync when you’re back online.",
+  "syncChecking": "Checking your connection…",
+  "syncUpToDate": "Everything is in sync.",
+  "syncOfflinePending": "You’re offline. Changes sync when you’re back online.",
+  "syncUnavailable": "Changes are saved on this device. The server can’t be reached right now, so they sync later.",
+  "syncPushed": "Synced with the server.",
+  "syncIdle": "Changes are saved on this device and sync automatically.",
+  "securityPassword": "Password",
+  "changePassword": "Change password",
+  "changePasswordDescription": "Use at least 8 characters with uppercase and lowercase letters, a number and a special character.",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "currentPasswordRequired": "Enter your current password.",
+  "passwordsDontMatch": "Passwords don’t match.",
+  "passwordSameAsCurrent": "Use a password different from your current one.",
+  "passwordChanged": "Password changed.",
+  "twoFactorTitle": "Two-factor authentication",
+  "twoFactorDescription": "When you log in, we’ll email you a code to enter.",
+  "accessLogs": "Access logs",
+  "accessLogsEmpty": "No activity yet.",
+  "accessActionLogIn": "Log in",
+  "accessActionOtpRequest": "OTP request",
+  "accessActionLogOut": "Log out",
+  "accessActionSync": "Sync",
+  "accessStatusSuccess": "Success",
+  "accessStatusFailed": "Failed",
+  "accessLogTime": "Time",
+  "accessLogAction": "Action",
+  "accessLogDevice": "Device",
+  "accessLogStatus": "Status",
+  "activeSessions": "Active sessions",
+  "sessionThisDevice": "This device",
+  "sessionLastActive": "Last active {time}",
+  "@sessionLastActive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLogOutTitle": "Log out {device}?",
+  "@sessionLogOutTitle": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLogOutBody": "That device will have to log in again.",
+  "sessionLoggedOut": "Device logged out.",
+  "sessionsEmpty": "No other devices are signed in.",
+  "reminderDailyTitle": "Expenses",
+  "reminderDailyBody": "Record your expenses today",
+  "reminderPayBody": "Pay your {account} on or before {date}",
+  "@reminderPayBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPayLiabilityBody": "Pay your liability on or before {date}",
+  "@reminderPayLiabilityBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGoalTitle": "{goal} needs funding",
+  "@reminderGoalTitle": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderGoalBody": "Fund your {goal} on or before {date} to stay on track",
+  "@reminderGoalBody": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTransferTitle": "Transfer",
+  "reminderScheduledTransactionTitle": "Scheduled transaction",
+  "privacyLastUpdated": "Last updated: {date}",
+  "@privacyLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyToBeConfirmed": "To be confirmed",
+  "privacyIntroTitle": "About this policy",
+  "privacyIntroBody": "This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by our AI features) and the choices you have. Fundsy is developed by SquadCore [To be confirmed: registered business name and address].\nWe follow the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines [To be confirmed].",
+  "privacyCollectTitle": "Information we collect",
+  "privacyCollectBody": "Information you give us:\n• Your account: your name and email address. Your password is never stored on your device.\n• Your finances: accounts and their balances, transactions (amounts, dates, descriptions, notes, categories), transfers, budgets, goals, scheduled transactions and reminders.\n• Your preferences: theme, language, currency and notification settings.\n\nInformation created when you use Fundsy:\n• Security records kept by our server: sign-ins, verification code requests, sign-outs and syncs, each with the time, the device and whether it succeeded, plus the devices currently signed in to your account and their approximate location [To be confirmed: whether location is recorded].\n• Notifications delivered to you, kept only on your device.\n\nWe don't collect your contacts, your precise location, or files on your device.",
+  "privacyUseTitle": "How we use your information",
+  "privacyUseBody": "We use your information to:\n• show your balances, budgets, goals, reports and reminders;\n• back up and sync your data between your devices;\n• provide AI insights such as forecasts, risk alerts and the chat assistant;\n• keep your account secure (two-factor authentication, access logs, session management);\n• contact you about your account, such as verification codes.\n\nWe don't sell your information or use it for advertising.",
+  "privacyStorageTitle": "Where your data is stored",
+  "privacyStorageBody": "Fundsy is offline-first. Everything you record is saved first in a database on your device, and the app works without an internet connection.\nWhen you are online, your changes are uploaded in the background to our server so they can be backed up and synced to your other devices. Our server is hosted by [To be confirmed: hosting provider] in [To be confirmed: country or region].\nYour preferences are saved on your device and synced the same way.",
+  "privacyAiTitle": "AI features",
+  "privacyAiBody": "Fundsy's AI features (forecasts, risk detection, insights and the chat assistant) run through our own server, which sends requests to a large language model provider [To be confirmed: provider name]. The app never sends your data to an AI provider directly.\nTo answer you, the AI receives [To be confirmed: what is sent, e.g. your transactions, balances and budgets for the period you ask about, and your chat messages]. [To be confirmed: whether your name and email are removed first.]\nThe AI provider [To be confirmed: whether it keeps the data, for how long, and whether it may be used to train models].\nAI suggestions are informational and are not financial advice.",
+  "privacyOnDeviceTitle": "Processing on your device",
+  "privacyOnDeviceBody": "• Receipt scanning: text is read from the photo on your device with Google ML Kit. Fundsy doesn't upload the photo.\n• Voice entry: speech is turned into text by your device's speech recognition service (for example, Google's on Android), which may process the audio under its own privacy policy. Fundsy receives only the text.\n• Reminders are scheduled on your device.",
+  "privacySharingTitle": "Sharing your information",
+  "privacySharingBody": "We share your information only:\n• with service providers that run Fundsy for us (server hosting, email delivery for verification codes, and the AI provider described above), under agreements that protect your data [To be confirmed: list of providers];\n• when the law requires it, such as a valid court order;\n• with your consent.",
+  "privacyRetentionTitle": "How long we keep your data",
+  "privacyRetentionBody": "Data on your device stays until you delete it or delete your account.\nOn our server, your data is kept while your account is active. When you delete your account, [To be confirmed: how soon server copies and backups are erased]. Access logs are kept for [To be confirmed: retention period].",
+  "privacySecurityTitle": "How we protect your data",
+  "privacySecurityBody": "Data travels between the app and our server over an encrypted connection [To be confirmed: TLS] and is stored [To be confirmed: encrypted at rest]. You can turn on two-factor authentication, review sign-ins in the access logs, and log out devices you don't recognize.",
+  "privacyRightsTitle": "Your rights",
+  "privacyRightsBody": "You have the right to:\n• be informed about how your data is processed;\n• access your data and get a copy of it [To be confirmed: how to request an export];\n• correct your data (you can edit your records and your name in the app);\n• object to processing and withdraw consent;\n• have your data erased: Delete account erases the data on your device and [To be confirmed: on our server];\n• data portability;\n• file a complaint with the National Privacy Commission.",
+  "privacyPermissionsTitle": "Device permissions",
+  "privacyPermissionsBody": "Fundsy asks for a permission only when you use the feature that needs it, and works without it:\n• Camera and photos: to scan receipts.\n• Microphone: for voice entry and voice search.\n• Notifications: for reminders. You can turn them off in Preferences.\n• Internet: to sync and use AI features.",
+  "privacyChildrenTitle": "Children",
+  "privacyChildrenBody": "Fundsy is not meant for children under [To be confirmed: minimum age], and we don't knowingly collect their information.",
+  "privacyChangesTitle": "Changes to this policy",
+  "privacyChangesBody": "When we change this policy, we'll update the date above and tell you in the app before the changes take effect.",
+  "privacyContactTitle": "Contact us",
+  "privacyContactBody": "For questions about your privacy or to exercise your rights, contact our Data Protection Officer at [To be confirmed: email address].",
+  "errorCheckEntries": "Some details aren’t valid. Please check them and try again.",
+  "errorAccountTypeLocked": "An account’s type can’t be changed.",
+  "errorAccountHasTransactions": "{count, plural, =1{This account is used in 1 transaction.} other{This account is used in {count} transactions.}}",
+  "@errorAccountHasTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorAccountHasSchedules": "{count, plural, =1{This account is used in 1 scheduled transaction.} other{This account is used in {count} scheduled transactions.}}",
+  "@errorAccountHasSchedules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorCategoryTypeLocked": "A category’s type can’t be changed.",
+  "errorReplacementTypeMismatch": "Pick a category of the same type.",
+  "errorCategoryInTransactions": "{count, plural, =1{This category is used in 1 transaction.} other{This category is used in {count} transactions.}}",
+  "@errorCategoryInTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorCategoryInSchedules": "{count, plural, =1{This category is used in 1 scheduled transaction.} other{This category is used in {count} scheduled transactions.}}",
+  "@errorCategoryInSchedules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorCategoryInEarnedInterest": "{count, plural, =1{This category is used by 1 account’s earned interest.} other{This category is used by {count} accounts’ earned interest.}}",
+  "@errorCategoryInEarnedInterest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorMoneyBagShort": "There isn’t enough money in the money bag.",
+  "errorBudgetShort": "This budget doesn’t have enough funds to move.",
+  "errorGoalShort": "This goal doesn’t have enough funds to move.",
+  "errorOnlyExpenseBudgets": "Only expense categories can be budgeted.",
+  "errorAccountClosedForSchedules": "{account} is closed. Reopen it to schedule transactions.",
+  "@errorAccountClosedForSchedules": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "errorScheduleNeedsIncomeCategory": "This needs an income category.",
+  "errorScheduleNeedsExpenseCategory": "This needs an expense category.",
+  "errorTransferLegEdit": "This is part of a transfer. Edit the transfer instead.",
+  "errorTransferLegDelete": "This is part of a transfer. Delete the transfer instead.",
+  "errorTransactionKindLocked": "A transaction’s kind can’t be changed.",
+  "errorTransferWithinBudgetHasNoCategory": "This transfer stays within the same side of the budget, so it has no category.",
+  "errorTransferAcrossBudgetNeedsCategory": "This transfer moves money across the budget, so it needs a category.",
+  "errorLeavingBudgetNeedsExpense": "Money leaving the budget needs an expense category.",
+  "errorEnteringBudgetNeedsIncome": "Money entering the budget needs an income category.",
+  "errorAccountClosedForTransactions": "{account} is closed. Reopen it to record transactions.",
+  "@errorAccountClosedForTransactions": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "errorAccountNotFound": "This account doesn’t exist anymore.",
+  "errorCategoryNotFound": "This category doesn’t exist anymore.",
+  "errorTransactionNotFound": "This transaction or one of its accounts doesn’t exist anymore.",
+  "errorRecordNotFound": "This record doesn’t exist anymore.",
+  "errorBudgetOrGoalNotFound": "This budget or goal doesn’t exist anymore.",
+  "accountTypeCash": "Cash",
+  "accountTypeCredit": "Credit",
+  "accountTypeAsset": "Asset",
+  "accountTypeLiability": "Liability",
+  "accountTypeLoan": "Loan",
+  "categoryTypeIncome": "Income",
+  "categoryTypeExpense": "Expense",
+  "goalTypeVariable": "Variable",
+  "goalTypeFixed": "Fixed",
+  "frequencyDaily": "Daily",
+  "frequencyWeekly": "Weekly",
+  "frequencyBiWeekly": "Every two weeks",
+  "frequencySemiMonthly": "Twice a month",
+  "frequencyMonthly": "Monthly",
+  "frequencyQuarterly": "Quarterly",
+  "frequencySemiAnnually": "Semi-annually",
+  "frequencyAnnually": "Annually",
+  "reportPeriodWeekShort": "W",
+  "reportPeriodMonthShort": "M",
+  "reportPeriodYearShort": "Y",
+  "reportPeriodWeek": "1 week",
+  "reportPeriodMonth": "1 month",
+  "reportPeriodYear": "1 year",
+  "searchKindAccounts": "Accounts",
+  "searchKindCategories": "Categories",
+  "searchKindGoals": "Goals",
+  "searchKindTransactions": "Transactions",
+  "transactionTypeInflow": "Inflow",
+  "transactionTypeOutflow": "Outflow",
+  "transactionTypeTransfer": "Transfer",
+  "transactionSortNewestFirst": "Newest first",
+  "transactionSortOldestFirst": "Oldest first",
+  "transactionSortHighestAmount": "Highest amount",
+  "transactionSortLowestAmount": "Lowest amount",
+  "transactionPeriodUpcoming": "Upcoming",
+  "transactionPeriodToday": "Today",
+  "transactionPeriodYesterday": "Yesterday",
+  "transactionPeriodThisWeek": "This week",
+  "transactionPeriodLastWeek": "Last week",
+  "transactionPeriodThisMonth": "This month",
+  "transactionPeriodLastMonth": "Last month",
+  "transactionPeriodLongAgo": "A long time ago",
+  "comingSoon": "This screen is coming soon.",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "navHome": "Home",
+  "navAccounts": "Accounts",
+  "navPlan": "Plan",
+  "navTransactions": "Transactions",
+  "addTransaction": "Add transaction",
+  "search": "Search",
+  "notifications": "Notifications",
+  "notificationsNew": "Notifications, {count} new",
+  "@notificationsNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "riskAnalysis": "Risk Analysis",
+  "chat": "Chat",
+  "pickADate": "Pick a date",
+  "clearDate": "Clear date",
+  "startingBalance": "Starting balance",
+  "unknownAccount": "Unknown account",
+  "dateRangeFrom": "From {date}",
+  "@dateRangeFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateRangeUntil": "Until {date}",
+  "@dateRangeUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "validationPreferredNameRequired": "Preferred name is required.",
+  "validationNameTooShort": "Name must be at least 2 characters.",
+  "validationEmailRequired": "Email address is required.",
+  "validationEmailInvalid": "Enter a valid email address.",
+  "validationPasswordRequired": "Password is required.",
+  "validationPasswordNeeds": "Password needs: {missing}.",
+  "@validationPasswordNeeds": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "validationConfirmPassword": "Please confirm your password.",
+  "validationPasswordsDontMatch": "Passwords do not match.",
+  "passwordRuleLength": "At least {count} characters",
+  "@passwordRuleLength": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordRuleLowercase": "One lowercase letter",
+  "passwordRuleUppercase": "One uppercase letter",
+  "passwordRuleNumber": "One number",
+  "passwordRuleSpecial": "One special character",
+  "logInFailed": "Couldn’t log in. Please try again.",
+  "welcomeBack": "Welcome back",
+  "logInSubtitle": "Log in to continue managing your finances.",
+  "emailHint": "you@example.com",
+  "passwordLabel": "Password",
+  "enterPasswordHint": "Enter your password",
+  "logIn": "Log in",
+  "noAccountPrompt": "Don’t have an account?",
+  "signUp": "Sign up",
+  "signUpStepNameTitle": "What should we call you?",
+  "signUpStepNameSubtitle": "Enter the name you’d like us to use.",
+  "signUpStepEmailTitle": "What’s your email?",
+  "signUpStepEmailSubtitle": "You’ll use it to log in to Fundsy.",
+  "signUpStepPasswordTitle": "Create a password",
+  "signUpStepPasswordSubtitle": "Make it strong to keep your finances safe.",
+  "signUpStepConfirmTitle": "Confirm your password",
+  "signUpStepConfirmSubtitle": "Type your password again to make sure it matches.",
+  "signUpFailed": "Couldn’t sign up. Please try again.",
+  "back": "Back",
+  "next": "Next",
+  "preferredName": "Preferred name",
+  "preferredNameHint": "e.g. Alex",
+  "createPasswordHint": "Create a password",
+  "confirmPassword": "Confirm password",
+  "reenterPasswordHint": "Re-enter your password",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingTitle": "Your money, in control.",
+  "onboardingSubtitle": "Budget, plan and stay ahead of risks.",
+  "getStarted": "Get started",
+  "haveAccountPrompt": "Already have an account?",
+  "ordinal": "{n}th",
+  "@ordinal": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "commonAdd": "Add",
+  "commonNext": "Next",
+  "commonBack": "Back",
+  "commonName": "Name",
+  "commonIcon": "Icon",
+  "commonColor": "Color",
+  "commonCustom": "Custom",
+  "chooseAnIcon": "Choose an icon",
+  "validationEnterAmount": "Enter an amount.",
+  "validationValidAmount": "Enter a valid amount.",
+  "validationPositiveAmount": "Enter a positive amount.",
+  "validationGreaterThanZero": "Must be greater than zero.",
+  "validationEnterRate": "Enter a rate, e.g. 2.5.",
+  "validationPercentRange": "Must be between 0 and 100.",
+  "validationChooseDay": "Choose a day.",
+  "rateHint": "e.g. 2.5",
+  "semiMonthlyFirstAndFifteenth": "1st and 15th day of the month",
+  "semiMonthlyFifteenthAndLast": "15th and last day of the month",
+  "paymentDays": "Payment days",
+  "firstDay": "First day",
+  "secondDay": "Second day",
+  "lastDay": "Last day",
+  "stepOneOfTwo": "Step 1 of 2",
+  "stepTwoOfTwo": "Step 2 of 2",
+  "reminderBeforeDue": "Get a notification before it’s due.",
+  "accountOptionCashTitle": "Cash or Demand Deposit",
+  "accountOptionCashDescription": "Your physical cash, digital wallet, or bank account.",
+  "accountOptionCreditDescription": "Your credit card.",
+  "accountOptionAssetDescription": "Your assets not included in your budget.",
+  "accountOptionLiabilityDescription": "Things that you owe.",
+  "accountOptionLoanDescription": "Your bank loans.",
+  "dayCountActual360": "Interest is calculated on a 360-day year.",
+  "dayCountActual365": "Interest is calculated on a 365-day year.",
+  "dayCountActualActual": "Interest is calculated on the actual number of days in the year.",
+  "editAccount": "Edit account",
+  "newAccount": "New account",
+  "accountTypeQuestion": "What kind of account is it?",
+  "accountDetails": "Account details",
+  "accountTypeDetails": "{type} details",
+  "@accountTypeDetails": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNameHintCash": "e.g. Wallet",
+  "accountNameHintCredit": "e.g. BDO Credit Card",
+  "accountNameHintAsset": "e.g. Retirement Fund",
+  "accountNameHintLiability": "e.g. Owed to Mom",
+  "accountNameHintLoan": "e.g. Car Loan",
+  "accountNameRequired": "Enter an account name.",
+  "startingBalanceBorrowed": "Starting balance (amount borrowed)",
+  "startingBalanceOwedHint": "Amount you owe, e.g. 5,000.00",
+  "amountHint": "e.g. 5,000.00",
+  "earnsInterest": "Earns interest",
+  "earnsInterestOnDescription": "Interest is recorded automatically every payout. Turn off to pause it; your interest details are kept.",
+  "earnsInterestOffDescription": "Turn on for savings or checking accounts that pay interest. It’s recorded automatically every payout.",
+  "interestRateLabel": "Interest rate (% per year)",
+  "withholdingTaxLabel": "Withholding tax (%)",
+  "withholdingTaxHint": "e.g. 20",
+  "requiredDailyBalance": "Required daily balance to earn interest",
+  "requiredDailyBalanceHint": "e.g. 10,000.00 (0 if none)",
+  "dayCountConvention": "Day count convention",
+  "payoutCycle": "Payout cycle",
+  "payoutCycleHint": "How often interest is paid",
+  "payoutCycleRequired": "Choose a payout cycle.",
+  "interestStartsOn": "Interest starts on",
+  "interestStartsOnHint": "Payout periods count from this date",
+  "interestStartRequired": "Pick the date interest starts.",
+  "categoriesLoadFailed": "Couldn’t load your categories.",
+  "interestCategory": "Interest category",
+  "interestCategoryNeedsIncome": "Earned interest is recorded as income. Add an income category first.",
+  "addIncomeCategory": "Add income category",
+  "interestCategoryMissing": "Add an income category for earned interest.",
+  "interestCategoryHint": "Income category for interest",
+  "chooseIncomeCategory": "Choose an income category.",
+  "creditLimit": "Credit limit",
+  "statementDay": "Statement day",
+  "dayOfMonth": "{day} of the month",
+  "@dayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "statementDayHint": "Day your statement is generated",
+  "statementDayRequired": "Choose the statement day.",
+  "paymentGracePeriod": "Payment grace period",
+  "graceDays": "{count, plural, =1{1 day after the statement} other{{count} days after the statement}}",
+  "@graceDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gracePeriodHint": "Days until payment is due",
+  "gracePeriodRequired": "Choose the grace period.",
+  "reminderCreditDue": "Get a notification before your credit card bill is due.",
+  "dueDateOptional": "Due date (optional)",
+  "dueDateHint": "When it must be paid",
+  "loanStartDate": "Loan start date",
+  "loanStartDateHint": "When the loan was released",
+  "loanStartRequired": "Pick the loan’s start date.",
+  "contractualRate": "Annual contractual rate (%)",
+  "contractualRateHint": "e.g. 12",
+  "loanTermMonths": "Loan term (months)",
+  "loanTermRequired": "Enter the loan term in months.",
+  "loanTermMin": "Must be at least one month.",
+  "paymentCycle": "Payment cycle",
+  "paymentCycleHint": "How often you pay",
+  "paymentCycleRequired": "Choose a payment cycle.",
+  "reminderEachPayment": "Get a notification before each payment is due.",
+  "transferDescription": "Transfer from {source} to {destination}",
+  "@transferDescription": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "accountFallback": "account",
+  "accountsAndCategoriesLoadFailed": "Couldn’t load your accounts and categories.",
+  "editScheduledTransaction": "Edit scheduled transaction",
+  "editTransaction": "Edit transaction",
+  "newScheduledTransaction": "New scheduled transaction",
+  "newTransaction": "New transaction",
+  "schedule": "Schedule",
+  "dateLabel": "Date",
+  "timeLabel": "Time",
+  "amountLabel": "Amount",
+  "noteOptional": "Note (optional)",
+  "noteHint": "Add more details",
+  "reminderBeforePosts": "Get a notification before it posts.",
+  "postingDays": "Posting days",
+  "endsOnOptional": "Ends on (optional)",
+  "endsOnHint": "Repeats until you stop it",
+  "endsOnAfterStart": "Pick a date on or after the first one.",
+  "accountLabel": "Account",
+  "addInflowAccountFirst": "Add a cash or asset account first.",
+  "addOutflowAccountFirst": "Add a cash, credit or asset account first.",
+  "descriptionLabel": "Description",
+  "descriptionHintInflow": "e.g. December salary",
+  "descriptionHintOutflow": "e.g. Groceries",
+  "descriptionRequired": "Enter a description.",
+  "fromLabel": "From",
+  "toLabel": "To",
+  "addAccountFirst": "Add an account first.",
+  "addAnotherAccount": "Add another account to transfer to.",
+  "leavingBudgetNeedsCategory": "Money leaving your budget needs to be categorized.",
+  "enteringBudgetNeedsCategory": "Money entering your budget needs to be categorized.",
+  "repeatsCycle": "Repeats {cycle}",
+  "@repeatsCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat": "Repeat",
+  "scheduledOnce": "Scheduled: it’s recorded automatically on {date}.",
+  "@scheduledOnce": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledRepeats": "Repeats {cycle}, starting {date}. Each one is recorded automatically.",
+  "@scheduledRepeats": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doesntRepeat": "Doesn’t repeat",
+  "recordedOnce": "Recorded once, on the date you picked.",
+  "startingBalanceNoteInflow": "Starting balance (money you had). Its account and direction can’t be changed.",
+  "startingBalanceNoteOutflow": "Starting balance (money you owed). Its account and direction can’t be changed.",
+  "addAccount": "Add account",
+  "pickAnAccount": "Pick an account.",
+  "closedSuffix": "{name} · Closed",
+  "@closedSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenSuffix": "{name} · Hidden",
+  "@hiddenSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "selectHint": "Select",
+  "categoryLabel": "Category",
+  "addIncomeCategoryFirst": "Add an income category first.",
+  "addExpenseCategoryFirst": "Add an expense category first.",
+  "addCategory": "Add category",
+  "pickACategory": "Pick a category.",
+  "pickIncomeCategory": "Pick an income category.",
+  "pickExpenseCategory": "Pick an expense category.",
+  "kindAsset": "Asset",
+  "kindDemandDeposit": "Demand deposit",
+  "kindCash": "Cash",
+  "kindCreditCard": "Credit card",
+  "kindLiability": "Liability",
+  "kindLoan": "Loan",
+  "outstandingBalance": "Outstanding balance",
+  "currentBalance": "Current balance",
+  "percentUsed": "{percent}% used",
+  "@percentUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "amountRemaining": "{amount} remaining",
+  "@amountRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "netWorth": "Net Worth",
+  "assets": "Assets",
+  "liabilities": "Liabilities",
+  "netWorthLoadFailed": "We couldn’t load your net worth.",
+  "accountsLoadFailed": "Couldn’t load your accounts.",
+  "noAccountsYet": "No accounts yet",
+  "noAccountsMessage": "Tap “Add account” to add your cash, cards, assets or debts.",
+  "onBudget": "On-budget",
+  "excludedOnBudget": "Excluded on budget",
+  "closedSection": "Closed",
+  "closeAccount": "Close account",
+  "reopenAccount": "Reopen account",
+  "closeAccountBody": "Closed accounts stop appearing in forms. Their transactions are kept, and you can reopen the account later.",
+  "reopenAccountBody": "The account will appear in forms again.",
+  "close": "Close",
+  "reopen": "Reopen",
+  "accountClosed": "Account closed.",
+  "accountReopened": "Account reopened.",
+  "deleteAccountRecordTitle": "Delete account",
+  "deleteAccountRecordBody": "Are you sure you want to delete this account? This can’t be undone.",
+  "accountDeleted": "Account deleted.",
+  "cantDeleteAccount": "Can’t delete account",
+  "cantDeleteAccountBody": "{reason} You can close the account instead to hide it from forms.",
+  "@cantDeleteAccountBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tabTransactions": "Transactions",
+  "tabAmortization": "Amortization",
+  "importLabel": "Import",
+  "importTooltip": "Import bank statement (CSV or PDF)",
+  "moreActions": "More actions",
+  "more": "More",
+  "sortTransactions": "Sort transactions",
+  "ascending": "Ascending",
+  "descending": "Descending",
+  "sort": "Sort",
+  "transactionsLoadFailed": "Couldn’t load transactions.",
+  "noTransactionsYet": "No transactions yet",
+  "accountTransactionsEmpty": "Transactions posted to this account will show up here.",
+  "transactionWord": "Transaction",
+  "scheduleLoadFailed": "Couldn’t load the schedule.",
+  "noPaymentSchedule": "No payment schedule",
+  "payments": "Payments",
+  "paymentsProgress": "{paid} of {total} payments made · {amount} paid",
+  "@paymentsProgress": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentNumber": "Payment {number}",
+  "@paymentNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentNumberPaid": "Payment {number} · Paid",
+  "@paymentNumberPaid": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goalVariableDescription": "The contribution amount is varied and inconsistent.",
+  "goalFixedDescription": "The contribution amount is fixed with a consistent schedule.",
+  "editGoal": "Edit goal",
+  "newGoal": "New goal",
+  "goalTypeQuestion": "What kind of goal is it?",
+  "goalTypeGoal": "{type} goal",
+  "@goalTypeGoal": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDetails": "Goal details",
+  "goalTypeGoalDetails": "{type} goal details",
+  "@goalTypeGoalDetails": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNameHint": "e.g. Emergency Fund",
+  "goalNameRequired": "Enter a goal name.",
+  "targetAmount": "Target amount",
+  "targetAmountRequired": "Enter the target amount.",
+  "startDate": "Start date",
+  "startDateHint": "When contributions start",
+  "startDateRequired": "Pick when contributions start.",
+  "goalTermMonths": "Goal term (months)",
+  "goalTermRequired": "Enter the goal term in months.",
+  "contributionPeriod": "Contribution period",
+  "contributionPeriodHint": "How often you contribute",
+  "contributionPeriodRequired": "Choose a contribution period.",
+  "contributionDays": "Contribution days",
+  "reminderEachContribution": "Get a notification before each contribution is due.",
+  "goalLabel": "Goal",
+  "errorGoalNotFound": "This goal doesn’t exist anymore.",
+  "goalNoFunds": "This goal has no funds to move.",
+  "fundsMoved": "Funds moved.",
+  "goalMarkedAchieved": "Goal marked as achieved.",
+  "goalMarkedNotAchieved": "Goal marked as not achieved.",
+  "deleteGoal": "Delete goal",
+  "deleteGoalWithFunds": "Delete “{name}”? Its {amount} in funds goes back to the money bag.",
+  "@deleteGoalWithFunds": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGoalBody": "Delete “{name}”?",
+  "@deleteGoalBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDeleted": "Goal deleted.",
+  "achieved": "Achieved",
+  "totalFunded": "Total funded",
+  "leftToReachGoal": "Left to reach goal",
+  "moveFunds": "Move funds",
+  "markAchieved": "Mark achieved",
+  "markAsNotAchieved": "Mark as not achieved",
+  "markAsAchieved": "Mark as achieved",
+  "contributionSchedule": "Contribution schedule",
+  "contributionProgress": "{funded} of {total} contributions funded · {amount} per {period} period",
+  "@contributionProgress": {
+    "placeholders": {
+      "funded": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionNumber": "Contribution {number}",
+  "@contributionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionNumberFunded": "Contribution {number} · Funded",
+  "@contributionNumberFunded": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@timeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@timeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@timeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeWeeks": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "@timeWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@timeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@timeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeLeft": "{time} left",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dueNow": "Due now",
+  "scheduledTransaction": "Scheduled transaction",
+  "scheduledFinishedOrMissing": "This scheduled transaction has finished or doesn’t exist anymore.",
+  "scheduledMissing": "This scheduled transaction doesn’t exist anymore.",
+  "deleteScheduledTransaction": "Delete scheduled transaction",
+  "deleteScheduledBody": "It won’t post again. Transactions it already recorded are kept.",
+  "editEarnedInterestOn": "Edit earned interest on {account}",
+  "@editEarnedInterestOn": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "earnedInterest": "Earned interest",
+  "oneTime": "One-time",
+  "paidCycle": "Paid {cycle}",
+  "@paidCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "paidFrom": "Paid from",
+  "paidTo": "Paid to",
+  "dueDate": "Due date",
+  "postsAt": "Posts at",
+  "firstDate": "First date",
+  "ends": "Ends",
+  "never": "Never",
+  "paidBy": "Paid by",
+  "interest": "Interest",
+  "period": "Period",
+  "rate": "Rate",
+  "ratePerYear": "{rate}% a year",
+  "@ratePerYear": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCount": "Day count",
+  "grossInterest": "Gross interest",
+  "estimatedFromBalance": "Estimated from the current balance",
+  "withholdingTax": "Withholding tax",
+  "interestStatement": "INTEREST STATEMENT",
+  "scheduledTransactionCaps": "SCHEDULED TRANSACTION",
+  "descriptionCaps": "DESCRIPTION",
+  "amountCaps": "AMOUNT",
+  "netInterest": "Net interest",
+  "total": "Total",
+  "inTime": "in {time}",
+  "@inTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shortly": "shortly",
+  "creditedAutomatically": "Credited automatically {when}. The final amount is calculated on the due date.",
+  "@creditedAutomatically": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "recordedAutomatically": "Recorded automatically {when}.",
+  "@recordedAutomatically": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedSuffix": "{label} · Estimated",
+  "@estimatedSuffix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "transaction": "Transaction",
+  "deleteTransfer": "Delete transfer",
+  "deleteTransaction": "Delete transaction",
+  "deleteTransferBody": "Both sides of this transfer will be deleted and the balances of both accounts updated. This can’t be undone.",
+  "deleteTransactionBody": "Are you sure you want to delete this transaction? This can’t be undone.",
+  "transferDeleted": "Transfer deleted.",
+  "transactionDeleted": "Transaction deleted.",
+  "editTransfer": "Edit transfer",
+  "recordedBy": "Recorded by",
+  "note": "Note",
+  "reference": "Ref. {id}",
+  "@reference": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledTransactions": "Scheduled transactions",
+  "estimatedCycle": "{cycle} · Estimated",
+  "@estimatedCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledLoadFailed": "Couldn’t load your scheduled transactions.",
+  "nothingScheduled": "Nothing scheduled",
+  "nothingScheduledBody": "Pick a future date or a repeat cycle when you add a transaction, and it will show here.",
+  "budget": "Budget",
+  "budgetCategoryMissing": "This budget’s category doesn’t exist anymore.",
+  "budgetNoFundsToMove": "This budget has no funds this month to move.",
+  "hideCategoryTitle": "Hide category?",
+  "hideCategoryBody": "It will disappear from Budgets, but its transactions are kept. To bring it back, tap the eye icon on the Categories page.",
+  "hide": "Hide",
+  "categoryHiddenSnack": "Category hidden. Unhide it with the eye icon in Categories.",
+  "categoryDeleted": "Category deleted.",
+  "budgetMonthSubtitle": "Budget · {month}",
+  "@budgetMonthSubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "fundedThisMonth": "Funded this month",
+  "spent": "Spent",
+  "hideCategory": "Hide category",
+  "editCategory": "Edit category",
+  "deleteCategory": "Delete category",
+  "transactions": "Transactions",
+  "noTransactions": "No transactions",
+  "nothingSpentIn": "Nothing was spent in this category in {month}.",
+  "@nothingSpentIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseToMoneyBag": "Release to money bag",
+  "moneyBag": "Money bag",
+  "onlyInMoneyBag": "Only {amount} is in the money bag.",
+  "@onlyInMoneyBag": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "onlyCanBeMoved": "Only {amount} can be moved.",
+  "@onlyCanBeMoved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fundBudgetOrGoal": "Fund a budget or goal",
+  "moneyBagAvailable": "{amount} in the money bag · budgets are funded for {month}",
+  "@moneyBagAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "availableToMove": "{amount} available to move",
+  "@availableToMove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTo": "Move to",
+  "chooseDestination": "Choose where the money goes.",
+  "noBudgetsOrGoals": "No budgets or goals yet",
+  "chooseBudgetOrGoal": "Choose a budget or goal",
+  "fund": "Fund",
+  "move": "Move",
+  "noMatchingTransactions": "No matching transactions",
+  "noMatchingTransactionsBody": "Try changing or clearing your filters.",
+  "clearFilters": "Clear filters",
+  "filterTransactions": "Filter transactions",
+  "filter": "Filter",
+  "filterCount": "Filter ({count})",
+  "@filterCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFilter": "Remove filter",
+  "clearAll": "Clear all",
+  "yourTransactionsLoadFailed": "Couldn’t load your transactions.",
+  "typeLabel": "Type",
+  "allTypes": "All types",
+  "allAccounts": "All accounts",
+  "accountClosedSuffix": "{name} · Closed",
+  "@accountClosedSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allCategories": "All categories",
+  "dateRange": "Date range",
+  "anyDate": "Any date",
+  "clearDates": "Clear dates",
+  "reset": "Reset",
+  "apply": "Apply",
+  "budgetFundingLine": "{funded} funded {sign} {carry} from last month",
+  "@budgetFundingLine": {
+    "placeholders": {
+      "funded": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "carry": {
+        "type": "String"
+      }
+    }
+  },
+  "overspent": "Overspent",
+  "left": "Left",
+  "overdraft": "Overdraft",
+  "rolledOver": "Rolled over",
+  "targetAmountLine": "{amount} target amount",
+  "@targetAmountLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "achievedSuffix": "{text} · Achieved",
+  "@achievedSuffix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyBagTitle": "Money Bag",
+  "loadFailedTryAgain": "Couldn’t load. Try again",
+  "fundsAssigned": "Funds assigned.",
+  "budgets": "Budgets",
+  "goals": "Goals",
+  "budgetsLoadFailed": "Couldn’t load your budgets.",
+  "noBudgetsYet": "No budgets yet",
+  "noBudgetsYetBody": "Each expense category gets a budget. Tap “Add category” to create one.",
+  "addGoal": "Add goal",
+  "goalsLoadFailed": "Couldn’t load your goals.",
+  "noGoalsYet": "No goals yet",
+  "noGoalsYetBody": "Tap “Add goal” to start saving for something.",
+  "noTransactionsYetBody": "Tap + to record money coming in, going out, or moving between your accounts.",
+  "fundedLabel": "Funded",
+  "income": "Income",
+  "expense": "Expense",
+  "noIncomeOrExpenses": "No income or expenses yet.",
+  "incomeExpenseLoadFailed": "Couldn’t load your incomes and expenses.",
+  "incomesVsExpenses": "Incomes vs Expenses",
+  "noSpendingPeriod": "No spending {period}.",
+  "@noSpendingPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "noSpendingPeriodYet": "No spending {period} yet.",
+  "@noSpendingPeriodYet": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "periodThisWeek": "this week",
+  "periodThisMonth": "this month",
+  "periodThisYear": "this year",
+  "spendingLoadFailed": "Couldn’t load your spending.",
+  "mostSpentCategories": "Most Spent Categories",
+  "budgetSeries": "Budget",
+  "actual": "Actual",
+  "addExpenseCategoryToCompare": "Add an expense category to compare budgets with spending.",
+  "nothingFundedOrSpent": "Nothing funded or spent this month.",
+  "budgetsVsActuals": "Budgets vs Actuals",
+  "categories": "Categories",
+  "shareOfSpending": "{percent} of spending",
+  "@shareOfSpending": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "totalSpentAmount": "Total spent {amount}",
+  "@totalSpentAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noSpending": "No spending",
+  "totalSpent": "Total spent",
+  "deleteCategoryNamed": "Delete “{name}”?",
+  "@deleteCategoryNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCategoryNamedFunds": "Delete “{name}”? Any funds in its budget go back to the money bag.",
+  "@deleteCategoryNamedFunds": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@transactionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cannotDeleteNeedsReplacement": "“{name}” has {transactions}. Add another {type} category first so they can be moved there.",
+  "@cannotDeleteNeedsReplacement": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "transactions": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDataBeforeDeleting": "Move data before deleting",
+  "moveDataBody": "“{name}” has {transactions}. Choose a category to move them to.",
+  "@moveDataBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "transactions": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDataBodyExpense": "“{name}” has {transactions}. Choose a category to move them and its budget funds to.",
+  "@moveDataBodyExpense": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "transactions": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseCategory": "Choose a category.",
+  "moveToEllipsis": "Move to…",
+  "moveAndDelete": "Move & delete",
+  "newCategory": "New category",
+  "categoryNameHint": "e.g. Groceries",
+  "enterCategoryName": "Enter a category name.",
+  "chooseAnIconError": "Choose an icon.",
+  "categoryMissing": "This category doesn’t exist anymore.",
+  "noCategoriesOfType": "No {type} categories",
+  "@noCategoriesOfType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "tapPlusToAdd": "Tap + to add one.",
+  "showCategory": "Show category",
+  "deleteCategoryConfirm": "Are you sure you want to delete this category?",
+  "cannotDeleteCategory": "Can’t delete category",
+  "pickAColor": "Pick a color",
+  "select": "Select",
+  "chooseIcon": "Choose icon",
+  "iconsLoadFailed": "Couldn’t load the icons.",
+  "voiceUnavailable": "Voice search isn’t available. Allow microphone access for Fundsy and try again.",
+  "voiceStopped": "Voice search stopped. Try again.",
+  "voiceNoMatch": "Didn’t catch that. Tap the microphone and try again.",
+  "voiceAllowMic": "Allow microphone access for Fundsy to search by voice.",
+  "voiceNeedsConnection": "Voice search needs a connection on this device.",
+  "listeningEllipsis": "Listening…",
+  "searchFundsy": "Search Fundsy",
+  "stopListening": "Stop listening",
+  "searchByVoice": "Search by voice",
+  "searchLoadFailed": "Couldn’t load your data to search.",
+  "searchListeningHint": "Listening… say a name, a description, an amount or a date.",
+  "searchIdleHint": "Search accounts, categories, goals and transactions by name, description, note, amount or date.",
+  "noMatchesYet": "No matches yet.",
+  "noResultsFor": "No results for “{query}”.",
+  "@noResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "allCount": "All ({count})",
+  "@allCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "labelCount": "{label} ({count})",
+  "@labelCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hidden": "Hidden",
+  "listening": "Listening",
+  "calendar": "Calendar",
+  "inflowThisMonth": "Inflow this month",
+  "outflowThisMonth": "Outflow this month",
+  "inAmount": "In: {amount}",
+  "@inAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "outAmount": "Out: {amount}",
+  "@outAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tapDayForAmounts": "Tap a day for exact amounts.",
+  "monthLoadFailed": "Couldn’t load this month.",
+  "upcomingLoadFailed": "Couldn’t load your upcoming transactions.",
+  "upcoming": "Upcoming",
+  "seeAll": "See all",
+  "onDueDate": "On the due date",
+  "daysBeforeDue": "{days, plural, =1{1 day before the due date} other{{days} days before the due date}}",
+  "@daysBeforeDue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderDefaultDescription": "Get a notification before it’s due.",
+  "setAReminder": "Set a reminder",
+  "remindMe": "Remind me",
+  "noNotificationsYet": "No notifications yet. Reminders you set show up here once they’re delivered.",
+  "notificationsLoadFailed": "Couldn’t load your notifications.",
+  "read": "Read",
+  "unread": "Unread",
+  "yesterdayAt": "Yesterday · {time}",
+  "@yesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReceipt": "Scan receipt",
+  "scanReceiptOffline": "Scanning receipts needs an internet connection.",
+  "scanReceiptHint": "Fit the whole receipt in the frame, in good light.",
+  "capturePhoto": "Take photo",
+  "openGallery": "Choose from gallery",
+  "readingReceipt": "Reading your receipt…",
+  "receiptScanned": "Check the details from your receipt before saving.",
+  "errorReceiptNoText": "No text was found. Try again with the whole receipt in view and good lighting.",
+  "errorReceiptUnreadable": "Couldn’t read the receipt’s details. Try a clearer photo.",
+  "cameraPermissionDenied": "Allow camera access for Fundsy to scan receipts, or choose a photo from your gallery.",
+  "cameraUnavailable": "The camera isn’t available. You can still choose a photo from your gallery.",
+  "galleryUnavailable": "Couldn’t open your gallery.",
+  "statementSheetTitle": "Import bank statement",
+  "statementSheetBody": "Upload your bank statement as a CSV or PDF file. Its table needs these headings.",
+  "statementColumnDateTime": "Date and time",
+  "statementColumnTime": "Time",
+  "statementColumnDescription": "Description",
+  "statementColumnDebit": "Debit",
+  "statementColumnCredit": "Credit",
+  "statementColumnCategory": "Category",
+  "statementColumnDateTimeHint": "Required, e.g. 2026-12-11 13:45 or Dec 11, 2026",
+  "statementColumnDescriptionHint": "Required",
+  "statementColumnDebitHint": "Money out. Required when Credit is empty",
+  "statementColumnCreditHint": "Money in. Required when Debit is empty",
+  "statementColumnCategoryHint": "Optional. The name of one of your categories",
+  "statementChooseFile": "Choose file",
+  "statementChooseAnother": "Choose another file",
+  "statementFileFailed": "Couldn’t open the file.",
+  "statementReviewTitle": "Review statement",
+  "statementNothingTitle": "No statement to review",
+  "statementNothingBody": "Choose a CSV file to import.",
+  "statementSummary": "Passed: {passed} · Failed: {failed}",
+  "@statementSummary": {
+    "placeholders": {
+      "passed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "statementHeadings": "Headings",
+  "statementRow": "Row {row}",
+  "@statementRow": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "statementRowWith": "Row {row} · {detail}",
+  "@statementRowWith": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "statementHeadingsFound": "Found: {columns}",
+  "@statementHeadingsFound": {
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "statementDefaultCategories": "Default categories",
+  "statementDefaultExpense": "Money out (debit)",
+  "statementDefaultIncome": "Money in (credit)",
+  "statementPickExpense": "Pick an expense category",
+  "statementPickIncome": "Pick an income category",
+  "statementDefaultUsage": "{count, plural, =1{Used for 1 record without a category} other{Used for {count} records without a category}}",
+  "@statementDefaultUsage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementRecords": "Records",
+  "statementUsesDefault": "Default category",
+  "statementFixHint": "Fix the rows that failed in your file, then choose it again.",
+  "statementPickDefaultsHint": "Pick the default categories to continue.",
+  "statementConfirm": "{count, plural, =1{Import 1 transaction} other{Import {count} transactions}}",
+  "@statementConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementImported": "{count, plural, =1{Imported 1 transaction.} other{Imported {count} transactions.}}",
+  "@statementImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementIssueMissingHeadings": "Missing headings: {columns}.",
+  "@statementIssueMissingHeadings": {
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueDuplicateHeading": "“{heading}” appears more than once.",
+  "@statementIssueDuplicateHeading": {
+    "placeholders": {
+      "heading": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueNoRecords": "The file has no records under the headings.",
+  "statementIssueTooManyRecords": "The file has more than {max} records. Split it into smaller files.",
+  "@statementIssueTooManyRecords": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueDateTimeMissing": "Date and time is empty.",
+  "statementIssueDateTimeInvalid": "“{value}” isn’t a valid date and time. Use YYYY-MM-DD HH:MM or Dec 11, 2026.",
+  "@statementIssueDateTimeInvalid": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueDateTimeInFuture": "The date and time is in the future.",
+  "statementIssueDescriptionMissing": "Description is empty.",
+  "statementIssueDescriptionTooLong": "Description is longer than {max} characters.",
+  "@statementIssueDescriptionTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueAmountMissing": "Debit and Credit are both empty. Fill in one of them.",
+  "statementIssueAmountInBoth": "Debit and Credit both have amounts. Fill in only one.",
+  "statementIssueAmountInvalid": "{column} “{value}” isn’t a valid amount.",
+  "@statementIssueAmountInvalid": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueAmountNotPositive": "{column} must be greater than zero.",
+  "@statementIssueAmountNotPositive": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueExpenseCategoryUnknown": "No expense category is named “{name}”.",
+  "@statementIssueExpenseCategoryUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statementIssueIncomeCategoryUnknown": "No income category is named “{name}”.",
+  "@statementIssueIncomeCategoryUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errorStatementUnsupportedFile": "Upload a CSV or PDF file.",
+  "errorStatementTooLarge": "The file is larger than 5 MB.",
+  "errorStatementUnreadable": "The file isn’t a readable CSV file.",
+  "errorStatementNotReady": "Fix the records that failed before importing.",
+  "statementNoExpenseCategories": "You have no expense categories yet. Add one to continue.",
+  "statementNoIncomeCategories": "You have no income categories yet. Add one to continue.",
+  "statementPasswordTitle": "Password required",
+  "statementPasswordBody": "This PDF is protected. Enter the password your bank gave you.",
+  "statementPasswordLabel": "PDF password",
+  "statementPasswordOpen": "Open",
+  "errorStatementDuplicate": "Some of these records were already imported into this account.",
+  "errorStatementPdfPasswordRequired": "This PDF is protected by a password.",
+  "errorStatementPdfPasswordWrong": "That password is wrong. Try again.",
+  "errorStatementPdfNoText": "This PDF has no readable text (it may be a scan). Export your statement as a CSV file instead.",
+  "errorStatementPdfNoTable": "No table with Date and time, Description, Debit and Credit headings was found in this PDF.",
+  "defaultCategoryEarnedInterest": "Earned Interest",
+  "defaultCategoryCommission": "Commission",
+  "defaultCategorySalary": "Salary",
+  "defaultCategoryFreelanceWork": "Freelance Work",
+  "defaultCategoryBills": "Bills",
+  "defaultCategoryClothing": "Clothing",
+  "defaultCategoryEducation": "Education",
+  "defaultCategoryEntertainment": "Entertainment",
+  "defaultCategoryFood": "Food",
+  "defaultCategoryGroceries": "Groceries",
+  "defaultCategoryTransportation": "Transportation",
+  "errorCategoryProtectedDelete": "Earned Interest can’t be deleted: every account’s interest is posted there.",
+  "errorCategoryProtectedRename": "Earned Interest can’t be renamed. You can still change its icon and color.",
+  "categoryNameLocked": "Every account’s interest is posted here, so its name can’t change. You can still change its icon and color.",
+  "errorBiometricNotEnrolled": "Set up a fingerprint or face unlock on this device first.",
+  "errorBiometricUnsupported": "This device doesn’t support biometrics.",
+  "errorBiometricLockedOut": "Too many attempts. Try again later or use your device’s PIN.",
+  "securityAuthentication": "Authentication",
+  "biometricTitle": "Biometrics",
+  "biometricDescription": "Unlock Fundsy with your fingerprint or face when you open it.",
+  "biometricEnableReason": "Confirm it’s you to turn on biometric unlock.",
+  "biometricDisableReason": "Confirm it’s you to turn off biometric unlock.",
+  "appLockReason": "Unlock Fundsy",
+  "appLockTitle": "Fundsy is locked",
+  "appLockBody": "Use your fingerprint, face or device PIN to continue.",
+  "appLockUnlock": "Unlock",
+  "greetingFallbackName": "friend",
+  "greetingMorning1": "Let’s start the day on budget.",
+  "greetingMorning2": "Your money’s ready for a plan.",
+  "greetingMorning3": "A quick check-in keeps spending in check.",
+  "greetingMorning4": "Small savings today add up tomorrow.",
+  "greetingMorning5": "Coffee first, then your budget.",
+  "greetingMorning6": "A fresh day for smart money moves.",
+  "greetingMorning7": "Log your spending as you go today.",
+  "greetingMorning8": "Give every bit of your money a job today.",
+  "greetingAfternoon1": "How’s the budget holding up?",
+  "greetingAfternoon2": "Time for a quick spending check.",
+  "greetingAfternoon3": "Halfway through the day: still on track?",
+  "greetingAfternoon4": "Have you logged lunch yet?",
+  "greetingAfternoon5": "Your goals are one step closer.",
+  "greetingAfternoon6": "A planned purchase beats an impulse buy.",
+  "greetingAfternoon7": "Keep your money bag in balance.",
+  "greetingAfternoon8": "A little saved now goes a long way.",
+  "greetingEvening1": "Let’s look back at today’s spending.",
+  "greetingEvening2": "Log anything you missed today.",
+  "greetingEvening3": "See how your budgets did today.",
+  "greetingEvening4": "Every entry makes your forecast smarter.",
+  "greetingEvening5": "Time to unwind and plan tomorrow.",
+  "greetingEvening6": "A quiet evening is a good time to check your goals.",
+  "greetingNight1": "That late-night cart can wait till morning.",
+  "greetingNight2": "Your budget’s safe and sound.",
+  "greetingNight3": "Wrap up the day by logging your expenses.",
+  "greetingNight4": "Sleep on big purchases.",
+  "statementSummarySkipped": "Passed: {passed} · Failed: {failed} · Skipped: {skipped}",
+  "@statementSummarySkipped": {
+    "placeholders": {
+      "passed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "statementRowSkipped": "Row {row} · Already imported, skipped",
+  "@statementRowSkipped": {
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "statementNothingNew": "Every record in this file is already in this account.",
+  "errorInvalidCredentials": "The email or password is incorrect.",
+  "errorEmailNotVerified": "Verify your email before logging in.",
+  "errorEmailTaken": "An account with this email already exists. Log in instead.",
+  "errorInvalidEmail": "Enter a valid email address.",
+  "errorInvalidName": "Enter a name of 1 to 50 characters.",
+  "errorWeakPassword": "The password must be 8 to 72 characters with a lowercase letter, an uppercase letter, a number and a symbol.",
+  "errorIncorrectPassword": "Your current password is incorrect.",
+  "errorInvalidCode": "The code is wrong or has expired. Request a new one.",
+  "errorTooManyRequests": "Too many attempts. Try again in a moment.",
+  "errorTooManyRequestsWait": "Too many attempts. Try again in {seconds, plural, =1{1 second} other{{seconds} seconds}}.",
+  "@errorTooManyRequestsWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSessionExpired": "Your session has ended. Log in again.",
+  "verifyEmailTitle": "Verify your email",
+  "twoFactorCodeTitle": "Enter your sign-in code",
+  "verifyCodeSubtitle": "We sent a 6-digit code to {email}. It expires in 5 minutes.",
+  "@verifyCodeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCodeLabel": "Verification code",
+  "verificationCodeHint": "6-digit code",
+  "verificationCodeRequired": "Enter the 6-digit code.",
+  "verifyCodeAction": "Verify",
+  "resendCode": "Resend code",
+  "resendCodeIn": "Resend code in {seconds}s",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeResent": "We sent you a new code.",
+  "twoFactorPasswordPrompt": "Enter your current password to change two-factor authentication.",
+  "unknownDevice": "Unknown device",
+  "@unknownDevice": {
+    "description": "Shown in access logs and active sessions when the device sent no name."
+  },
+  "chatAssistantName": "Fundsy",
+  "@chatAssistantName": {
+    "description": "The assistant's name, shown as the chat screen's title."
+  },
+  "chatAssistantTagline": "Your personal finance companion",
+  "@chatAssistantTagline": {
+    "description": "Under the assistant's name in the chat app bar."
+  },
+  "chatWelcomeTitle": "Hi {name}, I’m Fundsy",
+  "@chatWelcomeTitle": {
+    "description": "Heading of the empty chat.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWelcomeBody": "Your own companion for your personal finances. Ask me about your spending, budgets, goals and accounts, or anything about money.",
+  "@chatWelcomeBody": {
+    "description": "Under the empty chat's heading."
+  },
+  "chatSuggestionMonth": "How am I doing this month?",
+  "@chatSuggestionMonth": {
+    "description": "A suggested first question in the empty chat."
+  },
+  "chatSuggestionSpending": "Where does most of my money go?",
+  "@chatSuggestionSpending": {
+    "description": "A suggested first question in the empty chat."
+  },
+  "chatSuggestionGoals": "How can I reach my goals faster?",
+  "@chatSuggestionGoals": {
+    "description": "A suggested first question in the empty chat."
+  },
+  "chatSuggestionWhoAreYou": "What can you help me with?",
+  "@chatSuggestionWhoAreYou": {
+    "description": "A suggested first question in the empty chat."
+  },
+  "chatInputHint": "Message Fundsy",
+  "@chatInputHint": {
+    "description": "Hint of the chat's text box."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Tooltip of the chat's send button."
+  },
+  "chatDictate": "Dictate a message",
+  "@chatDictate": {
+    "description": "Tooltip of the chat's microphone button."
+  },
+  "chatNewConversation": "New conversation",
+  "@chatNewConversation": {
+    "description": "App bar action that clears the chat."
+  },
+  "chatTyping": "Fundsy is typing",
+  "@chatTyping": {
+    "description": "Accessibility label of the typing indicator."
+  },
+  "chatOffline": "You’re offline. Connect to the internet to chat with Fundsy.",
+  "@chatOffline": {
+    "description": "Banner above the chat input while offline."
+  },
+  "chatReplyFailed": "Fundsy couldn’t reply. {reason}",
+  "@chatReplyFailed": {
+    "description": "Under a message that got no reply.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDisclaimer": "Fundsy can make mistakes. Check important figures.",
+  "@chatDisclaimer": {
+    "description": "Small text under the chat input."
+  },
+  "chatCopied": "Message copied",
+  "@chatCopied": {
+    "description": "Snackbar after long-pressing a message."
+  },
+  "chatVoiceUnavailable": "Dictation isn’t available. Allow microphone access for Fundsy and try again.",
+  "@chatVoiceUnavailable": {
+    "description": "Dictation couldn't start."
+  },
+  "chatVoiceStopped": "Dictation stopped. Try again.",
+  "@chatVoiceStopped": {
+    "description": "Dictation failed."
+  },
+  "chatVoiceAllowMic": "Allow microphone access for Fundsy to dictate messages.",
+  "@chatVoiceAllowMic": {
+    "description": "Microphone permission denied."
+  },
+  "chatVoiceNeedsConnection": "Dictation needs a connection on this device.",
+  "@chatVoiceNeedsConnection": {
+    "description": "The speech recognizer needs the network."
+  },
+  "riskAnalysisRun": "Run analysis",
+  "@riskAnalysisRun": {
+    "description": "Button that starts a risk analysis."
+  },
+  "riskAnalysisRunAgain": "Run again",
+  "@riskAnalysisRunAgain": {
+    "description": "Button that runs a new risk analysis."
+  },
+  "riskAnalysisRunning": "Simulating thousands of possible futures…",
+  "@riskAnalysisRunning": {
+    "description": "Shown while the analysis runs."
+  },
+  "riskAnalysisIntroTitle": "See what could happen to your finances",
+  "@riskAnalysisIntroTitle": {
+    "description": "Empty state title."
+  },
+  "riskAnalysisIntroBody": "Fundsy simulates thousands of possible futures from your transactions, budgets, goals and debts, then scores each risk by how likely it is and how much it would cost you.",
+  "@riskAnalysisIntroBody": {
+    "description": "Empty state description."
+  },
+  "riskAnalysisOffline": "You’re offline. Connect to the internet to run a risk analysis.",
+  "@riskAnalysisOffline": {
+    "description": "Offline banner."
+  },
+  "riskAnalysisSettings": "Assumptions",
+  "@riskAnalysisSettings": {
+    "description": "Tooltip and sheet title for the analysis assumptions."
+  },
+  "riskEvaluationTitle": "Financial Risk Evaluation",
+  "@riskEvaluationTitle": {
+    "description": "Gauge card title."
+  },
+  "riskEvaluationLow": "You are less likely to experience financial risk",
+  "@riskEvaluationLow": {
+    "description": "Gauge headline fallback, low risk."
+  },
+  "riskEvaluationModerate": "You face a moderate level of financial risk",
+  "@riskEvaluationModerate": {
+    "description": "Gauge headline fallback, moderate risk."
+  },
+  "riskEvaluationHigh": "You are likely to face financial risk",
+  "@riskEvaluationHigh": {
+    "description": "Gauge headline fallback, high risk."
+  },
+  "riskEvaluationCritical": "Your finances are at serious risk",
+  "@riskEvaluationCritical": {
+    "description": "Gauge headline fallback, critical risk."
+  },
+  "riskEvaluationScore": "Risk score {score} of 100",
+  "@riskEvaluationScore": {
+    "description": "Accessibility label of the gauge.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "riskNarrativeUnavailable": "Fundsy’s explanation isn’t available right now. The numbers are still up to date.",
+  "@riskNarrativeUnavailable": {
+    "description": "Shown when the AI text is missing."
+  },
+  "riskNetWorthTitle": "Net worth outlook",
+  "@riskNetWorthTitle": {
+    "description": "Section title of the chart."
+  },
+  "riskNetWorthCaption": "Your possible net worth in {month}, most likely first.",
+  "@riskNetWorthCaption": {
+    "description": "Chart caption fallback.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "riskNetWorthNow": "Now",
+  "@riskNetWorthNow": {
+    "description": "Label of the current net worth."
+  },
+  "riskNetWorthMiddle": "Middle outcome",
+  "@riskNetWorthMiddle": {
+    "description": "Label of the median net worth."
+  },
+  "riskChartBelow": "Below {amount}",
+  "@riskChartBelow": {
+    "description": "Open-ended lowest bar.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riskChartAbove": "{amount} or more",
+  "@riskChartAbove": {
+    "description": "Open-ended highest bar.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riskChartRange": "{min} to {max}",
+  "@riskChartRange": {
+    "description": "A bar range.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "riskChartChance": "{percent} chance",
+  "@riskChartChance": {
+    "description": "Bar tooltip.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "riskRisksTitle": "Risks",
+  "@riskRisksTitle": {
+    "description": "Section title."
+  },
+  "riskRisksEmpty": "No significant risks found",
+  "@riskRisksEmpty": {
+    "description": "Empty risks title."
+  },
+  "riskRisksEmptyBody": "None of the simulated futures showed a risk worth flagging.",
+  "@riskRisksEmptyBody": {
+    "description": "Empty risks description."
+  },
+  "riskScoreFormula": "Likelihood {likelihood} × Impact {impact} = {score}",
+  "@riskScoreFormula": {
+    "description": "How a risk score is computed.",
+    "placeholders": {
+      "likelihood": {
+        "type": "String"
+      },
+      "impact": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "riskChanceAndImpact": "{percent} chance · about {amount} at stake",
+  "@riskChanceAndImpact": {
+    "description": "Risk card figures.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riskLevelLow": "Low",
+  "@riskLevelLow": {
+    "description": "Risk level."
+  },
+  "riskLevelModerate": "Moderate",
+  "@riskLevelModerate": {
+    "description": "Risk level."
+  },
+  "riskLevelHigh": "High",
+  "@riskLevelHigh": {
+    "description": "Risk level."
+  },
+  "riskLevelCritical": "Critical",
+  "@riskLevelCritical": {
+    "description": "Risk level."
+  },
+  "riskKindCashShortfall": "Cash shortfall",
+  "@riskKindCashShortfall": {
+    "description": "Risk kind."
+  },
+  "riskKindUnpaidObligations": "Unpaid bills",
+  "@riskKindUnpaidObligations": {
+    "description": "Risk kind."
+  },
+  "riskKindNetWorthDecline": "Net worth decline",
+  "@riskKindNetWorthDecline": {
+    "description": "Risk kind."
+  },
+  "riskKindLowEmergencyFund": "Low emergency fund",
+  "@riskKindLowEmergencyFund": {
+    "description": "Risk kind."
+  },
+  "riskKindIncomeLoss": "Income loss",
+  "@riskKindIncomeLoss": {
+    "description": "Risk kind."
+  },
+  "riskKindDebtOverdue": "Overdue debt",
+  "@riskKindDebtOverdue": {
+    "description": "Risk kind."
+  },
+  "riskKindDebtOffTrack": "Debt off track",
+  "@riskKindDebtOffTrack": {
+    "description": "Risk kind."
+  },
+  "riskKindGoalMissed": "Missed goal",
+  "@riskKindGoalMissed": {
+    "description": "Risk kind."
+  },
+  "riskKindGoalOffTrack": "Goal off track",
+  "@riskKindGoalOffTrack": {
+    "description": "Risk kind."
+  },
+  "riskKindBudgetOverrun": "Budget overrun",
+  "@riskKindBudgetOverrun": {
+    "description": "Risk kind."
+  },
+  "riskKindUnknown": "Risk",
+  "@riskKindUnknown": {
+    "description": "Risk kind the app does not know."
+  },
+  "riskRecommendationsTitle": "Recommendations",
+  "@riskRecommendationsTitle": {
+    "description": "Section title."
+  },
+  "riskPriorityHigh": "High priority",
+  "@riskPriorityHigh": {
+    "description": "Recommendation priority."
+  },
+  "riskPriorityMedium": "Medium priority",
+  "@riskPriorityMedium": {
+    "description": "Recommendation priority."
+  },
+  "riskPriorityLow": "Low priority",
+  "@riskPriorityLow": {
+    "description": "Recommendation priority."
+  },
+  "riskActionOpenBudget": "Open budget",
+  "@riskActionOpenBudget": {
+    "description": "Recommendation button."
+  },
+  "riskActionOpenGoal": "Open goal",
+  "@riskActionOpenGoal": {
+    "description": "Recommendation button."
+  },
+  "riskActionOpenAccount": "Open account",
+  "@riskActionOpenAccount": {
+    "description": "Recommendation button."
+  },
+  "riskActionOpenPlan": "Open plan",
+  "@riskActionOpenPlan": {
+    "description": "Recommendation button."
+  },
+  "riskActionOpenSchedules": "Open scheduled transactions",
+  "@riskActionOpenSchedules": {
+    "description": "Recommendation button."
+  },
+  "riskFooter": "Based on {count} simulated futures over {months} months · {date}",
+  "@riskFooter": {
+    "description": "Footer under the results.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "riskUsedEstimates": "Based on your estimates, not your transaction history.",
+  "@riskUsedEstimates": {
+    "description": "Shown when estimates were used."
+  },
+  "riskSettingsHorizon": "Time frame",
+  "@riskSettingsHorizon": {
+    "description": "Assumption field."
+  },
+  "riskHorizonOption": "{months} months",
+  "@riskHorizonOption": {
+    "description": "Horizon option.",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "riskSettingsIncomeStability": "Income",
+  "@riskSettingsIncomeStability": {
+    "description": "Assumption field."
+  },
+  "riskSettingsIncomeLoss": "Chance of losing your income",
+  "@riskSettingsIncomeLoss": {
+    "description": "Assumption field."
+  },
+  "riskSettingsEmergencies": "Unexpected expenses",
+  "@riskSettingsEmergencies": {
+    "description": "Assumption field."
+  },
+  "riskSettingsDebtStrategy": "Extra debt payments go to",
+  "@riskSettingsDebtStrategy": {
+    "description": "Assumption field."
+  },
+  "riskSettingsExtraPayment": "Extra debt payment a month",
+  "@riskSettingsExtraPayment": {
+    "description": "Assumption field."
+  },
+  "incomeStabilityStable": "Stable (salary)",
+  "@incomeStabilityStable": {
+    "description": "Income stability."
+  },
+  "incomeStabilityVariable": "Varies month to month",
+  "@incomeStabilityVariable": {
+    "description": "Income stability."
+  },
+  "incomeStabilityFreelance": "Freelance or business",
+  "@incomeStabilityFreelance": {
+    "description": "Income stability."
+  },
+  "incomeLossRiskNone": "None",
+  "@incomeLossRiskNone": {
+    "description": "Income loss risk."
+  },
+  "incomeLossRiskLow": "Low",
+  "@incomeLossRiskLow": {
+    "description": "Income loss risk."
+  },
+  "incomeLossRiskMedium": "Medium",
+  "@incomeLossRiskMedium": {
+    "description": "Income loss risk."
+  },
+  "incomeLossRiskHigh": "High",
+  "@incomeLossRiskHigh": {
+    "description": "Income loss risk."
+  },
+  "emergencyFrequencyNone": "None",
+  "@emergencyFrequencyNone": {
+    "description": "Emergency frequency."
+  },
+  "emergencyFrequencyRare": "Rare (about every two years)",
+  "@emergencyFrequencyRare": {
+    "description": "Emergency frequency."
+  },
+  "emergencyFrequencyOccasional": "Occasional (about once a year)",
+  "@emergencyFrequencyOccasional": {
+    "description": "Emergency frequency."
+  },
+  "emergencyFrequencyFrequent": "Frequent (about twice a year)",
+  "@emergencyFrequencyFrequent": {
+    "description": "Emergency frequency."
+  },
+  "debtStrategyAvalanche": "Highest interest first",
+  "@debtStrategyAvalanche": {
+    "description": "Debt strategy."
+  },
+  "debtStrategySnowball": "Smallest balance first",
+  "@debtStrategySnowball": {
+    "description": "Debt strategy."
+  },
+  "riskEstimatesTitle": "Tell Fundsy about a typical month",
+  "@riskEstimatesTitle": {
+    "description": "Estimates sheet title."
+  },
+  "riskEstimatesBody": "Fundsy needs three complete months of transactions to learn your patterns. Until then, enter your usual monthly income and spending.",
+  "@riskEstimatesBody": {
+    "description": "Estimates sheet description."
+  },
+  "riskEstimatesIncome": "Monthly income",
+  "@riskEstimatesIncome": {
+    "description": "Estimates field."
+  },
+  "riskEstimatesExpenses": "Monthly spending",
+  "@riskEstimatesExpenses": {
+    "description": "Estimates field."
+  },
+  "errorRiskHistoryTooShort": "A risk analysis needs at least three complete months of transactions, or your estimates.",
+  "@errorRiskHistoryTooShort": {
+    "description": "Too little history for a risk analysis."
+  },
+  "errorNoInternet": "No internet connection.",
+  "@errorNoInternet": {
+    "description": "Shown when a feature that needs the server is used while the device is offline."
+  },
+  "errorServerUnavailable": "Server not available. Try again later.",
+  "@errorServerUnavailable": {
+    "description": "Shown when the Fundsy server can’t be reached or answers with an error."
+  },
+  "errorChatQuotaExceeded": "You’ve used today’s chat allowance. You can chat with Fundsy again at {time}.",
+  "@errorChatQuotaExceeded": {
+    "description": "The chat's daily token allowance is used up.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLimitReachedTitle": "Daily chat limit reached",
+  "@chatLimitReachedTitle": {
+    "description": "Replaces the chat input once the daily allowance is used up."
+  },
+  "chatLimitReachedBody": "You can chat with Fundsy again at {time}.",
+  "@chatLimitReachedBody": {
+    "description": "Under the daily limit title; time is when it resets.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAllowanceLow": "{percent}% of today’s chat allowance left",
+  "@chatAllowanceLow": {
+    "description": "Under the chat input when less than a third of the daily allowance is left.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingTitleMorning": "Good morning, {name}",
+  "@greetingTitleMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingTitleAfternoon": "Good afternoon, {name}",
+  "@greetingTitleAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingTitleEvening": "Good evening, {name}",
+  "@greetingTitleEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingTitleNight": "Hello, {name}",
+  "@greetingTitleNight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExpiredTitle": "Session expired",
+  "sessionExpiredBody": "Log in again to sync your data with the server. If you don’t, your data stays on this device and you can keep using Fundsy offline.",
+  "sessionExpiredNotNow": "Not now",
+  "reauthTitle": "Log in again",
+  "reauthSubtitle": "Your session has expired. Log in to sync your data with the server.",
+  "switchAccountTitle": "Log in to another account?",
+  "switchAccountBody": "The data of {email} on this device will be erased. Changes that haven’t been synced yet will be lost forever.",
+  "@switchAccountBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "switchAccountConfirm": "Erase and log in",
+  "chatSessionExpired": "Your session has expired. Log in to keep chatting with Fundsy.",
+  "riskSessionExpired": "Your session has expired. Log in to run a risk analysis."
+}
