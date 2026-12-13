@@ -200,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @logOutConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Logging out erases this device’s data. Your changes are uploaded first, and everything comes back when you log in again.'**
+  /// **'Your latest changes are saved to your account first. Then your data is removed from this phone, and it all comes back when you log in again.'**
   String get logOutConfirmBody;
 
   /// No description provided for @logOutFailed.
@@ -296,7 +296,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'This permanently erases your accounts, transactions, budgets, goals and preferences, on the server and on this device. It can’t be undone.'**
+  /// **'This permanently deletes your account and everything in it: your accounts, transactions, budgets, goals and settings. This can’t be undone.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountFailed.
@@ -320,7 +320,7 @@ abstract class AppLocalizations {
   /// No description provided for @logOutUploading.
   ///
   /// In en, this message translates to:
-  /// **'Uploading your changes…'**
+  /// **'Saving your latest changes…'**
   String get logOutUploading;
 
   /// No description provided for @logOutInProgress.
@@ -329,22 +329,22 @@ abstract class AppLocalizations {
   /// **'Logging out…'**
   String get logOutInProgress;
 
-  /// No description provided for @serverWakeUpHint.
+  /// No description provided for @waitAMomentHint.
   ///
   /// In en, this message translates to:
-  /// **'This can take a minute while the server wakes up.'**
-  String get serverWakeUpHint;
+  /// **'This may take a moment.'**
+  String get waitAMomentHint;
 
   /// No description provided for @logOutUnsyncedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Some changes aren’t uploaded'**
+  /// **'Some changes aren’t saved yet'**
   String get logOutUnsyncedTitle;
 
   /// No description provided for @logOutUnsyncedBody.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 change couldn’t be uploaded} other{{count} changes couldn’t be uploaded}}. Logging out now erases {count, plural, =1{it} other{them}} for good.'**
+  /// **'{count, plural, =1{1 change isn’t} other{{count} changes aren’t}} saved to your account yet. If you log out now, {count, plural, =1{it will} other{they will}} be lost. Connect to the internet and try again to keep {count, plural, =1{it} other{them}}.'**
   String logOutUnsyncedBody(int count);
 
   /// No description provided for @logOutAnyway.
@@ -494,13 +494,13 @@ abstract class AppLocalizations {
   /// No description provided for @preferencesSync.
   ///
   /// In en, this message translates to:
-  /// **'Sync'**
+  /// **'Backup'**
   String get preferencesSync;
 
   /// No description provided for @syncOffline.
   ///
   /// In en, this message translates to:
-  /// **'You’re offline. Changes are saved on this device and sync when you’re back online.'**
+  /// **'You’re offline. Your changes are saved on this phone and will be backed up when you’re connected again.'**
   String get syncOffline;
 
   /// No description provided for @syncChecking.
@@ -512,31 +512,31 @@ abstract class AppLocalizations {
   /// No description provided for @syncUpToDate.
   ///
   /// In en, this message translates to:
-  /// **'Everything is in sync.'**
+  /// **'Everything is backed up.'**
   String get syncUpToDate;
 
   /// No description provided for @syncOfflinePending.
   ///
   /// In en, this message translates to:
-  /// **'You’re offline. Changes sync when you’re back online.'**
+  /// **'You’re offline. Your changes will be backed up when you’re connected again.'**
   String get syncOfflinePending;
 
   /// No description provided for @syncUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Changes are saved on this device. The server can’t be reached right now, so they sync later.'**
+  /// **'Your changes are saved on this phone. Fundsy will back them up as soon as it can.'**
   String get syncUnavailable;
 
   /// No description provided for @syncPushed.
   ///
   /// In en, this message translates to:
-  /// **'Synced with the server.'**
+  /// **'All your changes are backed up.'**
   String get syncPushed;
 
   /// No description provided for @syncIdle.
   ///
   /// In en, this message translates to:
-  /// **'Changes are saved on this device and sync automatically.'**
+  /// **'Your changes are saved on this phone and backed up automatically.'**
   String get syncIdle;
 
   /// No description provided for @securityPassword.
@@ -632,7 +632,7 @@ abstract class AppLocalizations {
   /// No description provided for @accessActionOtpRequest.
   ///
   /// In en, this message translates to:
-  /// **'OTP request'**
+  /// **'Verification code sent'**
   String get accessActionOtpRequest;
 
   /// No description provided for @accessActionLogOut.
@@ -644,7 +644,7 @@ abstract class AppLocalizations {
   /// No description provided for @accessActionSync.
   ///
   /// In en, this message translates to:
-  /// **'Sync'**
+  /// **'Backup'**
   String get accessActionSync;
 
   /// No description provided for @accessStatusSuccess.
@@ -686,7 +686,7 @@ abstract class AppLocalizations {
   /// No description provided for @activeSessions.
   ///
   /// In en, this message translates to:
-  /// **'Active sessions'**
+  /// **'Signed-in devices'**
   String get activeSessions;
 
   /// No description provided for @sessionThisDevice.
@@ -1064,7 +1064,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorTransactionKindLocked.
   ///
   /// In en, this message translates to:
-  /// **'A transaction’s kind can’t be changed.'**
+  /// **'This transaction’s type can’t be changed.'**
   String get errorTransactionKindLocked;
 
   /// No description provided for @errorTransferWithinBudgetHasNoCategory.
@@ -1118,7 +1118,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorRecordNotFound.
   ///
   /// In en, this message translates to:
-  /// **'This record doesn’t exist anymore.'**
+  /// **'This item doesn’t exist anymore.'**
   String get errorRecordNotFound;
 
   /// No description provided for @errorBudgetOrGoalNotFound.
@@ -2720,7 +2720,7 @@ abstract class AppLocalizations {
   /// No description provided for @netWorthLoadFailed.
   ///
   /// In en, this message translates to:
-  /// **'We couldn’t load your net worth.'**
+  /// **'Couldn’t load your net worth.'**
   String get netWorthLoadFailed;
 
   /// No description provided for @accountsLoadFailed.
@@ -4283,7 +4283,7 @@ abstract class AppLocalizations {
   /// No description provided for @voiceUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Voice search isn’t available. Allow microphone access for Fundsy and try again.'**
+  /// **'Voice search isn’t available. Allow Fundsy to use the microphone and try again.'**
   String get voiceUnavailable;
 
   /// No description provided for @voiceStopped.
@@ -4307,7 +4307,7 @@ abstract class AppLocalizations {
   /// No description provided for @voiceNeedsConnection.
   ///
   /// In en, this message translates to:
-  /// **'Voice search needs a connection on this device.'**
+  /// **'Voice search needs an internet connection.'**
   String get voiceNeedsConnection;
 
   /// No description provided for @listeningEllipsis.
@@ -4565,7 +4565,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorReceiptAiUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Receipt reading isn’t available right now. Try again later, or enter the details yourself.'**
+  /// **'Receipt scanning isn’t available right now. Try again later, or enter the details yourself.'**
   String get errorReceiptAiUnavailable;
 
   /// No description provided for @cameraPermissionDenied.
@@ -4763,13 +4763,13 @@ abstract class AppLocalizations {
   /// No description provided for @statementDefaultUsage.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Used for 1 record without a category} other{Used for {count} records without a category}}'**
+  /// **'{count, plural, =1{Used for 1 transaction without a category} other{Used for {count} transactions without a category}}'**
   String statementDefaultUsage(int count);
 
   /// No description provided for @statementRecords.
   ///
   /// In en, this message translates to:
-  /// **'Records'**
+  /// **'Transactions'**
   String get statementRecords;
 
   /// No description provided for @statementUsesDefault.
@@ -4817,13 +4817,13 @@ abstract class AppLocalizations {
   /// No description provided for @statementIssueNoRecords.
   ///
   /// In en, this message translates to:
-  /// **'The file has no records under the headings.'**
+  /// **'The file has no transactions under the headings.'**
   String get statementIssueNoRecords;
 
   /// No description provided for @statementIssueTooManyRecords.
   ///
   /// In en, this message translates to:
-  /// **'The file has more than {max} records. Split it into smaller files.'**
+  /// **'The file has more than {max} transactions. Split it into smaller files.'**
   String statementIssueTooManyRecords(String max);
 
   /// No description provided for @statementIssueDateTimeMissing.
@@ -4907,13 +4907,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorStatementUnreadable.
   ///
   /// In en, this message translates to:
-  /// **'The file isn’t a readable CSV file.'**
+  /// **'This file can’t be read. Make sure it’s a CSV file.'**
   String get errorStatementUnreadable;
 
   /// No description provided for @errorStatementNotReady.
   ///
   /// In en, this message translates to:
-  /// **'Fix the records that failed before importing.'**
+  /// **'Fix the rows that failed before importing.'**
   String get errorStatementNotReady;
 
   /// No description provided for @statementNoExpenseCategories.
@@ -4955,7 +4955,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorStatementDuplicate.
   ///
   /// In en, this message translates to:
-  /// **'Some of these records were already imported into this account.'**
+  /// **'Some of these transactions were already imported into this account.'**
   String get errorStatementDuplicate;
 
   /// No description provided for @errorStatementPdfPasswordRequired.
@@ -4973,7 +4973,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorStatementPdfNoText.
   ///
   /// In en, this message translates to:
-  /// **'This PDF has no readable text (it may be a scan). Export your statement as a CSV file instead.'**
+  /// **'This PDF has no readable text (it may be a scanned image). Download your statement as a CSV file instead.'**
   String get errorStatementPdfNoText;
 
   /// No description provided for @errorStatementPdfNoTable.
@@ -5069,19 +5069,19 @@ abstract class AppLocalizations {
   /// No description provided for @errorBiometricNotEnrolled.
   ///
   /// In en, this message translates to:
-  /// **'Set up a fingerprint or face unlock on this device first.'**
+  /// **'Set up a fingerprint or face unlock in your phone’s settings first.'**
   String get errorBiometricNotEnrolled;
 
   /// No description provided for @errorBiometricUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'This device doesn’t support biometrics.'**
+  /// **'This phone doesn’t support fingerprint or face unlock.'**
   String get errorBiometricUnsupported;
 
   /// No description provided for @errorBiometricLockedOut.
   ///
   /// In en, this message translates to:
-  /// **'Too many attempts. Try again later or use your device’s PIN.'**
+  /// **'Too many attempts. Try again later or use your phone’s PIN.'**
   String get errorBiometricLockedOut;
 
   /// No description provided for @securityAuthentication.
@@ -5093,7 +5093,7 @@ abstract class AppLocalizations {
   /// No description provided for @biometricTitle.
   ///
   /// In en, this message translates to:
-  /// **'Biometrics'**
+  /// **'Fingerprint or face unlock'**
   String get biometricTitle;
 
   /// No description provided for @biometricDescription.
@@ -5105,13 +5105,13 @@ abstract class AppLocalizations {
   /// No description provided for @biometricEnableReason.
   ///
   /// In en, this message translates to:
-  /// **'Confirm it’s you to turn on biometric unlock.'**
+  /// **'Confirm it’s you to turn on fingerprint or face unlock.'**
   String get biometricEnableReason;
 
   /// No description provided for @biometricDisableReason.
   ///
   /// In en, this message translates to:
-  /// **'Confirm it’s you to turn off biometric unlock.'**
+  /// **'Confirm it’s you to turn off fingerprint or face unlock.'**
   String get biometricDisableReason;
 
   /// No description provided for @appLockReason.
@@ -5129,7 +5129,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLockBody.
   ///
   /// In en, this message translates to:
-  /// **'Use your fingerprint, face or device PIN to continue.'**
+  /// **'Use your fingerprint, face or phone PIN to continue.'**
   String get appLockBody;
 
   /// No description provided for @appLockUnlock.
@@ -5315,7 +5315,7 @@ abstract class AppLocalizations {
   /// No description provided for @statementNothingNew.
   ///
   /// In en, this message translates to:
-  /// **'Every record in this file is already in this account.'**
+  /// **'Every transaction in this file is already in this account.'**
   String get statementNothingNew;
 
   /// No description provided for @errorInvalidCredentials.
@@ -5381,7 +5381,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorSessionExpired.
   ///
   /// In en, this message translates to:
-  /// **'Your session has ended. Log in again.'**
+  /// **'You’ve been logged out. Please log in again.'**
   String get errorSessionExpired;
 
   /// No description provided for @verifyEmailTitle.
@@ -5561,13 +5561,13 @@ abstract class AppLocalizations {
   /// Dictation couldn't start.
   ///
   /// In en, this message translates to:
-  /// **'Dictation isn’t available. Allow microphone access for Fundsy and try again.'**
+  /// **'Voice typing isn’t available. Allow Fundsy to use the microphone and try again.'**
   String get chatVoiceUnavailable;
 
   /// Dictation failed.
   ///
   /// In en, this message translates to:
-  /// **'Dictation stopped. Try again.'**
+  /// **'Voice typing stopped. Try again.'**
   String get chatVoiceStopped;
 
   /// Microphone permission denied.
@@ -5579,7 +5579,7 @@ abstract class AppLocalizations {
   /// The speech recognizer needs the network.
   ///
   /// In en, this message translates to:
-  /// **'Dictation needs a connection on this device.'**
+  /// **'Voice typing needs an internet connection.'**
   String get chatVoiceNeedsConnection;
 
   /// Button that starts a risk analysis.
@@ -6053,19 +6053,19 @@ abstract class AppLocalizations {
   /// Shown when a feature that needs the server is used while the device is offline.
   ///
   /// In en, this message translates to:
-  /// **'No internet connection.'**
+  /// **'You’re not connected to the internet.'**
   String get errorNoInternet;
 
   /// Shown when the Fundsy server can’t be reached or answers with an error.
   ///
   /// In en, this message translates to:
-  /// **'Server not available. Try again later.'**
+  /// **'Fundsy couldn’t connect right now. Please try again in a moment.'**
   String get errorServerUnavailable;
 
   /// The chat's daily token allowance is used up.
   ///
   /// In en, this message translates to:
-  /// **'You’ve used today’s chat allowance. You can chat with Fundsy again at {time}.'**
+  /// **'You’ve reached today’s chat limit. You can chat with Fundsy again at {time}.'**
   String errorChatQuotaExceeded(String time);
 
   /// Replaces the chat input once the daily allowance is used up.
@@ -6083,7 +6083,7 @@ abstract class AppLocalizations {
   /// Under the chat input when less than a third of the daily allowance is left.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of today’s chat allowance left'**
+  /// **'{percent}% of today’s chat limit left'**
   String chatAllowanceLow(String percent);
 
   /// No description provided for @greetingTitleMorning.
@@ -6113,13 +6113,13 @@ abstract class AppLocalizations {
   /// No description provided for @sessionExpiredTitle.
   ///
   /// In en, this message translates to:
-  /// **'Session expired'**
+  /// **'Please log in again'**
   String get sessionExpiredTitle;
 
   /// No description provided for @sessionExpiredBody.
   ///
   /// In en, this message translates to:
-  /// **'Log in again to sync your data with the server. If you don’t, your data stays on this device and you can keep using Fundsy offline.'**
+  /// **'For your security, you’ve been logged out. Log in to keep your data backed up. You can also keep using Fundsy without logging in: your data stays on this phone.'**
   String get sessionExpiredBody;
 
   /// No description provided for @sessionExpiredNotNow.
@@ -6137,7 +6137,7 @@ abstract class AppLocalizations {
   /// No description provided for @reauthSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your session has expired. Log in to sync your data with the server.'**
+  /// **'Log in again to keep your data backed up.'**
   String get reauthSubtitle;
 
   /// No description provided for @switchAccountTitle.
@@ -6149,7 +6149,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'The data of {email} on this device will be erased. Changes that haven’t been synced yet will be lost forever.'**
+  /// **'The data of {email} will be removed from this phone. Any changes that haven’t been backed up will be lost.'**
   String switchAccountBody(String email);
 
   /// No description provided for @switchAccountConfirm.
@@ -6161,13 +6161,13 @@ abstract class AppLocalizations {
   /// No description provided for @chatSessionExpired.
   ///
   /// In en, this message translates to:
-  /// **'Your session has expired. Log in to keep chatting with Fundsy.'**
+  /// **'Log in again to keep chatting with Fundsy.'**
   String get chatSessionExpired;
 
   /// No description provided for @riskSessionExpired.
   ///
   /// In en, this message translates to:
-  /// **'Your session has expired. Log in to run a risk analysis.'**
+  /// **'Log in again to run a risk analysis.'**
   String get riskSessionExpired;
 
   /// No description provided for @forgotPassword.

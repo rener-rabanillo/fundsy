@@ -13,7 +13,8 @@ String appErrorMessage(BuildContext context, Object error, {String? notFound}) {
   final l10n = context.l10n;
   return switch (error) {
     AppException(:final code?, :final args) => _codeMessage(l10n, code, args),
-    AppException(:final message) => message,
+    // `message` is English developer text: never shown.
+    AppException() => l10n.commonSomethingWentWrong,
     ArgumentError() => l10n.errorCheckEntries,
     StateError() => notFound ?? l10n.errorRecordNotFound,
     _ => l10n.commonSomethingWentWrong,
@@ -68,6 +69,7 @@ String _codeMessage(AppLocalizations l10n, AppErrorCode code, Map<String, Object
     AppErrorCode.biometricLockedOut => l10n.errorBiometricLockedOut,
     AppErrorCode.serverUnavailable => l10n.errorServerUnavailable,
     AppErrorCode.offline => l10n.errorNoInternet,
+    AppErrorCode.requestRefused => l10n.commonSomethingWentWrong,
     AppErrorCode.invalidCredentials => l10n.errorInvalidCredentials,
     AppErrorCode.emailNotVerified => l10n.errorEmailNotVerified,
     AppErrorCode.emailTaken => l10n.errorEmailTaken,

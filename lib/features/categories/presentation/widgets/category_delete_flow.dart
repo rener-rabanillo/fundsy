@@ -77,7 +77,7 @@ Future<bool> deleteCategoryWithPrompt(BuildContext context, WidgetRef ref, Categ
   try {
     await ref.read(deleteCategoryProvider)(category.id, replacementId: replacementId);
   } on DependencyException catch (error) {
-    if (context.mounted) await showCannotDeleteCategory(context, error.message);
+    if (context.mounted) await showCannotDeleteCategory(context, categoryErrorMessage(context, error));
     return false;
   } catch (error) {
     if (context.mounted) showCategorySnackBar(context, categoryErrorMessage(context, error));

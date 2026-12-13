@@ -63,7 +63,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get logOutConfirmBody =>
-      'Buburahin ng pag-log out ang data sa device na ito. Ia-upload muna ang iyong mga pagbabago, at babalik ang lahat kapag nag-log in ka muli.';
+      'Ise-save muna sa iyong account ang mga huling pagbabago. Pagkatapos, aalisin ang iyong data sa phone na ito, at babalik ang lahat kapag nag-log in ka muli.';
 
   @override
   String get logOutFailed => 'Hindi maka-log out. Pakisubukang muli.';
@@ -114,7 +114,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Permanenteng buburahin nito ang iyong mga account, transaksyon, budget, layunin at kagustuhan, sa server at sa device na ito. Hindi na ito maibabalik.';
+      'Permanenteng buburahin nito ang iyong account at lahat ng laman nito: mga account, transaksyon, budget, layunin at setting. Hindi na ito maibabalik.';
 
   @override
   String get deleteAccountFailed =>
@@ -129,26 +129,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String get deleteAccountInProgress => 'Binubura ang iyong account…';
 
   @override
-  String get logOutUploading => 'Ina-upload ang iyong mga pagbabago…';
+  String get logOutUploading => 'Sine-save ang iyong mga huling pagbabago…';
 
   @override
   String get logOutInProgress => 'Nagla-log out…';
 
   @override
-  String get serverWakeUpHint =>
-      'Maaaring abutin ito ng isang minuto habang gumigising ang server.';
+  String get waitAMomentHint => 'Maaaring abutin ito nang ilang sandali.';
 
   @override
-  String get logOutUnsyncedTitle => 'May mga pagbabagong hindi na-upload';
+  String get logOutUnsyncedTitle => 'May mga pagbabagong hindi pa naka-save';
 
   @override
   String logOutUnsyncedBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pagbabago ang hindi na-upload',
+      other: '$count pagbabago ang hindi pa naka-save sa iyong account',
     );
-    return '$_temp0. Kapag nag-log out ka ngayon, tuluyan na itong mabubura.';
+    return '$_temp0. Kapag nag-log out ka ngayon, mawawala ang mga ito. Kumonekta sa internet at subukang muli para hindi mawala.';
   }
 
   @override
@@ -231,32 +230,32 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi ma-save ang iyong mga kagustuhan. Pakisubukang muli.';
 
   @override
-  String get preferencesSync => 'Sync';
+  String get preferencesSync => 'Backup';
 
   @override
   String get syncOffline =>
-      'Offline ka. Naka-save sa device na ito ang mga pagbabago at masi-sync kapag online ka na ulit.';
+      'Offline ka. Naka-save sa phone na ito ang iyong mga pagbabago at iba-backup ang mga ito kapag nakakonekta ka na ulit.';
 
   @override
   String get syncChecking => 'Tinitingnan ang iyong koneksyon…';
 
   @override
-  String get syncUpToDate => 'Naka-sync na ang lahat.';
+  String get syncUpToDate => 'Naka-backup na ang lahat.';
 
   @override
   String get syncOfflinePending =>
-      'Offline ka. Masi-sync ang mga pagbabago kapag online ka na ulit.';
+      'Offline ka. Iba-backup ang iyong mga pagbabago kapag nakakonekta ka na ulit.';
 
   @override
   String get syncUnavailable =>
-      'Naka-save sa device na ito ang mga pagbabago. Hindi maabot ang server ngayon, kaya masi-sync ang mga ito mamaya.';
+      'Naka-save sa phone na ito ang iyong mga pagbabago. Iba-backup ito ng Fundsy sa lalong madaling panahon.';
 
   @override
-  String get syncPushed => 'Naka-sync sa server.';
+  String get syncPushed => 'Naka-backup na ang lahat ng iyong pagbabago.';
 
   @override
   String get syncIdle =>
-      'Naka-save sa device na ito ang mga pagbabago at awtomatikong masi-sync.';
+      'Naka-save sa phone na ito ang iyong mga pagbabago at awtomatikong naiba-backup.';
 
   @override
   String get securityPassword => 'Password';
@@ -308,13 +307,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accessActionLogIn => 'Pag-log in';
 
   @override
-  String get accessActionOtpRequest => 'Paghingi ng OTP';
+  String get accessActionOtpRequest => 'Nagpadala ng verification code';
 
   @override
   String get accessActionLogOut => 'Pag-log out';
 
   @override
-  String get accessActionSync => 'Sync';
+  String get accessActionSync => 'Backup';
 
   @override
   String get accessStatusSuccess => 'Matagumpay';
@@ -335,7 +334,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accessLogStatus => 'Status';
 
   @override
-  String get activeSessions => 'Mga aktibong session';
+  String get activeSessions => 'Mga naka-sign in na device';
 
   @override
   String get sessionThisDevice => 'Ang device na ito';
@@ -603,7 +602,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get errorTransactionKindLocked =>
-      'Hindi mapapalitan ang uri ng transaksyon.';
+      'Hindi mapapalitan ang uri ng transaksyong ito.';
 
   @override
   String get errorTransferWithinBudgetHasNoCategory =>
@@ -637,7 +636,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Wala na ang transaksyong ito o ang isa sa mga account nito.';
 
   @override
-  String get errorRecordNotFound => 'Wala na ang record na ito.';
+  String get errorRecordNotFound => 'Wala na ang item na ito.';
 
   @override
   String get errorBudgetOrGoalNotFound => 'Wala na ang budget o layuning ito.';
@@ -1514,7 +1513,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get liabilities => 'Mga Pananagutan';
 
   @override
-  String get netWorthLoadFailed => 'Hindi namin ma-load ang iyong net worth.';
+  String get netWorthLoadFailed => 'Hindi ma-load ang iyong net worth.';
 
   @override
   String get accountsLoadFailed => 'Hindi ma-load ang iyong mga account.';
@@ -2463,7 +2462,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get voiceUnavailable =>
-      'Hindi available ang voice search. Payagan ang Fundsy na gamitin ang mikropono at subukang muli.';
+      'Hindi magamit ang voice search. Payagan ang Fundsy na gamitin ang mikropono at subukang muli.';
 
   @override
   String get voiceStopped => 'Huminto ang voice search. Subukang muli.';
@@ -2478,7 +2477,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get voiceNeedsConnection =>
-      'Kailangan ng koneksyon ng voice search sa device na ito.';
+      'Kailangan ng internet para sa voice search.';
 
   @override
   String get listeningEllipsis => 'Nakikinig…';
@@ -2639,7 +2638,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get errorReceiptAiUnavailable =>
-      'Hindi magamit ang pagbasa ng resibo sa ngayon. Subukan ulit mamaya, o ilagay mo mismo ang mga detalye.';
+      'Hindi magamit ang pag-scan ng resibo sa ngayon. Subukan ulit mamaya, o ilagay mo mismo ang mga detalye.';
 
   @override
   String get cameraPermissionDenied =>
@@ -2757,13 +2756,13 @@ class AppLocalizationsFil extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Gagamitin sa $count record na walang kategorya',
+      other: 'Gagamitin sa $count transaksyong walang kategorya',
     );
     return '$_temp0';
   }
 
   @override
-  String get statementRecords => 'Mga record';
+  String get statementRecords => 'Mga transaksyon';
 
   @override
   String get statementUsesDefault => 'Default na kategorya';
@@ -2808,11 +2807,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get statementIssueNoRecords =>
-      'Walang record ang file sa ilalim ng mga heading.';
+      'Walang transaksyon ang file sa ilalim ng mga heading.';
 
   @override
   String statementIssueTooManyRecords(String max) {
-    return 'Mahigit $max ang record sa file. Hatiin ito sa mas maliliit na file.';
+    return 'Mahigit $max ang transaksyon sa file. Hatiin ito sa mas maliliit na file.';
   }
 
   @override
@@ -2871,11 +2870,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get errorStatementTooLarge => 'Mas malaki sa 5 MB ang file.';
 
   @override
-  String get errorStatementUnreadable => 'Hindi nababasang CSV file ito.';
+  String get errorStatementUnreadable =>
+      'Hindi mabasa ang file na ito. Siguraduhing CSV file ito.';
 
   @override
   String get errorStatementNotReady =>
-      'Ayusin muna ang mga record na hindi pumasa bago mag-import.';
+      'Ayusin muna ang mga row na hindi pumasa bago mag-import.';
 
   @override
   String get statementNoExpenseCategories =>
@@ -2900,7 +2900,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get errorStatementDuplicate =>
-      'Na-import na sa account na ito ang ilan sa mga record na ito.';
+      'Na-import na sa account na ito ang ilan sa mga transaksyong ito.';
 
   @override
   String get errorStatementPdfPasswordRequired =>
@@ -2912,7 +2912,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get errorStatementPdfNoText =>
-      'Walang nababasang teksto ang PDF na ito (baka scan ito). I-export na lang ang iyong statement bilang CSV file.';
+      'Walang nababasang teksto ang PDF na ito (baka larawan itong na-scan). I-download na lang ang iyong statement bilang CSV file.';
 
   @override
   String get errorStatementPdfNoTable =>
@@ -2965,21 +2965,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get errorBiometricNotEnrolled =>
-      'Mag-set up muna ng fingerprint o face unlock sa device na ito.';
+      'Mag-set up muna ng fingerprint o face unlock sa settings ng iyong phone.';
 
   @override
   String get errorBiometricUnsupported =>
-      'Hindi sinusuportahan ng device na ito ang biometrics.';
+      'Hindi sinusuportahan ng phone na ito ang fingerprint o face unlock.';
 
   @override
   String get errorBiometricLockedOut =>
-      'Masyadong maraming subok. Subukan ulit mamaya o gamitin ang PIN ng iyong device.';
+      'Masyadong maraming pagsubok. Subukang muli mamaya o gamitin ang PIN ng iyong phone.';
 
   @override
   String get securityAuthentication => 'Authentication';
 
   @override
-  String get biometricTitle => 'Biometrics';
+  String get biometricTitle => 'Fingerprint o face unlock';
 
   @override
   String get biometricDescription =>
@@ -2987,11 +2987,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get biometricEnableReason =>
-      'Kumpirmahin na ikaw ito para i-on ang biometric unlock.';
+      'Kumpirmahin na ikaw ito para i-on ang fingerprint o face unlock.';
 
   @override
   String get biometricDisableReason =>
-      'Kumpirmahin na ikaw ito para i-off ang biometric unlock.';
+      'Kumpirmahin na ikaw ito para i-off ang fingerprint o face unlock.';
 
   @override
   String get appLockReason => 'I-unlock ang Fundsy';
@@ -3001,7 +3001,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get appLockBody =>
-      'Gamitin ang fingerprint, mukha o PIN ng device para magpatuloy.';
+      'Gamitin ang iyong fingerprint, mukha o PIN ng phone para magpatuloy.';
 
   @override
   String get appLockUnlock => 'I-unlock';
@@ -3112,7 +3112,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get statementNothingNew =>
-      'Nasa account na ito na ang lahat ng record sa file na ito.';
+      'Nasa account na ito na ang lahat ng transaksyon sa file na ito.';
 
   @override
   String get errorInvalidCredentials => 'Mali ang email o password.';
@@ -3157,8 +3157,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get errorSessionExpired =>
-      'Natapos na ang iyong session. Mag-log in ulit.';
+  String get errorSessionExpired => 'Na-log out ka. Mag-log in muli.';
 
   @override
   String get verifyEmailTitle => 'I-verify ang iyong email';
@@ -3264,10 +3263,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get chatVoiceUnavailable =>
-      'Hindi magamit ang pagdidikta. Payagan ang Fundsy na gamitin ang mikropono at subukang muli.';
+      'Hindi magamit ang voice typing. Payagan ang Fundsy na gamitin ang mikropono at subukang muli.';
 
   @override
-  String get chatVoiceStopped => 'Huminto ang pagdidikta. Subukang muli.';
+  String get chatVoiceStopped => 'Huminto ang voice typing. Subukang muli.';
 
   @override
   String get chatVoiceAllowMic =>
@@ -3275,7 +3274,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get chatVoiceNeedsConnection =>
-      'Kailangan ng koneksyon para sa pagdidikta sa device na ito.';
+      'Kailangan ng internet para sa voice typing.';
 
   @override
   String get riskAnalysisRun => 'Simulan ang pagsusuri';
@@ -3550,15 +3549,15 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kailangan ng pagsusuri ng panganib ang hindi bababa sa tatlong buong buwan ng transaksyon, o ang iyong mga tantya.';
 
   @override
-  String get errorNoInternet => 'Walang koneksyon sa internet.';
+  String get errorNoInternet => 'Hindi ka nakakonekta sa internet.';
 
   @override
   String get errorServerUnavailable =>
-      'Hindi available ang server. Subukang muli mamaya.';
+      'Hindi makakonekta ang Fundsy ngayon. Pakisubukang muli mamaya.';
 
   @override
   String errorChatQuotaExceeded(String time) {
-    return 'Naubos mo na ang chat allowance mo ngayong araw. Makakausap mo ulit si Fundsy sa $time.';
+    return 'Naabot mo na ang chat limit ngayong araw. Makakausap mo ulit si Fundsy sa $time.';
   }
 
   @override
@@ -3572,7 +3571,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String chatAllowanceLow(String percent) {
-    return '$percent% na lang ang natitira sa chat allowance mo ngayong araw';
+    return '$percent% na lang ang natitira sa chat limit mo ngayong araw';
   }
 
   @override
@@ -3596,11 +3595,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get sessionExpiredTitle => 'Nag-expire na ang session';
+  String get sessionExpiredTitle => 'Mag-log in muli';
 
   @override
   String get sessionExpiredBody =>
-      'Mag-log in ulit para mai-sync ang iyong data sa server. Kung hindi, mananatili ang iyong data sa device na ito at magagamit mo pa rin ang Fundsy nang offline.';
+      'Para sa iyong seguridad, na-log out ka. Mag-log in para patuloy na ma-backup ang iyong data. Puwede mo ring gamitin ang Fundsy nang hindi nagla-log in: mananatili sa phone na ito ang iyong data.';
 
   @override
   String get sessionExpiredNotNow => 'Mamaya na';
@@ -3610,14 +3609,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get reauthSubtitle =>
-      'Nag-expire na ang iyong session. Mag-log in para mai-sync ang iyong data sa server.';
+      'Mag-log in muli para patuloy na ma-backup ang iyong data.';
 
   @override
   String get switchAccountTitle => 'Mag-log in sa ibang account?';
 
   @override
   String switchAccountBody(String email) {
-    return 'Buburahin ang data ng $email sa device na ito. Mawawala nang tuluyan ang mga pagbabagong hindi pa nasi-sync.';
+    return 'Aalisin sa phone na ito ang data ng $email. Mawawala ang mga pagbabagong hindi pa naba-backup.';
   }
 
   @override
@@ -3625,11 +3624,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get chatSessionExpired =>
-      'Nag-expire na ang iyong session. Mag-log in para patuloy na makausap si Fundsy.';
+      'Mag-log in muli para patuloy na makausap si Fundsy.';
 
   @override
   String get riskSessionExpired =>
-      'Nag-expire na ang iyong session. Mag-log in para makapagpatakbo ng risk analysis.';
+      'Mag-log in muli para makapagpatakbo ng risk analysis.';
 
   @override
   String get forgotPassword => 'Nakalimutan ang password?';

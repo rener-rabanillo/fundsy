@@ -63,8 +63,8 @@ Future<void> confirmLogOut(BuildContext context, WidgetRef ref) async {
 }
 
 /// Asks, then deletes the account on the server and erases this device's
-/// data. The first request to a sleeping server can take a minute, so a
-/// progress dialog stays up meanwhile.
+/// data, behind a progress dialog (the first request after a quiet spell can
+/// be slow).
 Future<void> confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
   final confirmed = await showDialog<bool>(
@@ -158,7 +158,7 @@ class _BusyDialogState extends State<_BusyDialog> {
             const SizedBox(width: 16.0),
             Expanded(
               child: Text(
-                context.l10n.serverWakeUpHint,
+                context.l10n.waitAMomentHint,
                 style: context.textStyles.bodyMedium!.copyWith(color: context.muted),
               ),
             ),

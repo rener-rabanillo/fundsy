@@ -29,7 +29,7 @@ abstract final class ApiErrorMapper {
       args: {'seconds': ?error.retryAfterSeconds},
     ),
     _ when error.isServerUnavailable => const ServiceUnavailableException('The Fundsy server isn’t available.'),
-    _ => RuleViolationException('The server refused the request (${error.code}).'),
+    _ => RuleViolationException('The server refused the request (${error.code}).', code: AppErrorCode.requestRefused),
   };
 
   /// `details.resets_at` (UTC) in local time; without it, `retry_after_seconds`

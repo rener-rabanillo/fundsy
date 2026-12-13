@@ -17,7 +17,7 @@
   "drawerPrivacyPolicy": "Privacy Policy",
   "logOut": "Log out",
   "logOutConfirmTitle": "Log out?",
-  "logOutConfirmBody": "Logging out erases this device’s data. Your changes are uploaded first, and everything comes back when you log in again.",
+  "logOutConfirmBody": "Your latest changes are saved to your account first. Then your data is removed from this phone, and it all comes back when you log in again.",
   "logOutFailed": "Couldn’t log out. Please try again.",
   "profileDetails": "Details",
   "profileName": "Name",
@@ -33,7 +33,7 @@
   "profileManage": "Manage",
   "deleteAccount": "Delete account",
   "deleteAccountTitle": "Delete your account?",
-  "deleteAccountBody": "This permanently erases your accounts, transactions, budgets, goals and preferences, on the server and on this device. It can’t be undone.",
+  "deleteAccountBody": "This permanently deletes your account and everything in it: your accounts, transactions, budgets, goals and settings. This can’t be undone.",
   "deleteAccountFailed": "Couldn’t delete your account. Please try again.",
   "deleteAccountFailedReason": "Couldn’t delete your account. {reason}",
   "@deleteAccountFailedReason": {
@@ -44,11 +44,11 @@
     }
   },
   "deleteAccountInProgress": "Deleting your account…",
-  "logOutUploading": "Uploading your changes…",
+  "logOutUploading": "Saving your latest changes…",
   "logOutInProgress": "Logging out…",
-  "serverWakeUpHint": "This can take a minute while the server wakes up.",
-  "logOutUnsyncedTitle": "Some changes aren’t uploaded",
-  "logOutUnsyncedBody": "{count, plural, =1{1 change couldn’t be uploaded} other{{count} changes couldn’t be uploaded}}. Logging out now erases {count, plural, =1{it} other{them}} for good.",
+  "waitAMomentHint": "This may take a moment.",
+  "logOutUnsyncedTitle": "Some changes aren’t saved yet",
+  "logOutUnsyncedBody": "{count, plural, =1{1 change isn’t} other{{count} changes aren’t}} saved to your account yet. If you log out now, {count, plural, =1{it will} other{they will}} be lost. Connect to the internet and try again to keep {count, plural, =1{it} other{them}}.",
   "@logOutUnsyncedBody": {
     "placeholders": {
       "count": {
@@ -87,14 +87,14 @@
   "dailyReminderTime": "Time",
   "dailyReminderSaveFailed": "Couldn’t save the daily reminder. Please try again.",
   "preferencesSaveFailed": "Couldn’t save your preferences. Please try again.",
-  "preferencesSync": "Sync",
-  "syncOffline": "You’re offline. Changes are saved on this device and sync when you’re back online.",
+  "preferencesSync": "Backup",
+  "syncOffline": "You’re offline. Your changes are saved on this phone and will be backed up when you’re connected again.",
   "syncChecking": "Checking your connection…",
-  "syncUpToDate": "Everything is in sync.",
-  "syncOfflinePending": "You’re offline. Changes sync when you’re back online.",
-  "syncUnavailable": "Changes are saved on this device. The server can’t be reached right now, so they sync later.",
-  "syncPushed": "Synced with the server.",
-  "syncIdle": "Changes are saved on this device and sync automatically.",
+  "syncUpToDate": "Everything is backed up.",
+  "syncOfflinePending": "You’re offline. Your changes will be backed up when you’re connected again.",
+  "syncUnavailable": "Your changes are saved on this phone. Fundsy will back them up as soon as it can.",
+  "syncPushed": "All your changes are backed up.",
+  "syncIdle": "Your changes are saved on this phone and backed up automatically.",
   "securityPassword": "Password",
   "changePassword": "Change password",
   "changePasswordDescription": "Use at least 8 characters with uppercase and lowercase letters, a number and a special character.",
@@ -110,16 +110,16 @@
   "accessLogs": "Access logs",
   "accessLogsEmpty": "No activity yet.",
   "accessActionLogIn": "Log in",
-  "accessActionOtpRequest": "OTP request",
+  "accessActionOtpRequest": "Verification code sent",
   "accessActionLogOut": "Log out",
-  "accessActionSync": "Sync",
+  "accessActionSync": "Backup",
   "accessStatusSuccess": "Success",
   "accessStatusFailed": "Failed",
   "accessLogTime": "Time",
   "accessLogAction": "Action",
   "accessLogDevice": "Device",
   "accessLogStatus": "Status",
-  "activeSessions": "Active sessions",
+  "activeSessions": "Signed-in devices",
   "sessionThisDevice": "This device",
   "sessionLastActive": "Last active {time}",
   "@sessionLastActive": {
@@ -279,7 +279,7 @@
   "errorScheduleNeedsExpenseCategory": "This needs an expense category.",
   "errorTransferLegEdit": "This is part of a transfer. Edit the transfer instead.",
   "errorTransferLegDelete": "This is part of a transfer. Delete the transfer instead.",
-  "errorTransactionKindLocked": "A transaction’s kind can’t be changed.",
+  "errorTransactionKindLocked": "This transaction’s type can’t be changed.",
   "errorTransferWithinBudgetHasNoCategory": "This transfer stays within the same side of the budget, so it has no category.",
   "errorTransferAcrossBudgetNeedsCategory": "This transfer moves money across the budget, so it needs a category.",
   "errorLeavingBudgetNeedsExpense": "Money leaving the budget needs an expense category.",
@@ -295,7 +295,7 @@
   "errorAccountNotFound": "This account doesn’t exist anymore.",
   "errorCategoryNotFound": "This category doesn’t exist anymore.",
   "errorTransactionNotFound": "This transaction or one of its accounts doesn’t exist anymore.",
-  "errorRecordNotFound": "This record doesn’t exist anymore.",
+  "errorRecordNotFound": "This item doesn’t exist anymore.",
   "errorBudgetOrGoalNotFound": "This budget or goal doesn’t exist anymore.",
   "accountTypeCash": "Cash",
   "accountTypeCredit": "Credit",
@@ -697,7 +697,7 @@
   "netWorth": "Net Worth",
   "assets": "Assets",
   "liabilities": "Liabilities",
-  "netWorthLoadFailed": "We couldn’t load your net worth.",
+  "netWorthLoadFailed": "Couldn’t load your net worth.",
   "accountsLoadFailed": "Couldn’t load your accounts.",
   "noAccountsYet": "No accounts yet",
   "noAccountsMessage": "Tap “Add account” to add your cash, cards, assets or debts.",
@@ -1338,11 +1338,11 @@
   "select": "Select",
   "chooseIcon": "Choose icon",
   "iconsLoadFailed": "Couldn’t load the icons.",
-  "voiceUnavailable": "Voice search isn’t available. Allow microphone access for Fundsy and try again.",
+  "voiceUnavailable": "Voice search isn’t available. Allow Fundsy to use the microphone and try again.",
   "voiceStopped": "Voice search stopped. Try again.",
   "voiceNoMatch": "Didn’t catch that. Tap the microphone and try again.",
   "voiceAllowMic": "Allow microphone access for Fundsy to search by voice.",
-  "voiceNeedsConnection": "Voice search needs a connection on this device.",
+  "voiceNeedsConnection": "Voice search needs an internet connection.",
   "listeningEllipsis": "Listening…",
   "searchFundsy": "Search Fundsy",
   "stopListening": "Stop listening",
@@ -1437,7 +1437,7 @@
   "receiptScanned": "Check the details from your receipt before saving.",
   "errorReceiptNoText": "No text was found. Try again with the whole receipt in view and good lighting.",
   "errorReceiptUnreadable": "Couldn’t read the receipt’s details. Try a clearer photo.",
-  "errorReceiptAiUnavailable": "Receipt reading isn’t available right now. Try again later, or enter the details yourself.",
+  "errorReceiptAiUnavailable": "Receipt scanning isn’t available right now. Try again later, or enter the details yourself.",
   "cameraPermissionDenied": "Allow camera access for Fundsy to scan receipts, or choose a photo from your gallery.",
   "cameraUnavailable": "The camera isn’t available. You can still choose a photo from your gallery.",
   "galleryUnavailable": "Couldn’t open your gallery.",
@@ -1504,7 +1504,7 @@
   "statementDefaultIncome": "Money in (credit)",
   "statementPickExpense": "Pick an expense category",
   "statementPickIncome": "Pick an income category",
-  "statementDefaultUsage": "{count, plural, =1{Used for 1 record without a category} other{Used for {count} records without a category}}",
+  "statementDefaultUsage": "{count, plural, =1{Used for 1 transaction without a category} other{Used for {count} transactions without a category}}",
   "@statementDefaultUsage": {
     "placeholders": {
       "count": {
@@ -1512,7 +1512,7 @@
       }
     }
   },
-  "statementRecords": "Records",
+  "statementRecords": "Transactions",
   "statementUsesDefault": "Default category",
   "statementFixHint": "Fix the rows that failed in your file, then choose it again.",
   "statementPickDefaultsHint": "Pick the default categories to continue.",
@@ -1548,8 +1548,8 @@
       }
     }
   },
-  "statementIssueNoRecords": "The file has no records under the headings.",
-  "statementIssueTooManyRecords": "The file has more than {max} records. Split it into smaller files.",
+  "statementIssueNoRecords": "The file has no transactions under the headings.",
+  "statementIssueTooManyRecords": "The file has more than {max} transactions. Split it into smaller files.",
   "@statementIssueTooManyRecords": {
     "placeholders": {
       "max": {
@@ -1615,18 +1615,18 @@
   },
   "errorStatementUnsupportedFile": "Upload a CSV or PDF file.",
   "errorStatementTooLarge": "The file is larger than 5 MB.",
-  "errorStatementUnreadable": "The file isn’t a readable CSV file.",
-  "errorStatementNotReady": "Fix the records that failed before importing.",
+  "errorStatementUnreadable": "This file can’t be read. Make sure it’s a CSV file.",
+  "errorStatementNotReady": "Fix the rows that failed before importing.",
   "statementNoExpenseCategories": "You have no expense categories yet. Add one to continue.",
   "statementNoIncomeCategories": "You have no income categories yet. Add one to continue.",
   "statementPasswordTitle": "Password required",
   "statementPasswordBody": "This PDF is protected. Enter the password your bank gave you.",
   "statementPasswordLabel": "PDF password",
   "statementPasswordOpen": "Open",
-  "errorStatementDuplicate": "Some of these records were already imported into this account.",
+  "errorStatementDuplicate": "Some of these transactions were already imported into this account.",
   "errorStatementPdfPasswordRequired": "This PDF is protected by a password.",
   "errorStatementPdfPasswordWrong": "That password is wrong. Try again.",
-  "errorStatementPdfNoText": "This PDF has no readable text (it may be a scan). Export your statement as a CSV file instead.",
+  "errorStatementPdfNoText": "This PDF has no readable text (it may be a scanned image). Download your statement as a CSV file instead.",
   "errorStatementPdfNoTable": "No table with Date and time, Description, Debit and Credit headings was found in this PDF.",
   "defaultCategoryEarnedInterest": "Earned Interest",
   "defaultCategoryCommission": "Commission",
@@ -1642,17 +1642,17 @@
   "errorCategoryProtectedDelete": "Earned Interest can’t be deleted: every account’s interest is posted there.",
   "errorCategoryProtectedRename": "Earned Interest can’t be renamed. You can still change its icon and color.",
   "categoryNameLocked": "Every account’s interest is posted here, so its name can’t change. You can still change its icon and color.",
-  "errorBiometricNotEnrolled": "Set up a fingerprint or face unlock on this device first.",
-  "errorBiometricUnsupported": "This device doesn’t support biometrics.",
-  "errorBiometricLockedOut": "Too many attempts. Try again later or use your device’s PIN.",
+  "errorBiometricNotEnrolled": "Set up a fingerprint or face unlock in your phone’s settings first.",
+  "errorBiometricUnsupported": "This phone doesn’t support fingerprint or face unlock.",
+  "errorBiometricLockedOut": "Too many attempts. Try again later or use your phone’s PIN.",
   "securityAuthentication": "Authentication",
-  "biometricTitle": "Biometrics",
+  "biometricTitle": "Fingerprint or face unlock",
   "biometricDescription": "Unlock Fundsy with your fingerprint or face when you open it.",
-  "biometricEnableReason": "Confirm it’s you to turn on biometric unlock.",
-  "biometricDisableReason": "Confirm it’s you to turn off biometric unlock.",
+  "biometricEnableReason": "Confirm it’s you to turn on fingerprint or face unlock.",
+  "biometricDisableReason": "Confirm it’s you to turn off fingerprint or face unlock.",
   "appLockReason": "Unlock Fundsy",
   "appLockTitle": "Fundsy is locked",
-  "appLockBody": "Use your fingerprint, face or device PIN to continue.",
+  "appLockBody": "Use your fingerprint, face or phone PIN to continue.",
   "appLockUnlock": "Unlock",
   "greetingFallbackName": "friend",
   "greetingMorning1": "Let’s start the day on budget.",
@@ -1703,7 +1703,7 @@
       }
     }
   },
-  "statementNothingNew": "Every record in this file is already in this account.",
+  "statementNothingNew": "Every transaction in this file is already in this account.",
   "errorInvalidCredentials": "The email or password is incorrect.",
   "errorEmailNotVerified": "Verify your email before logging in.",
   "errorEmailTaken": "An account with this email already exists. Log in instead.",
@@ -1721,7 +1721,7 @@
       }
     }
   },
-  "errorSessionExpired": "Your session has ended. Log in again.",
+  "errorSessionExpired": "You’ve been logged out. Please log in again.",
   "verifyEmailTitle": "Verify your email",
   "twoFactorCodeTitle": "Enter your sign-in code",
   "verifyCodeSubtitle": "We sent a 6-digit code to {email}. It expires in 5 minutes.",
@@ -1829,11 +1829,11 @@
   "@chatCopied": {
     "description": "Snackbar after long-pressing a message."
   },
-  "chatVoiceUnavailable": "Dictation isn’t available. Allow microphone access for Fundsy and try again.",
+  "chatVoiceUnavailable": "Voice typing isn’t available. Allow Fundsy to use the microphone and try again.",
   "@chatVoiceUnavailable": {
     "description": "Dictation couldn't start."
   },
-  "chatVoiceStopped": "Dictation stopped. Try again.",
+  "chatVoiceStopped": "Voice typing stopped. Try again.",
   "@chatVoiceStopped": {
     "description": "Dictation failed."
   },
@@ -1841,7 +1841,7 @@
   "@chatVoiceAllowMic": {
     "description": "Microphone permission denied."
   },
-  "chatVoiceNeedsConnection": "Dictation needs a connection on this device.",
+  "chatVoiceNeedsConnection": "Voice typing needs an internet connection.",
   "@chatVoiceNeedsConnection": {
     "description": "The speech recognizer needs the network."
   },
@@ -2225,15 +2225,15 @@
   "@errorRiskHistoryTooShort": {
     "description": "Too little history for a risk analysis."
   },
-  "errorNoInternet": "No internet connection.",
+  "errorNoInternet": "You’re not connected to the internet.",
   "@errorNoInternet": {
     "description": "Shown when a feature that needs the server is used while the device is offline."
   },
-  "errorServerUnavailable": "Server not available. Try again later.",
+  "errorServerUnavailable": "Fundsy couldn’t connect right now. Please try again in a moment.",
   "@errorServerUnavailable": {
     "description": "Shown when the Fundsy server can’t be reached or answers with an error."
   },
-  "errorChatQuotaExceeded": "You’ve used today’s chat allowance. You can chat with Fundsy again at {time}.",
+  "errorChatQuotaExceeded": "You’ve reached today’s chat limit. You can chat with Fundsy again at {time}.",
   "@errorChatQuotaExceeded": {
     "description": "The chat's daily token allowance is used up.",
     "placeholders": {
@@ -2255,7 +2255,7 @@
       }
     }
   },
-  "chatAllowanceLow": "{percent}% of today’s chat allowance left",
+  "chatAllowanceLow": "{percent}% of today’s chat limit left",
   "@chatAllowanceLow": {
     "description": "Under the chat input when less than a third of the daily allowance is left.",
     "placeholders": {
@@ -2296,13 +2296,13 @@
       }
     }
   },
-  "sessionExpiredTitle": "Session expired",
-  "sessionExpiredBody": "Log in again to sync your data with the server. If you don’t, your data stays on this device and you can keep using Fundsy offline.",
+  "sessionExpiredTitle": "Please log in again",
+  "sessionExpiredBody": "For your security, you’ve been logged out. Log in to keep your data backed up. You can also keep using Fundsy without logging in: your data stays on this phone.",
   "sessionExpiredNotNow": "Not now",
   "reauthTitle": "Log in again",
-  "reauthSubtitle": "Your session has expired. Log in to sync your data with the server.",
+  "reauthSubtitle": "Log in again to keep your data backed up.",
   "switchAccountTitle": "Log in to another account?",
-  "switchAccountBody": "The data of {email} on this device will be erased. Changes that haven’t been synced yet will be lost forever.",
+  "switchAccountBody": "The data of {email} will be removed from this phone. Any changes that haven’t been backed up will be lost.",
   "@switchAccountBody": {
     "placeholders": {
       "email": {
@@ -2311,8 +2311,8 @@
     }
   },
   "switchAccountConfirm": "Erase and log in",
-  "chatSessionExpired": "Your session has expired. Log in to keep chatting with Fundsy.",
-  "riskSessionExpired": "Your session has expired. Log in to run a risk analysis.",
+  "chatSessionExpired": "Log in again to keep chatting with Fundsy.",
+  "riskSessionExpired": "Log in again to run a risk analysis.",
   "forgotPassword": "Forgot password?",
   "forgotPasswordTitle": "Reset your password",
   "forgotPasswordSubtitle": "Enter your account’s email and we’ll send you a 6-digit code.",

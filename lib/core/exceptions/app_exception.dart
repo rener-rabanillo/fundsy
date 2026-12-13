@@ -41,6 +41,10 @@ enum AppErrorCode {
   biometricLockedOut,
   serverUnavailable,
   offline,
+
+  /// The server refused a request for a reason the app doesn't word on its
+  /// own: shown as a generic "something went wrong".
+  requestRefused,
   invalidCredentials,
   emailNotVerified,
   emailTaken,
