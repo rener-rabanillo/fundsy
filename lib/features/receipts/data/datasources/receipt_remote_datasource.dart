@@ -14,8 +14,9 @@ abstract interface class ReceiptRemoteDatasource {
 
 /// `POST /ai/receipts/interpret` → `data.receipt`. The server checks the AI's
 /// answer (unknown ids, future dates and bad amounts come back as null).
-/// No AI configured, the AI unreachable or an unusable answer (503/502) is
-/// [ServiceUnavailableException]; 30 scans an hour per user, then 429.
+/// No AI configured or reachable (503 `AI_UNAVAILABLE`) is
+/// `receiptAiUnavailable`, an unusable answer (502 `AI_BAD_RESPONSE`)
+/// `receiptUnreadable`; 30 scans an hour per user, then 429.
 class ApiReceiptRemoteDatasource implements ReceiptRemoteDatasource {
   const ApiReceiptRemoteDatasource(this._client);
 
@@ -31,7 +32,19 @@ class ApiReceiptRemoteDatasource implements ReceiptRemoteDatasource {
       }
       return receipt;
     } on ApiException catch (error) {
-      throw ApiErrorMapper.toAppException(error);
+      throw switch (error.code) {
+        // DeepSeek answered with nothing usable, or the request was refused.
+        'AI_BAD_RESPONSE' || 'INVALID_RECEIPT_REQUEST' => const RuleViolationException(
+          'The receipt couldn’t be read.',
+          code: AppErrorCode.receiptUnreadable,
+        ),
+        // The server is up, but its AI isn't (no key, DeepSeek down or out of balance).
+        'AI_UNAVAILABLE' => const RuleViolationException(
+          'Receipt reading isn’t available.',
+          code: AppErrorCode.receiptAiUnavailable,
+        ),
+        _ => ApiErrorMapper.toAppException(error),
+      };
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fundsy/features/accounts/domain/entities/entities.dart';
 import 'package:fundsy/features/receipts/data/models/receipt_interpretation_model.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction_entry.dart';
 
@@ -60,5 +61,34 @@ void main() {
     expect(request['categories'], [
       {'id': foodId, 'name': 'Food', 'type': 'expense'},
     ]);
+  });
+
+  test('the request stays within the server limits, so a scan never fails on them', () {
+    final longName = CashAccount(
+      id: walletId,
+      name: 'My  ${'very ' * 20}long wallet',
+      icon: 'ic_wallet',
+      color: color,
+      balance: php(0),
+    );
+    final text = 'MERCHANT\n${'ITEM 1.00\n' * 1000}TOTAL 1,000.00';
+    final request = ReceiptInterpretationModel.request(
+      text: text,
+      accounts: [longName, for (var i = 0; i < 120; i++) wallet()],
+      categories: [for (var i = 0; i < 250; i++) food()],
+      now: DateTime(2026, 12, 11),
+      currencyCode: 'PHP',
+      languageCode: 'en',
+    );
+    final sent = request['text']! as String;
+    expect(sent.length, ReceiptInterpretationModel.maxTextLength);
+    expect(sent, startsWith('MERCHANT'));
+    expect(sent, endsWith('TOTAL 1,000.00'));
+    final accounts = request['accounts']! as List<Map<String, Object?>>;
+    expect(accounts, hasLength(ReceiptInterpretationModel.maxAccounts));
+    final name = accounts.first['name']! as String;
+    expect(name.length, lessThanOrEqualTo(ReceiptInterpretationModel.maxNameLength));
+    expect(name, startsWith('My very very'));
+    expect(request['categories'], hasLength(ReceiptInterpretationModel.maxCategories));
   });
 }

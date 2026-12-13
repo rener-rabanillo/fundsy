@@ -23,6 +23,17 @@ import 'package:fundsy/features/transactions/domain/entities/transaction_entry.d
 /// Served by fundsy-api's `POST /ai/receipts/interpret` (`receipt.service.js`),
 /// whose DeepSeek system prompt asks for exactly this object.
 abstract final class ReceiptInterpretationModel {
+  /// The server's limits (`receipt.service.js`): longer text, names or lists
+  /// are cut here, so a scan never fails on them.
+  static const maxTextLength = 8000;
+  static const maxNameLength = 50;
+  static const maxAccounts = 100;
+  static const maxCategories = 200;
+
+  /// A long receipt keeps its start (the merchant, the date) and its end
+  /// (the totals).
+  static const _textHeadLength = 3000;
+
   /// What the app sends: the recognized text and the choices the AI may use.
   static Map<String, Object?> request({
     required String text,
@@ -32,17 +43,31 @@ abstract final class ReceiptInterpretationModel {
     required String currencyCode,
     required String languageCode,
   }) => {
-    'text': text,
+    'text': _clip(text.trim()),
     'currency': currencyCode,
     'language': languageCode,
     'now': DbCodecs.encodeLocalDateTime(now),
     'accounts': [
-      for (final account in accounts) {'id': account.id, 'name': account.name, 'type': account.type.name},
+      for (final account in accounts.take(maxAccounts))
+        {'id': account.id, 'name': _name(account.name), 'type': account.type.name},
     ],
     'categories': [
-      for (final category in categories) {'id': category.id, 'name': category.name, 'type': category.type.name},
+      for (final category in categories.take(maxCategories))
+        {'id': category.id, 'name': _name(category.name), 'type': category.type.name},
     ],
   };
+
+  static String _clip(String text) {
+    if (text.length <= maxTextLength) return text;
+    const gap = '\n…\n';
+    final tail = maxTextLength - _textHeadLength - gap.length;
+    return '${text.substring(0, _textHeadLength)}$gap${text.substring(text.length - tail)}';
+  }
+
+  static String _name(String name) {
+    final single = name.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return single.length <= maxNameLength ? single : single.substring(0, maxNameLength).trimRight();
+  }
 
   /// Reads the AI's answer leniently: a field that is missing or can't be
   /// understood becomes null instead of failing the whole scan.
