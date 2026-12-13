@@ -2,8 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
-import 'package:speech_to_text/speech_recognition_result.dart';
-import 'package:speech_to_text/speech_to_text.dart';
+import 'package:fundsy/core/speech/dictation.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/features/auth/presentation/providers/auth_providers.dart';
@@ -18,7 +17,8 @@ import 'package:fundsy/l10n/l10n.dart';
 /// `/chat`: a conversation with Fundsy, the user's personal finance
 /// assistant. The server answers from the user's own synced data. The input
 /// is a text box and a microphone for dictation (it turns into Send once
-/// there's text); dictated words fill the box so they can be checked first.
+/// there's text); dictated words fill the box and are sent once the user
+/// stops speaking.
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key});
 
@@ -34,13 +34,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// The box's text when dictation started; dictated words are added to it.
   String _textBeforeDictation = '';
 
-  /// Read once here: `ref` can't be used in [dispose].
-  late final SpeechToText _speech;
+  late final Dictation _dictation;
 
   @override
   void initState() {
     super.initState();
-    _speech = ref.read(speechToTextProvider);
+    _dictation = Dictation(
+      ref.read(speechToTextProvider),
+      onWords: (words) => setState(() => _setText(_withDictated(words))),
+      onListening: (listening) {
+        if (mounted && listening != _listening) setState(() => _listening = listening);
+      },
+      onFinished: _onDictationFinished,
+      onError: _onSpeechError,
+    );
     // How much of today's allowance is left, so a used-up one locks the input
     // before anything is typed.
     Future.microtask(() => ref.read(chatControllerProvider.notifier).refreshUsage());
@@ -48,11 +55,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   @override
   void dispose() {
-    final speech = _speech;
-    if (speech.isListening) speech.cancel();
-    speech
-      ..statusListener = null
-      ..errorListener = null;
+    _dictation.dispose();
     _controller.dispose();
     _focus.dispose();
     super.dispose();
@@ -60,10 +63,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   String get _languageCode => Localizations.localeOf(context).languageCode;
 
+  /// Whether a message can go out now (online, signed in, no reply pending,
+  /// allowance left).
+  bool get _canSend {
+    final chat = ref.read(chatControllerProvider);
+    return ref.read(chatAvailableProvider) && !ref.read(sessionExpiredProvider) && !chat.waiting && !chat.limitReached;
+  }
+
   void _send([String? text]) {
     final message = (text ?? _controller.text).trim();
     if (message.isEmpty) return;
-    if (_listening) _speech.cancel();
+    if (_dictation.isActive) _dictation.cancel();
     _controller.clear();
     setState(() => _listening = false);
     ref.read(chatControllerProvider.notifier).send(message, languageCode: _languageCode);
@@ -74,62 +84,43 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     selection: TextSelection.collapsed(offset: text.length),
   );
 
-  Future<void> _toggleDictation() async {
-    final speech = _speech;
-    if (_listening) {
-      // Stopping early still delivers the final words.
-      await speech.stop();
-      if (mounted) setState(() => _listening = false);
-      return;
+  String _withDictated(String words) => [_textBeforeDictation, words].where((part) => part.isNotEmpty).join(' ');
+
+  /// The user stopped speaking: the words stay in the box and are sent, unless
+  /// sending isn't possible right now (then they wait in the box).
+  void _onDictationFinished(String words) {
+    if (!mounted || words.isEmpty) return;
+    final message = _withDictated(words);
+    _setText(message);
+    if (_canSend) {
+      _send(message);
+    } else {
+      setState(() {});
     }
-    speech
-      ..statusListener = _onSpeechStatus
-      ..errorListener = _onSpeechError;
-    final available = await speech.initialize(onStatus: _onSpeechStatus, onError: _onSpeechError);
-    if (!mounted) return;
-    if (!available) {
-      _message(context.l10n.chatVoiceUnavailable);
+  }
+
+  Future<void> _toggleDictation() async {
+    if (_dictation.isActive) {
+      // Stopping early still sends the words heard so far.
+      await _dictation.stop();
       return;
     }
     _focus.unfocus();
     _textBeforeDictation = _controller.text.trimRight();
-    setState(() => _listening = true);
     try {
-      await speech.listen(
-        onResult: _onSpeechResult,
-        listenOptions: SpeechListenOptions(
-          partialResults: true,
-          cancelOnError: true,
-          // Ends after 60 s at most, or after 4 s without speech.
-          listenFor: const Duration(seconds: 60),
-          pauseFor: const Duration(seconds: 4),
-        ),
+      // Ends after 60 s at most, or after 4 s without speech.
+      final available = await _dictation.start(
+        listenFor: const Duration(seconds: 60),
+        pauseFor: const Duration(seconds: 4),
       );
+      if (!available && mounted) _message(context.l10n.chatVoiceUnavailable);
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _listening = false);
-      _message(context.l10n.chatVoiceStopped);
-    }
-  }
-
-  /// Shows the words in the box as they are recognized.
-  void _onSpeechResult(SpeechRecognitionResult result) {
-    if (!mounted) return;
-    final words = result.recognizedWords.trim();
-    _setText([_textBeforeDictation, words].where((part) => part.isNotEmpty).join(' '));
-    if (result.finalResult) setState(() => _listening = false);
-  }
-
-  void _onSpeechStatus(String status) {
-    if (!mounted) return;
-    if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
-      setState(() => _listening = false);
+      if (mounted) _message(context.l10n.chatVoiceStopped);
     }
   }
 
   void _onSpeechError(SpeechRecognitionError error) {
     if (!mounted) return;
-    setState(() => _listening = false);
     _message(switch (error.errorMsg) {
       'error_no_match' || 'error_speech_timeout' => context.l10n.voiceNoMatch,
       'error_permission' || 'error_insufficient_permissions' => context.l10n.chatVoiceAllowMic,
@@ -153,7 +144,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final firstName = fullName.isEmpty ? l10n.greetingFallbackName : fullName.split(RegExp(r'\s+')).first;
     final limitReached = chat.limitReached;
     final canSend = online && !sessionExpired && !chat.waiting && !limitReached;
-    if (limitReached && _listening) _speech.cancel().then((_) => mounted ? setState(() => _listening = false) : null);
+    // Not during build: cancelling updates this widget's state.
+    if (limitReached && _dictation.isActive) Future.microtask(_dictation.cancel);
     // Under a third of the allowance left: say how much, instead of the disclaimer.
     final usage = chat.usage;
     final note = usage != null && !limitReached && usage.remainingShare < 1 / 3

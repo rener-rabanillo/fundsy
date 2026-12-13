@@ -2,8 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
-import 'package:speech_to_text/speech_recognition_result.dart';
-import 'package:speech_to_text/speech_to_text.dart';
+import 'package:fundsy/core/speech/dictation.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/app_text_field.dart';
@@ -36,22 +35,29 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   SearchKind? _kind;
   bool _listening = false;
 
-  /// Read once here: `ref` can't be used in [dispose].
-  late final SpeechToText _speech;
+  late final Dictation _dictation;
 
   @override
   void initState() {
     super.initState();
-    _speech = ref.read(speechToTextProvider);
+    _dictation = Dictation(
+      ref.read(speechToTextProvider),
+      onWords: (words) => setState(() => _setText(words)),
+      onListening: (listening) {
+        if (mounted && listening != _listening) setState(() => _listening = listening);
+      },
+      // The user stopped speaking: the words stay in the box and run as the query.
+      onFinished: (words) {
+        if (!mounted) return;
+        if (words.isNotEmpty) _submit(words);
+      },
+      onError: _onSpeechError,
+    );
   }
 
   @override
   void dispose() {
-    final speech = _speech;
-    if (speech.isListening) speech.cancel();
-    speech
-      ..statusListener = null
-      ..errorListener = null;
+    _dictation.dispose();
     _controller.dispose();
     _focus.dispose();
     super.dispose();
@@ -78,67 +84,27 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   );
 
   Future<void> _toggleDictation() async {
-    final speech = _speech;
-    if (_listening) {
-      // Stopping early still delivers the final words, which submit.
-      await speech.stop();
-      return;
-    }
-    speech
-      ..statusListener = _onSpeechStatus
-      ..errorListener = _onSpeechError;
-    final available = await speech.initialize(onStatus: _onSpeechStatus, onError: _onSpeechError);
-    if (!mounted) return;
-    if (!available) {
-      _message(context.l10n.voiceUnavailable);
+    if (_dictation.isActive) {
+      // Stopping early still submits the words heard so far.
+      await _dictation.stop();
       return;
     }
     _focus.unfocus();
-    setState(() {
-      _listening = true;
-      _submitted = null;
-    });
+    setState(() => _submitted = null);
     try {
-      await speech.listen(
-        onResult: _onSpeechResult,
-        listenOptions: SpeechListenOptions(
-          partialResults: true,
-          cancelOnError: true,
-          // Ends after 30 s at most, or after 3 s without speech.
-          listenFor: const Duration(seconds: 30),
-          pauseFor: const Duration(seconds: 3),
-        ),
+      // Ends after 30 s at most, or after 3 s without speech.
+      final available = await _dictation.start(
+        listenFor: const Duration(seconds: 30),
+        pauseFor: const Duration(seconds: 3),
       );
+      if (!available && mounted) _message(context.l10n.voiceUnavailable);
     } catch (_) {
-      // Never leave the overlay up if listening couldn't start.
-      if (!mounted) return;
-      setState(() => _listening = false);
-      _message(context.l10n.voiceStopped);
-    }
-  }
-
-  /// Shows the words as they are recognized; submits once the user is done.
-  void _onSpeechResult(SpeechRecognitionResult result) {
-    if (!mounted) return;
-    _setText(result.recognizedWords);
-    if (result.finalResult) {
-      setState(() => _listening = false);
-      _submit(result.recognizedWords);
-    } else {
-      setState(() {});
-    }
-  }
-
-  void _onSpeechStatus(String status) {
-    if (!mounted) return;
-    if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
-      setState(() => _listening = false);
+      if (mounted) _message(context.l10n.voiceStopped);
     }
   }
 
   void _onSpeechError(SpeechRecognitionError error) {
     if (!mounted) return;
-    setState(() => _listening = false);
     _message(switch (error.errorMsg) {
       'error_no_match' || 'error_speech_timeout' => context.l10n.voiceNoMatch,
       'error_permission' || 'error_insufficient_permissions' => context.l10n.voiceAllowMic,
@@ -229,8 +195,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   /// Stops listening without submitting.
   Future<void> _cancelDictation() async {
-    await _speech.cancel();
-    if (mounted) setState(() => _listening = false);
+    await _dictation.cancel();
   }
 
   Widget _body(SearchIndex index) {
