@@ -19,11 +19,21 @@ import 'package:fundsy/core/network/token_store.dart';
 ///   user to log in again.
 /// - Unwraps the server's envelope: methods return its `data` object, and
 ///   every failure is thrown as an [ApiException].
+/// - Sends a request again when it got no answer from the API at all (the
+///   connection was dropped or refused, or Render's proxy answered 502/503/504
+///   with its own page): Render's free plan drops the request that arrives
+///   while the service is going to sleep or waking up, and the next one gets
+///   through. Up to [maxAttempts] tries, [retryDelays] apart. A receive
+///   timeout isn't retried: the API may still be working on it.
 /// - Logs method, path, status and duration in debug builds only; never
 ///   bodies, headers or tokens (financial data).
 class ApiClient {
-  ApiClient(this._tokens, {String baseUrl = ApiConstants.baseUrl, HttpClientAdapter? adapter})
-    : _dio = Dio(_options(baseUrl)) {
+  ApiClient(
+    this._tokens, {
+    String baseUrl = ApiConstants.baseUrl,
+    HttpClientAdapter? adapter,
+    this.retryDelays = const [Duration(seconds: 2), Duration(seconds: 5)],
+  }) : _dio = Dio(_options(baseUrl)) {
     if (adapter != null) _dio.httpClientAdapter = adapter;
     // A separate client for /auth/refresh, so a refresh never runs through the
     // auth interceptor (and can't recurse into another refresh).
@@ -56,6 +66,11 @@ class ApiClient {
 
   final TokenStore _tokens;
   final Dio _dio;
+
+  /// The waits before the second, third… try of an unanswered request.
+  final List<Duration> retryDelays;
+
+  int get maxAttempts => retryDelays.length + 1;
   late final Dio _refreshDio;
 
   final StreamController<void> _sessionExpired = StreamController<void>.broadcast();
@@ -89,16 +104,54 @@ class ApiClient {
     Duration? receiveTimeout,
   }) async {
     try {
-      final response = await _dio.request<Object?>(
-        path,
-        data: body,
-        queryParameters: query,
-        options: Options(method: method, receiveTimeout: receiveTimeout, extra: {_authKey: authenticated}),
+      final response = await _retrying(
+        () => _dio.request<Object?>(
+          path,
+          data: body,
+          queryParameters: query,
+          options: Options(method: method, receiveTimeout: receiveTimeout, extra: {_authKey: authenticated}),
+        ),
       );
       return _dataOf(response);
     } on DioException catch (error) {
       throw ApiException.fromDioException(error);
     }
+  }
+
+  /// Runs [request] again while it fails without an answer from the API
+  /// ([neverAnswered]), up to [maxAttempts] times.
+  Future<Response<Object?>> _retrying(Future<Response<Object?>> Function() request) async {
+    for (var attempt = 1; ; attempt++) {
+      try {
+        return await request();
+      } on DioException catch (error) {
+        if (attempt >= maxAttempts || !neverAnswered(error)) rethrow;
+        await Future<void>.delayed(retryDelays[attempt - 1]);
+      }
+    }
+  }
+
+  /// True when the API itself never answered: nothing came back over the
+  /// connection, or only the hosting proxy's own error page did. The request
+  /// can be sent again as is.
+  @visibleForTesting
+  static bool neverAnswered(DioException error) {
+    // Our own refusals (no session) and the refresh flow's failures.
+    if (error.error is ApiException) return false;
+    final response = error.response;
+    if (response == null) {
+      return switch (error.type) {
+        DioExceptionType.connectionTimeout ||
+        DioExceptionType.connectionError ||
+        DioExceptionType.sendTimeout ||
+        // "Connection closed before full header was received" and the like.
+        DioExceptionType.unknown => true,
+        _ => false,
+      };
+    }
+    final status = response.statusCode ?? 0;
+    final isEnvelope = response.data is Map && (response.data as Map)['status'] == 'error';
+    return (status == 502 || status == 503 || status == 504) && !isEnvelope;
   }
 
   static Map<String, Object?> _dataOf(Response<Object?> response) => switch (response.data) {
@@ -122,7 +175,9 @@ class ApiClient {
     final current = await _tokens.read();
     if (current == null) return null;
     try {
-      final response = await _refreshDio.post<Object?>('/auth/refresh', data: {'refresh_token': current.refreshToken});
+      final response = await _retrying(
+        () => _refreshDio.post<Object?>('/auth/refresh', data: {'refresh_token': current.refreshToken}),
+      );
       final data = _dataOf(response);
       final tokens = AuthTokens.fromJson(data['tokens'] as Map<String, Object?>);
       await _tokens.write(tokens);
