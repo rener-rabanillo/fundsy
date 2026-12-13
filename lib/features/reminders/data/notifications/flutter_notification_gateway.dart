@@ -36,7 +36,8 @@ class FlutterNotificationGateway implements LocalNotificationGateway {
     }
     final plugin = FlutterLocalNotificationsPlugin();
     await plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      // The status-bar icon: the logo as a white silhouette (Android tints it).
+      settings: const InitializationSettings(android: AndroidInitializationSettings('@drawable/ic_stat_fundsy')),
       onDidReceiveNotificationResponse: onTap == null ? null : (response) => onTap(response.payload),
     );
     return FlutterNotificationGateway(plugin);

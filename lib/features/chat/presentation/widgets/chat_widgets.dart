@@ -2,20 +2,29 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
+import 'package:fundsy/core/widgets/app_logo.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/app_text_field.dart';
 import 'package:fundsy/features/chat/domain/entities/chat_message.dart';
 import 'package:fundsy/features/chat/domain/usecases/send_chat_message.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
-/// Fundsy's picture: the brand's tinted square with a piggy bank.
+/// Fundsy's profile picture: the app logo in a light-blue circle.
 class FundsyAvatar extends StatelessWidget {
   const FundsyAvatar({super.key, this.size = AppSpacing.cardIcon});
 
   final double size;
 
   @override
-  Widget build(BuildContext context) => TintedIcon(icon: Symbols.savings_rounded, size: size, fill: 1.0);
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: context.accent.withValues(alpha: 0.15)),
+      child: AppLogo(height: size * 0.68),
+    );
+  }
 }
 
 /// The text of a message: 14px regular, so longer replies stay readable.

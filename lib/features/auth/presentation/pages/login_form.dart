@@ -164,7 +164,19 @@ class _LoginFormState extends ConsumerState<LoginForm> {
                   validator: AuthFieldValidators(context.l10n).loginPassword,
                   onSubmitted: (_) => _submit(),
                 ),
-                const SizedBox(height: 32.0),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: _isSubmitting ? null : _forgotPassword,
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.accentForeground,
+                      textStyle: context.textButtonStyle,
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                    ),
+                    child: Text(context.l10n.forgotPassword),
+                  ),
+                ),
+                const SizedBox(height: 16.0),
                 AppButton(label: context.l10n.logIn, isLoading: _isSubmitting, onPressed: _submit),
                 if (!_reauthenticating) ...[
                   const SizedBox(height: 8.0),
@@ -174,17 +186,6 @@ class _LoginFormState extends ConsumerState<LoginForm> {
                     onPressed: () => context.pushReplacement('/signup'),
                   ),
                 ],
-                const SizedBox(height: 8.0),
-                Center(
-                  child: TextButton(
-                    onPressed: _isSubmitting ? null : _forgotPassword,
-                    style: TextButton.styleFrom(
-                      foregroundColor: context.accentForeground,
-                      textStyle: context.textButtonStyle,
-                    ),
-                    child: Text(context.l10n.forgotPassword),
-                  ),
-                ),
               ],
             ),
           ),
