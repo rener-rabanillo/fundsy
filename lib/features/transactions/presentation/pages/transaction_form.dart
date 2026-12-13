@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/domain/frequency.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
@@ -317,8 +318,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     final existing = _existing;
     final amount = _parseMoney(_amount.text, currency)!;
     final note = _note.text.trim().isEmpty ? null : _note.text.trim();
-    final Set<String> touchedAccounts;
-    final Set<String> touchedTransactions;
 
     setState(() => _saving = true);
     if (_isScheduled) {
@@ -348,8 +347,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
           } else {
             await (await ref.read(updateTransactionProvider.future))(transaction);
           }
-          touchedAccounts = {transaction.accountId, ...accountIdsOf(existing)};
-          touchedTransactions = {transaction.id};
         case TransactionType.transfer:
           final original = existing is TransferEntry ? existing.transfer : null;
           final source = accountById[_fromId]!;
@@ -373,10 +370,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
           } else {
             await (await ref.read(updateTransferProvider.future))(transfer);
           }
-          touchedAccounts = {source.id, destination.id, ...accountIdsOf(existing)};
-          touchedTransactions = {transfer.sourceTransactionId, transfer.destinationTransactionId};
       }
-      invalidateTransactionData(ref, accountIds: touchedAccounts, transactionIds: touchedTransactions);
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;
@@ -426,19 +421,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         await (await ref.read(updateScheduledTransactionProvider.future))(schedule);
       }
       await ref.read(setReminderProvider)(ReminderType.scheduledTransaction, schedule.id, _reminder.timing);
-      ref
-        ..invalidate(scheduledTransactionProvider(schedule.id))
-        ..invalidate(upcomingTransactionProvider(schedule.id))
-        ..invalidate(reminderProvider((ReminderType.scheduledTransaction, schedule.id)));
-      invalidateTransactionData(
-        ref,
-        accountIds: {
-          ?schedule.sourceAccountId,
-          ?schedule.destinationAccountId,
-          ?original?.sourceAccountId,
-          ?original?.destinationAccountId,
-        },
-      );
+      // Posts any occurrence already due.
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;

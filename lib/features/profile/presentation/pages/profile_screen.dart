@@ -70,7 +70,6 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
     setState(() => _saving = true);
     try {
       await ref.read(updateProfileNameProvider)(_name.text);
-      ref.invalidate(profileProvider);
       if (mounted) showCategorySnackBar(context, l10n.profileNameSaved);
     } catch (_) {
       if (mounted) showCategorySnackBar(context, l10n.profileNameSaveFailed);

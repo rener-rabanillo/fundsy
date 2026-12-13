@@ -6,10 +6,12 @@ import 'package:fundsy/features/categories/presentation/providers/category_provi
 import 'package:fundsy/features/home/domain/entities/home_summary.dart';
 import 'package:fundsy/features/home/domain/usecases/get_home_summary.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
-/// The balance card for the current month. Invalidate it after writes that
-/// change balances or this month's transactions.
+/// The balance card for the current month. Reloads by itself after local
+/// writes (`reloadOnChanges`).
 final homeSummaryProvider = FutureProvider.autoDispose<HomeSummary>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final getHomeSummary = GetHomeSummary(
     await ref.watch(accountRepositoryProvider.future),
     await ref.watch(transactionRepositoryProvider.future),

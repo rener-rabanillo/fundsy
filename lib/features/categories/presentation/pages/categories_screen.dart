@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/widgets/app_card.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
@@ -12,7 +13,6 @@ import 'package:fundsy/features/categories/presentation/providers/category_provi
 import 'package:fundsy/features/categories/presentation/widgets/category_delete_flow.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_icon.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
 
@@ -117,8 +117,7 @@ class _CategoryTile extends ConsumerWidget {
     } catch (error) {
       if (context.mounted) showCategorySnackBar(context, categoryErrorMessage(context, error));
     }
-    ref.invalidate(categoriesProvider);
-    invalidatePlanData(ref);
+    requestAutomationRun(ref);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {

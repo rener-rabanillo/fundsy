@@ -68,7 +68,9 @@ void main() {
     final appDatabase = AppDatabase(databaseFactory: databaseFactoryFfi, path: path);
     final db = await appDatabase.database;
 
-    expect(await db.getVersion(), DatabaseMigrations.latestVersion);
+    // `getVersion()` is a sqflite extension that only works on its own class,
+    // not on the app's ObservedDatabase.
+    expect((await db.rawQuery('PRAGMA user_version')).single.values.single, DatabaseMigrations.latestVersion);
     expect((await db.query('sync_outbox')).single['entity_type'], 'goal');
     await db.insert('profile', {'id': DbCodecs.encodeId(IdGenerator.newId()), 'name': 'Ana', 'email': 'a@b.c'});
     await db.insert('sync_outbox', {

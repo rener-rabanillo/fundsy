@@ -24,6 +24,12 @@ class OutboxQueue {
         0;
   }
 
+  /// Every operation the server hasn't accepted yet, whatever its status.
+  Future<int> countUnsent() async {
+    final database = await _database;
+    return Sqflite.firstIntValue(await database.rawQuery('SELECT COUNT(*) FROM $_table;')) ?? 0;
+  }
+
   /// Marks up to [limit] of the oldest pending (or failed) operations as
   /// `processing` and returns them. Failed operations are retried while they
   /// have fewer than [maxAttempts] attempts.

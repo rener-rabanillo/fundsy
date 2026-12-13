@@ -48,7 +48,6 @@ class PreferencesScreen extends ConsumerWidget {
         null,
         time == null ? null : ReminderTiming(offsetDays: 0, time: time),
       );
-      ref.invalidate(reminderProvider(_dailyKey));
       requestAutomationRun(ref);
     } catch (_) {
       if (context.mounted) showCategorySnackBar(context, context.l10n.dailyReminderSaveFailed);

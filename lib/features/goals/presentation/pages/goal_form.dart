@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/core/domain/frequency.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
@@ -17,7 +18,6 @@ import 'package:fundsy/features/categories/presentation/widgets/icon_color_picke
 import 'package:fundsy/l10n/formatters.dart';
 import 'package:fundsy/features/goals/domain/entities/goal.dart';
 import 'package:fundsy/features/goals/presentation/providers/goal_providers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/features/plan/presentation/widgets/fund_sheet.dart';
 import 'package:fundsy/features/reminders/domain/entities/reminder.dart';
 import 'package:fundsy/features/reminders/presentation/providers/reminder_providers.dart';
@@ -194,8 +194,7 @@ class _GoalFormState extends ConsumerState<GoalForm> {
         goal.id,
         goal.type == GoalType.fixed ? _reminder.timing : null,
       );
-      ref.invalidate(reminderProvider((ReminderType.goalFunding, goal.id)));
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;

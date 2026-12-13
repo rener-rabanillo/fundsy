@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/widgets/app_button.dart';
@@ -14,7 +15,6 @@ import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/icon_color_pickers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
 
@@ -97,10 +97,7 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
       } else {
         await ref.read(addCategoryProvider)(category);
       }
-      ref
-        ..invalidate(categoriesProvider)
-        ..invalidate(categoryProvider(category.id));
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;

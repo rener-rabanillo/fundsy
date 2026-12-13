@@ -4,6 +4,7 @@ import 'package:fundsy/core/providers/core_providers.dart';
 import 'package:fundsy/features/calendar/domain/entities/month_activity.dart';
 import 'package:fundsy/features/calendar/domain/usecases/get_month_activity.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 /// The month shown on the calendar. Starts at the current month each time
 /// the calendar opens.
@@ -20,9 +21,10 @@ final calendarMonthProvider = NotifierProvider.autoDispose<CalendarMonthControll
   CalendarMonthController.new,
 );
 
-/// Each day's inflows and outflows in a month. Invalidate it after
-/// transaction writes.
+/// Each day's inflows and outflows in a month. Reloads by itself after local
+/// writes (`reloadOnChanges`).
 final monthActivityProvider = FutureProvider.autoDispose.family<MonthActivity, YearMonth>((ref, month) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final getMonthActivity = GetMonthActivity(await ref.watch(transactionRepositoryProvider.future));
   return getMonthActivity(month, currency: await ref.watch(currencyProvider.future));
 });

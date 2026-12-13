@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/core/widgets/amount_text.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
@@ -102,10 +103,7 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
     setState(() => _busy = true);
     try {
       await ref.read(hideCategoryProvider)(_budget.categoryId, true);
-      ref
-        ..invalidate(categoriesProvider)
-        ..invalidate(categoryProvider(_budget.categoryId));
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (!mounted) return;
       context.pop();
       showCategorySnackBar(context, context.l10n.categoryHiddenSnack);
@@ -147,7 +145,9 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
       ),
       body: RefreshIndicator(
         color: context.accent,
-        onRefresh: () async => invalidatePlanData(ref),
+        onRefresh: () async => ref
+          ..invalidate(budgetProvider(_key))
+          ..invalidate(categoryMonthTransactionsProvider(_key)),
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [

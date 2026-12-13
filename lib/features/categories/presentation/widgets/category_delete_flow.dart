@@ -1,17 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
-import 'package:fundsy/features/accounts/presentation/providers/account_provider.dart';
 import 'package:fundsy/features/accounts/presentation/widgets/account_form_fields.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_icon.dart';
-import 'package:fundsy/features/home/presentation/providers/home_providers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
-import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
 
@@ -84,20 +81,10 @@ Future<bool> deleteCategoryWithPrompt(BuildContext context, WidgetRef ref, Categ
     return false;
   } catch (error) {
     if (context.mounted) showCategorySnackBar(context, categoryErrorMessage(context, error));
-    ref.invalidate(categoriesProvider);
     return false;
   }
 
-  ref
-    ..invalidate(categoriesProvider)
-    ..invalidate(categoryProvider(category.id))
-    ..invalidate(transactionEntriesProvider)
-    ..invalidate(accountTransactionsProvider)
-    ..invalidate(transactionProvider)
-    ..invalidate(transactionEntryProvider)
-    ..invalidate(accountsProvider)
-    ..invalidate(homeSummaryProvider);
-  invalidatePlanData(ref);
+  requestAutomationRun(ref);
   return true;
 }
 

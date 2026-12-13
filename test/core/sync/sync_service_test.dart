@@ -103,4 +103,12 @@ void main() {
     await queue.release(claimed);
     expect(await queue.claim(), hasLength(claimed.length));
   });
+
+  test('countUnsent counts every operation the server has not accepted, claimed ones too', () async {
+    final total = await store.count('sync_outbox');
+    expect(total, greaterThan(0));
+    await queue.claim(limit: 1);
+    expect(await queue.countPending(), total - 1);
+    expect(await queue.countUnsent(), total);
+  });
 }

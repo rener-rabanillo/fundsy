@@ -8,22 +8,12 @@ import 'package:fundsy/app/background/automation_runner.dart';
 import 'package:fundsy/app/background/background_automation.dart';
 import 'package:fundsy/core/network/connection_monitor.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
+import 'package:fundsy/core/sync/outbox_queue.dart';
 import 'package:fundsy/core/sync/sync_service.dart';
-import 'package:fundsy/features/accounts/presentation/providers/account_provider.dart';
-import 'package:fundsy/features/budgets/presentation/providers/budget_providers.dart';
-import 'package:fundsy/features/calendar/presentation/providers/calendar_providers.dart';
-import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
-import 'package:fundsy/features/goals/presentation/providers/goal_providers.dart';
-import 'package:fundsy/features/home/presentation/providers/home_providers.dart';
-import 'package:fundsy/features/notifications/presentation/providers/notification_providers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/features/preferences/data/datasources/preferences_local_datasource.dart';
 import 'package:fundsy/features/preferences/presentation/providers/preferences_providers.dart';
-import 'package:fundsy/features/profile/presentation/providers/profile_providers.dart';
 import 'package:fundsy/features/reminders/presentation/providers/reminder_providers.dart';
-import 'package:fundsy/features/reports/presentation/providers/report_providers.dart';
 import 'package:fundsy/features/scheduled_transactions/presentation/providers/scheduled_transaction_providers.dart';
-import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
 
 /// The latest foreground automation run and upload.
 final class AutomationState {
@@ -83,6 +73,9 @@ class AutomationController extends Notifier<AutomationState> {
   AutomationState build() {
     _lifecycle = AppLifecycleListener(
       onResume: () {
+        // The background task may have written while the app was away, and
+        // its writes aren't on this isolate's change feed: reload what's shown.
+        ref.read(appDatabaseProvider).reportExternalChanges();
         trigger();
         _startTimer();
       },
@@ -164,6 +157,18 @@ class AutomationController extends Notifier<AutomationState> {
     }
   }
 
+  /// Uploads the outbox now and waits for it (after any run in progress), for
+  /// a log out that erases the device. Returns how many changes are still
+  /// waiting to be uploaded: 0 when everything reached the server.
+  Future<int> uploadNow() async {
+    try {
+      await (await _runner()).push();
+    } catch (_) {
+      // Counted below: what failed is still in the outbox.
+    }
+    return OutboxQueue(ref.read(appDatabaseProvider)).countUnsent();
+  }
+
   /// Syncs without blocking anything. Returns at once when the device is
   /// known to be offline.
   Future<void> _push([AutomationRunner? runner]) async {
@@ -186,47 +191,21 @@ class AutomationController extends Notifier<AutomationState> {
     }
   }
 
-  /// Reloads what a sync changed on the device (pulled changes or settled
-  /// conflicts). Any record can feed balances, lists and the Plan, so a
-  /// change of data reloads them all.
+  /// Applies pulled preferences (SharedPreferences, which the database's
+  /// change feed doesn't cover). Pulled records and settled conflicts reload
+  /// their screens by themselves (`reloadOnChanges`).
   void _refreshSynced(Set<String> types) {
     if (types.contains('preferences')) unawaited(ref.read(preferencesProvider.notifier).reload());
-    if (types.contains('profile')) ref.invalidate(profileProvider);
-    if (!types.any((type) => type != 'preferences' && type != 'profile')) return;
-    ref
-      ..invalidate(categoriesProvider)
-      ..invalidate(categoryProvider)
-      ..invalidate(goalsProvider)
-      ..invalidate(goalProvider)
-      ..invalidate(netWorthProvider)
-      ..invalidate(reminderProvider);
-    _refresh(const AutomationReport(scheduledPosted: 1));
   }
 
-  /// Schedules move on after every run; posted transactions also change
-  /// balances, lists, the calendar and the Plan.
+  /// The upcoming list depends on the clock as well as the data (what's due
+  /// next moves on with time), so it's refreshed after every run even when
+  /// nothing was written. Writes the run made reload their screens by
+  /// themselves (`reloadOnChanges`).
   void _refresh(AutomationReport report) {
-    // Reminders that fired are now in the inbox.
-    invalidateNotifications(ref);
     ref
       ..invalidate(upcomingTransactionsProvider)
-      ..invalidate(upcomingTransactionProvider)
-      ..invalidate(scheduledTransactionProvider);
-    if (!report.postedTransactions) return;
-    ref
-      ..invalidate(transactionEntriesProvider)
-      ..invalidate(accountsProvider)
-      ..invalidate(accountProvider)
-      ..invalidate(accountTransactionsProvider)
-      ..invalidate(loanAmortizationProvider)
-      ..invalidate(homeSummaryProvider)
-      ..invalidate(monthActivityProvider)
-      ..invalidate(moneyBagProvider)
-      ..invalidate(budgetsProvider)
-      ..invalidate(budgetProvider)
-      ..invalidate(categoryMonthTransactionsProvider)
-      ..invalidate(incomeExpenseReportProvider)
-      ..invalidate(mostSpentCategoriesProvider);
+      ..invalidate(upcomingTransactionProvider);
   }
 }
 

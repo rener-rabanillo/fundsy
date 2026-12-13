@@ -10,15 +10,17 @@ import 'package:fundsy/features/budgets/domain/usecases/get_budgets.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 import 'package:fundsy/features/transactions/domain/usecases/get_transactions.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final budgetRepositoryProvider = FutureProvider<BudgetRepository>((ref) async {
   final currency = await ref.watch(currencyProvider.future);
   return BudgetRepositoryImpl(BudgetLocalDatasource(ref.watch(appDatabaseProvider)), currency);
 });
 
-/// The budgets of visible expense categories for a month. Invalidate it after
-/// funding, transaction or category writes.
+/// The budgets of visible expense categories for a month. Reloads by itself
+/// after local writes (`reloadOnChanges`).
 final budgetsProvider = FutureProvider.family<List<Budget>, YearMonth>((ref, month) async {
+  reloadOnChanges(ref, LocalTables.finance);
   return GetBudgets(await ref.watch(budgetRepositoryProvider.future))(month);
 });
 
@@ -27,6 +29,7 @@ typedef BudgetKey = ({String categoryId, YearMonth month});
 /// One category's budget for a month, or null when it isn't an expense
 /// category (anymore).
 final budgetProvider = FutureProvider.autoDispose.family<Budget?, BudgetKey>((ref, key) async {
+  reloadOnChanges(ref, LocalTables.finance);
   return GetBudget(await ref.watch(budgetRepositoryProvider.future))(key.categoryId, key.month);
 });
 
@@ -35,6 +38,7 @@ final categoryMonthTransactionsProvider = FutureProvider.autoDispose.family<List
   ref,
   key,
 ) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(transactionRepositoryProvider.future);
   return GetTransactions(repository)(
     categoryId: key.categoryId,

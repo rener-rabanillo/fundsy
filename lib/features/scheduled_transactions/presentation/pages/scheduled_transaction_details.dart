@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/widgets/amount_text.dart';
 import 'package:fundsy/core/widgets/app_card.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
@@ -81,8 +82,7 @@ class _InvoiceViewState extends ConsumerState<_InvoiceView> {
     setState(() => _busy = true);
     try {
       await (await ref.read(deleteScheduledTransactionProvider.future))(schedule.id);
-      ref.invalidate(scheduledTransactionProvider(schedule.id));
-      invalidateTransactionData(ref, accountIds: {?schedule.sourceAccountId, ?schedule.destinationAccountId});
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;

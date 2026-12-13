@@ -7,6 +7,7 @@ import 'package:fundsy/features/reminders/domain/entities/reminder.dart';
 import 'package:fundsy/features/reminders/domain/repositories/reminder_repository.dart';
 import 'package:fundsy/features/reminders/domain/usecases/get_reminder.dart';
 import 'package:fundsy/features/reminders/domain/usecases/set_reminder.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 /// The OS notification gateway, set up in `main` (null in tests and before
 /// it is ready, in which case notifications are skipped).
@@ -17,8 +18,9 @@ final reminderRepositoryProvider = Provider<ReminderRepository>(
 );
 
 /// The reminder of a type for a record (null record = the daily reminder).
-final reminderProvider = FutureProvider.autoDispose.family<Reminder?, (ReminderType, String?)>(
-  (ref, key) => GetReminder(ref.watch(reminderRepositoryProvider))(key.$1, key.$2),
-);
+final reminderProvider = FutureProvider.autoDispose.family<Reminder?, (ReminderType, String?)>((ref, key) {
+  reloadOnChanges(ref, LocalTables.reminders);
+  return GetReminder(ref.watch(reminderRepositoryProvider))(key.$1, key.$2);
+});
 
 final setReminderProvider = Provider<SetReminder>((ref) => SetReminder(ref.watch(reminderRepositoryProvider)));

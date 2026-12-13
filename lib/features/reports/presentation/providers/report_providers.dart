@@ -8,13 +8,15 @@ import 'package:fundsy/features/reports/domain/entities/report_period.dart';
 import 'package:fundsy/features/reports/domain/usecases/get_income_expense_report.dart';
 import 'package:fundsy/features/reports/domain/usecases/get_most_spent_categories.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
-/// Incomes vs Expenses for the current week, month or year. Invalidated with
-/// the Plan data (`invalidatePlanData`) and after automation posts.
+/// Incomes vs Expenses for the current week, month or year. Reloads by
+/// itself after local writes (`reloadOnChanges`).
 final incomeExpenseReportProvider = FutureProvider.autoDispose.family<IncomeExpenseReport, ReportPeriod>((
   ref,
   period,
 ) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final getReport = GetIncomeExpenseReport(
     await ref.watch(accountRepositoryProvider.future),
     await ref.watch(transactionRepositoryProvider.future),
@@ -29,6 +31,7 @@ final mostSpentCategoriesProvider = FutureProvider.autoDispose.family<MostSpentC
   ref,
   period,
 ) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final getRanking = GetMostSpentCategories(
     await ref.watch(accountRepositoryProvider.future),
     await ref.watch(transactionRepositoryProvider.future),

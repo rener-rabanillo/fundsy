@@ -15,37 +15,42 @@ import 'package:fundsy/features/accounts/domain/usecases/get_loan_amortization.d
 import 'package:fundsy/features/accounts/domain/usecases/get_net_worth.dart';
 import 'package:fundsy/features/accounts/domain/usecases/update_account.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final accountRepositoryProvider = FutureProvider<AccountRepository>((ref) async {
   final currency = await ref.watch(currencyProvider.future);
   return AccountRepositoryImpl(AccountLocalDatasource(ref.watch(appDatabaseProvider)), currency);
 });
 
-/// Every account, open ones first, then by name. Invalidate it after any
-/// account or transaction write.
+/// Every account, open ones first, then by name. Reloads by itself after
+/// every write to the financial tables (see [reloadOnChanges]).
 final accountsProvider = FutureProvider<List<Account>>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(accountRepositoryProvider.future);
   return GetAccounts(repository)();
 });
 
 /// Net worth and its assets / liabilities split, for the Accounts tab's
-/// first card. It rebuilds whenever [accountsProvider] is invalidated (every
-/// account or transaction write already does that).
+/// first card. Reloads by itself after every write to the financial tables.
 final netWorthProvider = FutureProvider<NetWorth>((ref) async {
-  await ref.watch(accountsProvider.future);
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(accountRepositoryProvider.future);
   return GetNetWorth(repository)(currency: await ref.watch(currencyProvider.future));
 });
 
 /// One account by id, or null when it doesn't exist.
 final accountProvider = FutureProvider.autoDispose.family<Account?, String>((ref, id) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(accountRepositoryProvider.future);
   return GetAccount(repository)(id);
 });
 
 /// The payment schedule of a loan account, with the payments made so far.
 final loanAmortizationProvider = FutureProvider.autoDispose.family<AmortizationSchedule?, String>((ref, id) async {
-  final account = await ref.watch(accountProvider(id).future);
+  reloadOnChanges(ref, LocalTables.finance);
+  // Read here rather than through accountProvider, so a change refreshes this
+  // in place instead of reloading it behind a spinner.
+  final account = await GetAccount(await ref.watch(accountRepositoryProvider.future))(id);
   if (account is! LoanAccount) return null;
   return GetLoanAmortization(await ref.watch(transactionRepositoryProvider.future))(account);
 });

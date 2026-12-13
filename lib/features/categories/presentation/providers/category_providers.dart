@@ -17,14 +17,16 @@ import 'package:fundsy/features/categories/domain/usecases/update_category.dart'
 import 'package:fundsy/features/preferences/presentation/providers/preferences_providers.dart';
 import 'package:fundsy/l10n/app_localizations.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final categoryRepositoryProvider = Provider<CategoryRepository>(
   (ref) => CategoryRepositoryImpl(CategoryLocalDatasource(ref.watch(appDatabaseProvider))),
 );
 
-/// Every category, hidden ones included, sorted by type then name.
-/// Invalidate it after any category write.
+/// Every category, hidden ones included, sorted by type then name. Reloads
+/// by itself after local writes (`reloadOnChanges`).
 final categoriesProvider = FutureProvider<List<Category>>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   // A first-time user gets the default categories before the first list.
   try {
     await ref.watch(defaultCategoriesProvider.future);
@@ -43,9 +45,10 @@ final defaultCategoriesProvider = FutureProvider<void>((ref) async {
 });
 
 /// One category by id, or null when it doesn't exist.
-final categoryProvider = FutureProvider.autoDispose.family<Category?, String>(
-  (ref, id) => GetCategory(ref.watch(categoryRepositoryProvider))(id),
-);
+final categoryProvider = FutureProvider.autoDispose.family<Category?, String>((ref, id) {
+  reloadOnChanges(ref, LocalTables.finance);
+  return GetCategory(ref.watch(categoryRepositoryProvider))(id);
+});
 
 final addCategoryProvider = Provider<AddCategory>((ref) => AddCategory(ref.watch(categoryRepositoryProvider)));
 

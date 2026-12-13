@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/widgets/amount_text.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
@@ -80,7 +81,7 @@ class _DetailsViewState extends ConsumerState<_DetailsView> {
         case TransferEntry(:final transfer):
           await (await ref.read(deleteTransferProvider.future))(transfer.id);
       }
-      invalidateTransactionData(ref, accountIds: accountIdsOf(entry), transactionIds: transactionIdsOf(entry));
+      requestAutomationRun(ref);
       if (!mounted) return;
       context.pop();
       showCategorySnackBar(context, isTransfer ? context.l10n.transferDeleted : context.l10n.transactionDeleted);

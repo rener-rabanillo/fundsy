@@ -14,6 +14,7 @@ import 'package:fundsy/features/scheduled_transactions/domain/usecases/get_upcom
 import 'package:fundsy/features/scheduled_transactions/domain/usecases/update_scheduled_transaction.dart';
 import 'package:fundsy/features/scheduled_transactions/domain/validators/scheduled_transaction_validator.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final scheduledTransactionRepositoryProvider = FutureProvider<ScheduledTransactionRepository>((ref) async {
   final currency = await ref.watch(currencyProvider.future);
@@ -25,6 +26,7 @@ final scheduledTransactionRepositoryProvider = FutureProvider<ScheduledTransacti
 
 /// One schedule by id (also finished ones), or null when it doesn't exist.
 final scheduledTransactionProvider = FutureProvider.autoDispose.family<ScheduledTransaction?, String>((ref, id) async {
+  reloadOnChanges(ref, LocalTables.finance);
   return GetScheduledTransaction(await ref.watch(scheduledTransactionRepositoryProvider.future))(id);
 });
 
@@ -38,14 +40,17 @@ final _getUpcomingProvider = FutureProvider<GetUpcomingTransactions>(
 );
 
 /// Home's UPCOMING list and `/scheduled-transactions`, soonest first.
-/// Invalidate it after writes to schedules, accounts or transactions (the
-/// automation controller does after every run).
+/// Reloads by itself after local writes (`reloadOnChanges`), and the
+/// automation controller refreshes it after every run (it depends on the
+/// clock too).
 final upcomingTransactionsProvider = FutureProvider.autoDispose<List<UpcomingTransaction>>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   return (await ref.watch(_getUpcomingProvider.future))(DateTime.now());
 });
 
 /// `/scheduled-transactions/:id`: a schedule or an account's next interest.
 final upcomingTransactionProvider = FutureProvider.autoDispose.family<UpcomingTransaction?, String>((ref, id) async {
+  reloadOnChanges(ref, LocalTables.finance);
   return (await ref.watch(_getUpcomingProvider.future)).byId(id, DateTime.now());
 });
 

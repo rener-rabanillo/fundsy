@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
 import 'package:fundsy/core/domain/frequency.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
@@ -18,13 +19,9 @@ import 'package:fundsy/features/accounts/presentation/widgets/account_feedback.d
 import 'package:fundsy/features/accounts/presentation/widgets/account_form_fields.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/icon_color_pickers.dart';
-import 'package:fundsy/features/home/presentation/providers/home_providers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/features/reminders/domain/entities/reminder.dart';
 import 'package:fundsy/features/reminders/presentation/providers/reminder_providers.dart';
 import 'package:fundsy/features/reminders/presentation/widgets/reminder_section.dart';
-import 'package:fundsy/features/scheduled_transactions/presentation/providers/scheduled_transaction_providers.dart';
-import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
 import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/l10n/formatters.dart';
 import 'package:fundsy/l10n/l10n.dart';
@@ -410,17 +407,8 @@ class _AccountFormState extends ConsumerState<AccountForm> {
         // A liability without a due date has nothing to be reminded of.
         final timing = type == AccountType.liability && _dueDate == null ? null : _reminder.timing;
         await ref.read(setReminderProvider)(reminderType, id, timing);
-        ref.invalidate(reminderProvider((reminderType, id)));
       }
-      ref
-        ..invalidate(upcomingTransactionsProvider)
-        ..invalidate(upcomingTransactionProvider(id))
-        ..invalidate(accountsProvider)
-        ..invalidate(accountProvider(id))
-        ..invalidate(accountTransactionsProvider(id))
-        ..invalidate(loanAmortizationProvider(id))
-        ..invalidate(homeSummaryProvider);
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;

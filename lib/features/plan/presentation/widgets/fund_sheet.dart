@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
 import 'package:fundsy/core/widgets/app_button.dart';
@@ -142,7 +143,7 @@ class _FundSheetState extends ConsumerState<_FundSheet> {
     try {
       final moveFunds = await ref.read(moveFundsProvider.future);
       await moveFunds(from: widget.source, to: _destination!, amount: _parse(_amount.text, currency)!);
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (!mounted) return;

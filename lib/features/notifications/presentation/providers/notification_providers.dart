@@ -9,6 +9,7 @@ import 'package:fundsy/features/notifications/domain/usecases/count_unseen_notif
 import 'package:fundsy/features/notifications/domain/usecases/get_notifications.dart';
 import 'package:fundsy/features/notifications/domain/usecases/mark_notification_read.dart';
 import 'package:fundsy/features/notifications/domain/usecases/mark_notifications_seen.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final notificationRepositoryProvider = Provider<NotificationRepository>(
   (ref) =>
@@ -16,14 +17,16 @@ final notificationRepositoryProvider = Provider<NotificationRepository>(
 );
 
 /// `/notifications`: every delivered notification, newest first.
-final notificationsProvider = FutureProvider.autoDispose<List<AppNotification>>(
-  (ref) => GetNotifications(ref.watch(notificationRepositoryProvider))(),
-);
+final notificationsProvider = FutureProvider.autoDispose<List<AppNotification>>((ref) {
+  reloadOnChanges(ref, LocalTables.notifications);
+  return GetNotifications(ref.watch(notificationRepositoryProvider))();
+});
 
 /// The number on the notifications button.
-final unseenNotificationCountProvider = FutureProvider<int>(
-  (ref) => CountUnseenNotifications(ref.watch(notificationRepositoryProvider))(),
-);
+final unseenNotificationCountProvider = FutureProvider<int>((ref) {
+  reloadOnChanges(ref, LocalTables.notifications);
+  return CountUnseenNotifications(ref.watch(notificationRepositoryProvider))();
+});
 
 final markNotificationsSeenProvider = Provider<MarkNotificationsSeen>(
   (ref) => MarkNotificationsSeen(ref.watch(notificationRepositoryProvider)),

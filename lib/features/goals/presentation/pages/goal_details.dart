@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/widgets/amount_text.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
@@ -72,7 +73,7 @@ class _GoalDetailsViewState extends ConsumerState<_GoalDetailsView> {
     setState(() => _busy = true);
     try {
       await (await ref.read(markGoalAchievedProvider.future))(_goal.id, achieved: achieving);
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (mounted) {
         showCategorySnackBar(context, achieving ? context.l10n.goalMarkedAchieved : context.l10n.goalMarkedNotAchieved);
       }
@@ -107,7 +108,7 @@ class _GoalDetailsViewState extends ConsumerState<_GoalDetailsView> {
     setState(() => _busy = true);
     try {
       await (await ref.read(deleteGoalProvider.future))(_goal.id);
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (!mounted) return;
       context.pop();
       showCategorySnackBar(context, context.l10n.goalDeleted);
@@ -196,7 +197,7 @@ class _GoalDetailsViewState extends ConsumerState<_GoalDetailsView> {
       ),
       body: RefreshIndicator(
         color: context.accent,
-        onRefresh: () async => invalidatePlanData(ref),
+        onRefresh: () async => ref.invalidate(goalProvider(_goal.id)),
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [

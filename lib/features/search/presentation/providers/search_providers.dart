@@ -6,10 +6,12 @@ import 'package:fundsy/features/goals/presentation/providers/goal_providers.dart
 import 'package:fundsy/features/search/domain/services/search_index.dart';
 import 'package:fundsy/features/search/domain/usecases/build_search_index.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 /// Everything searchable, loaded when the search screen opens (and dropped
 /// when it closes, so the next search sees the latest data).
 final searchIndexProvider = FutureProvider.autoDispose<SearchIndex>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final build = BuildSearchIndex(
     await ref.watch(accountRepositoryProvider.future),
     ref.watch(categoryRepositoryProvider),

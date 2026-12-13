@@ -18,6 +18,7 @@ import 'package:fundsy/features/transactions/domain/usecases/get_transactions.da
 import 'package:fundsy/features/transactions/domain/usecases/update_transaction.dart';
 import 'package:fundsy/features/transactions/domain/usecases/update_transfer.dart';
 import 'package:fundsy/features/transactions/domain/validators/transaction_validator.dart';
+import 'package:fundsy/core/providers/local_data.dart';
 
 final transactionRepositoryProvider = FutureProvider<TransactionRepository>((ref) async {
   final currency = await ref.watch(currencyProvider.future);
@@ -26,17 +27,19 @@ final transactionRepositoryProvider = FutureProvider<TransactionRepository>((ref
 
 /// One transaction by id, or null when it doesn't exist.
 final transactionProvider = FutureProvider.autoDispose.family<Transaction?, String>((ref, id) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(transactionRepositoryProvider.future);
   return GetTransaction(repository)(id);
 });
 
 /// One account's transactions, newest first. Transfer legs stay separate, so
-/// each shows as this account's inflow or outflow. Invalidate it after writes
-/// to that account.
+/// each shows as this account's inflow or outflow. Reloads by itself after
+/// local writes (`reloadOnChanges`).
 final accountTransactionsProvider = FutureProvider.autoDispose.family<List<Transaction>, String>((
   ref,
   accountId,
 ) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(transactionRepositoryProvider.future);
   return GetTransactions(repository)(accountId: accountId);
 });
@@ -44,6 +47,7 @@ final accountTransactionsProvider = FutureProvider.autoDispose.family<List<Trans
 /// The entry a transaction id belongs to (the whole transfer for a transfer
 /// leg), or null when it doesn't exist.
 final transactionEntryProvider = FutureProvider.autoDispose.family<TransactionEntry?, String>((ref, id) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(transactionRepositoryProvider.future);
   return GetTransactionEntry(repository)(id);
 });
@@ -74,8 +78,9 @@ final transactionSortProvider = NotifierProvider<TransactionSortController, Tran
 );
 
 /// Every account's transactions with transfers merged, after the tab's
-/// filter and sort. Invalidate it after any transaction write.
+/// filter and sort. Reloads by itself after local writes (`reloadOnChanges`).
 final transactionEntriesProvider = FutureProvider<List<TransactionEntry>>((ref) async {
+  reloadOnChanges(ref, LocalTables.finance);
   final repository = await ref.watch(transactionRepositoryProvider.future);
   return GetTransactionEntries(repository)(
     filter: ref.watch(transactionFilterProvider),

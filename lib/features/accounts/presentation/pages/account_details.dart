@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
 import 'package:fundsy/core/widgets/amount_text.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
@@ -20,8 +21,6 @@ import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_icon.dart';
-import 'package:fundsy/features/home/presentation/providers/home_providers.dart';
-import 'package:fundsy/features/plan/presentation/providers/plan_providers.dart';
 import 'package:fundsy/features/statement_import/presentation/widgets/statement_upload_sheet.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
@@ -61,13 +60,6 @@ class _AccountDetailsViewState extends ConsumerState<_AccountDetailsView> {
 
   Account get _account => widget.account;
 
-  void _invalidate() {
-    ref
-      ..invalidate(accountsProvider)
-      ..invalidate(accountProvider(_account.id))
-      ..invalidate(homeSummaryProvider);
-  }
-
   Future<void> _toggleClosed() async {
     final closing = !_account.isClosed;
     final confirmed = await showDialog<bool>(
@@ -89,7 +81,7 @@ class _AccountDetailsViewState extends ConsumerState<_AccountDetailsView> {
     setState(() => _busy = true);
     try {
       await (await ref.read(closeAccountProvider.future))(_account.id, closing);
-      _invalidate();
+      requestAutomationRun(ref);
       if (mounted) showCategorySnackBar(context, closing ? context.l10n.accountClosed : context.l10n.accountReopened);
     } catch (error) {
       if (mounted) showCategorySnackBar(context, accountErrorMessage(context, error));
@@ -119,10 +111,7 @@ class _AccountDetailsViewState extends ConsumerState<_AccountDetailsView> {
     setState(() => _busy = true);
     try {
       await (await ref.read(deleteAccountProvider.future))(_account.id);
-      ref
-        ..invalidate(accountsProvider)
-        ..invalidate(homeSummaryProvider);
-      invalidatePlanData(ref);
+      requestAutomationRun(ref);
       if (!mounted) return;
       context.goNamed('accounts');
       showCategorySnackBar(context, context.l10n.accountDeleted);
@@ -183,8 +172,9 @@ class _AccountDetailsViewState extends ConsumerState<_AccountDetailsView> {
         body: RefreshIndicator(
           color: context.accent,
           onRefresh: () async {
-            _invalidate();
-            ref.invalidate(accountTransactionsProvider(account.id));
+            ref
+              ..invalidate(accountProvider(account.id))
+              ..invalidate(accountTransactionsProvider(account.id));
           },
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),

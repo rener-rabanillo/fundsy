@@ -18,7 +18,6 @@ import 'package:fundsy/features/statement_import/presentation/providers/statemen
 import 'package:fundsy/features/statement_import/presentation/widgets/statement_texts.dart';
 import 'package:fundsy/features/statement_import/presentation/widgets/statement_upload_sheet.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
-import 'package:fundsy/features/transactions/presentation/widgets/transaction_feedback.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
@@ -56,7 +55,6 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
         expenseCategoryId: _expense?.id,
         incomeCategoryId: _income?.id,
       );
-      invalidateTransactionData(ref, accountIds: [widget.accountId]);
       requestAutomationRun(ref);
       if (!mounted) return;
       showCategorySnackBar(context, context.l10n.statementImported(count));

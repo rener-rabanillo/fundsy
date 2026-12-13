@@ -119,9 +119,8 @@ class NotificationCard extends ConsumerWidget {
     try {
       await ref.read(markNotificationReadProvider)(notification.id);
     } on StateError {
-      // Expired and purged meanwhile: the refresh drops it.
+      // Expired and purged meanwhile: the list reloads without it.
     }
-    ref.invalidate(notificationsProvider);
   }
 }
 
