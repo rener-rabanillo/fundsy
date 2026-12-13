@@ -23,7 +23,8 @@ class ApiRiskAnalysisRemoteDatasource implements RiskAnalysisRemoteDatasource {
 
   final ApiClient _client;
 
-  static const Duration analysisTimeout = Duration(seconds: 120);
+  /// 120 s for the run plus 90 s for a server waking from Render's free-plan sleep.
+  static const Duration analysisTimeout = Duration(seconds: 210);
 
   @override
   Future<Map<String, Object?>> analyze(Map<String, Object?> request) async {

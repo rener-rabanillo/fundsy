@@ -10,7 +10,10 @@ abstract final class ApiConstants {
   /// the Security screen's sessions and access logs.
   static const String userAgentProduct = 'Fundsy/1.0.0';
 
-  static const Duration connectTimeout = Duration(seconds: 10);
-  static const Duration sendTimeout = Duration(seconds: 30);
-  static const Duration receiveTimeout = Duration(seconds: 30);
+  // The server runs on Render's free plan, which puts it to sleep when idle.
+  // The first request after a nap waits until it has booted (about a minute,
+  // sometimes more), so every wait is long enough to sit that out.
+  static const Duration connectTimeout = Duration(seconds: 60);
+  static const Duration sendTimeout = Duration(seconds: 60);
+  static const Duration receiveTimeout = Duration(seconds: 120);
 }

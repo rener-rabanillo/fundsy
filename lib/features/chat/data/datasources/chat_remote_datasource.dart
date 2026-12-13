@@ -27,7 +27,8 @@ class ApiChatRemoteDatasource implements ChatRemoteDatasource {
 
   final ApiClient _client;
 
-  static const Duration replyTimeout = Duration(seconds: 90);
+  /// 90 s for the reply plus 90 s for a server waking from Render's free-plan sleep.
+  static const Duration replyTimeout = Duration(seconds: 180);
 
   @override
   Future<Map<String, Object?>> reply(Map<String, Object?> request) async {
