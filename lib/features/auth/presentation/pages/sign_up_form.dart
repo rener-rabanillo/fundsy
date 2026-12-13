@@ -10,6 +10,7 @@ import 'package:fundsy/features/auth/presentation/pages/verify_code_screen.dart'
 import 'package:fundsy/features/auth/presentation/providers/auth_providers.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/features/auth/presentation/validators/auth_validators.dart';
+import 'package:fundsy/features/auth/presentation/widgets/password_checklist.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
 /// Four-step sign up: preferred name, email, password, confirm password.
@@ -189,7 +190,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
             onSubmitted: (_) => _next(),
           ),
           const SizedBox(height: 16.0),
-          _PasswordChecklist(password: _passwordController.text),
+          PasswordChecklist(password: _passwordController.text),
         ],
       ),
       _ => AppTextField(
@@ -233,43 +234,6 @@ class _StepProgress extends StatelessWidget {
             backgroundColor: context.outline,
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// Live checklist of the password rules.
-class _PasswordChecklist extends StatelessWidget {
-  const _PasswordChecklist({required this.password});
-
-  final String password;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final requirement in AuthFieldValidators(context.l10n).passwordRequirements)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6.0),
-            child: Row(
-              children: [
-                Icon(
-                  requirement.isMetBy(password) ? Symbols.check_circle_rounded : Symbols.radio_button_unchecked_rounded,
-                  size: 18.0,
-                  fill: requirement.isMetBy(password) ? 1.0 : 0.0,
-                  color: requirement.isMetBy(password) ? context.accentForeground : context.muted,
-                ),
-                const SizedBox(width: 8.0),
-                Text(
-                  requirement.label,
-                  style: context.textStyles.bodySmall!.copyWith(
-                    color: requirement.isMetBy(password) ? context.colors.onSurface : context.muted,
-                  ),
-                ),
-              ],
-            ),
-          ),
       ],
     );
   }

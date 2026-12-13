@@ -91,6 +91,26 @@ class RemoteAuthRepository implements AuthRepository {
     return delivery.toChallenge(challenge.email, challenge.purpose);
   });
 
+  @override
+  Future<Duration> requestPasswordReset(String email) async {
+    try {
+      final delivery = await _remote.requestOtp(email: email, purpose: 'password_reset');
+      return Duration(seconds: delivery.resendAfterSeconds);
+    } on ApiException catch (error) {
+      // A code sent less than a minute ago still works.
+      if (error.code != 'TOO_MANY_REQUESTS') throw ApiErrorMapper.toAppException(error);
+      return Duration(seconds: error.retryAfterSeconds ?? 60);
+    }
+  }
+
+  @override
+  Future<String> verifyPasswordResetCode(String email, String code) =>
+      _call(() => _remote.verifyPasswordResetOtp(email: email, otp: code));
+
+  @override
+  Future<void> resetPassword(String verificationToken, String newPassword) =>
+      _call(() => _remote.resetPassword(verificationToken: verificationToken, newPassword: newPassword));
+
   Future<AuthenticatedUser> _start(SessionModel session) async {
     await _tokens.write(session.tokens);
     try {

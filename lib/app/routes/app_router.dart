@@ -8,6 +8,7 @@ import 'package:fundsy/features/accounts/presentation/pages/account_details.dart
 import 'package:fundsy/features/accounts/presentation/pages/account_form.dart';
 import 'package:fundsy/features/accounts/presentation/pages/accounts_screen.dart';
 import 'package:fundsy/features/statement_import/presentation/pages/statement_review_screen.dart';
+import 'package:fundsy/features/auth/presentation/pages/forgot_password_screen.dart';
 import 'package:fundsy/features/auth/presentation/pages/login_form.dart';
 import 'package:fundsy/features/auth/presentation/pages/verify_code_screen.dart';
 import 'package:fundsy/features/auth/presentation/pages/onboarding_screen.dart';
@@ -48,11 +49,11 @@ final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Routes reachable while signed out. Signed-in users are sent from these to
 /// Home, and signed-out users are sent from everything else to onboarding.
-const _authPaths = {'/', '/signup', '/login', '/verify'};
+const _authPaths = {'/', '/signup', '/login', '/verify', '/forgot-password'};
 
 /// The auth routes that stay open while the session is expired, so the user
-/// can log in again from inside the app.
-const _reauthPaths = {'/login', '/verify'};
+/// can log in again from inside the app (or reset a forgotten password).
+const _reauthPaths = {'/login', '/verify', '/forgot-password'};
 
 /// A `YYYY-MM` query parameter, or null when it's missing or malformed.
 YearMonth? _parseMonth(String? value) {
@@ -86,6 +87,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', name: 'onboarding', builder: (context, state) => const OnboardingScreen()),
       GoRoute(path: '/signup', name: 'signup', builder: (context, state) => const SignUpForm()),
       GoRoute(path: '/login', name: 'login', builder: (context, state) => const LoginForm()),
+      GoRoute(
+        path: '/forgot-password',
+        name: 'forgot-password',
+        builder: (context, state) => ForgotPasswordScreen(initialEmail: state.uri.queryParameters['email']),
+      ),
       GoRoute(
         path: '/verify',
         name: 'verify-code',

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fundsy/core/providers/api_providers.dart';
-import 'package:fundsy/core/providers/core_providers.dart';
 import 'package:fundsy/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:fundsy/features/auth/data/repositories/remote_auth_repository.dart';
 import 'package:fundsy/features/auth/domain/entities/auth_entities.dart';
@@ -10,9 +9,12 @@ import 'package:fundsy/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fundsy/features/auth/domain/usecases/delete_account.dart';
 import 'package:fundsy/features/auth/domain/usecases/log_in.dart';
 import 'package:fundsy/features/auth/domain/usecases/log_out.dart';
+import 'package:fundsy/features/auth/domain/usecases/reset_password.dart';
 import 'package:fundsy/features/auth/domain/usecases/sign_up.dart';
 import 'package:fundsy/features/auth/domain/usecases/verify_code.dart';
+import 'package:fundsy/features/preferences/presentation/providers/preferences_providers.dart';
 import 'package:fundsy/features/profile/presentation/providers/profile_providers.dart';
+import 'package:fundsy/features/security/presentation/providers/biometric_lock_providers.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => RemoteAuthRepository(AuthRemoteDatasource(ref.watch(apiClientProvider)), ref.watch(tokenStoreProvider)),
@@ -87,34 +89,62 @@ class AuthController extends Notifier<bool> {
 
   Future<VerificationChallenge> resendCode(VerificationChallenge challenge) => ResendCode(_repository)(challenge);
 
+  /// Forgot password: emails a reset code; returns the wait before a resend.
+  Future<Duration> requestPasswordReset(String email) => RequestPasswordReset(_repository)(email);
+
+  /// Forgot password: checks the code; returns the token for [resetPassword].
+  Future<String> verifyPasswordResetCode(String email, String code) =>
+      VerifyPasswordResetCode(_repository)(email, code);
+
+  /// Forgot password: sets the new password. Doesn't sign in: every session
+  /// is signed out and the user logs in again with the new password.
+  Future<void> resetPassword(String verificationToken, String newPassword) =>
+      ResetPassword(_repository)(verificationToken, newPassword);
+
   Future<void> _completeSignIn(AuthenticatedUser user) async {
     final current = await ref.read(profileRepositoryProvider).getProfile();
     // Someone else's data is on this device: it must never be uploaded to
     // this account.
     if (current != null && current.id != user.id && current.email.toLowerCase() != user.email.toLowerCase()) {
+      // Erasing reloads every screen (`AppDatabase.changes`).
       await _repository.eraseLocalData();
-      ref.invalidate(appDatabaseProvider);
     }
     await ref
         .read(profileRepositoryProvider)
         .saveSignedIn(id: user.id, email: user.email, name: user.name, version: user.profileVersion);
-    ref.invalidate(profileProvider);
     ref.read(sessionExpiredProvider.notifier)._set(false);
     state = true;
   }
 
+  /// Ends the session and erases everything this device holds (the database
+  /// and the settings). Upload pending changes first: the next sign-in
+  /// downloads the account's data again. See `confirmLogOut`.
   Future<void> logOut() async {
     await LogOut(_repository)();
-    ref.read(sessionExpiredProvider.notifier)._set(false);
-    state = false;
+    await _repository.eraseLocalData();
+    await _leave();
   }
 
   /// Deletes the account on the server and erases this device's data, then
-  /// signs out. Every provider that read the old database is rebuilt.
+  /// signs out.
   Future<void> deleteAccount() async {
     await DeleteAccount(_repository)();
-    ref.invalidate(appDatabaseProvider);
+    await _leave();
+  }
+
+  /// After the device's data was erased (which reloads every screen that
+  /// reads the database): resets the device-local settings, then the router
+  /// leaves the app. Done here rather than in the screen that asked, which the
+  /// redirect disposes.
+  Future<void> _leave() async {
+    ref.read(biometricLockProvider.notifier).forget();
     ref.read(sessionExpiredProvider.notifier)._set(false);
     state = false;
+    // The preferences were erased too: back to the defaults.
+    try {
+      await ref.read(preferencesProvider.notifier).reload();
+    } catch (_) {
+      // The defaults load on the next read anyway.
+    }
   }
 }

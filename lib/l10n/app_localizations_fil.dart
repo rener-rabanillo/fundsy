@@ -63,7 +63,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get logOutConfirmBody =>
-      'Mananatili sa device na ito ang iyong data. Mag-log in muli para ituloy kung saan ka huminto.';
+      'Buburahin ng pag-log out ang data sa device na ito. Ia-upload muna ang iyong mga pagbabago, at babalik ang lahat kapag nag-log in ka muli.';
 
   @override
   String get logOutFailed => 'Hindi maka-log out. Pakisubukang muli.';
@@ -114,11 +114,45 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Permanenteng buburahin nito ang iyong mga account, transaksyon, budget, layunin at kagustuhan sa device na ito. Hindi na ito maibabalik.';
+      'Permanenteng buburahin nito ang iyong mga account, transaksyon, budget, layunin at kagustuhan, sa server at sa device na ito. Hindi na ito maibabalik.';
 
   @override
   String get deleteAccountFailed =>
       'Hindi mabura ang iyong account. Pakisubukang muli.';
+
+  @override
+  String deleteAccountFailedReason(String reason) {
+    return 'Hindi mabura ang iyong account. $reason';
+  }
+
+  @override
+  String get deleteAccountInProgress => 'Binubura ang iyong account…';
+
+  @override
+  String get logOutUploading => 'Ina-upload ang iyong mga pagbabago…';
+
+  @override
+  String get logOutInProgress => 'Nagla-log out…';
+
+  @override
+  String get serverWakeUpHint =>
+      'Maaaring abutin ito ng isang minuto habang gumigising ang server.';
+
+  @override
+  String get logOutUnsyncedTitle => 'May mga pagbabagong hindi na-upload';
+
+  @override
+  String logOutUnsyncedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagbabago ang hindi na-upload',
+    );
+    return '$_temp0. Kapag nag-log out ka ngayon, tuluyan na itong mabubura.';
+  }
+
+  @override
+  String get logOutAnyway => 'Mag-log out pa rin';
 
   @override
   String get preferencesAppearance => 'Itsura';
@@ -2604,6 +2638,10 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi mabasa ang mga detalye ng resibo. Subukan ang mas malinaw na litrato.';
 
   @override
+  String get errorReceiptAiUnavailable =>
+      'Hindi magamit ang pagbasa ng resibo sa ngayon. Subukan ulit mamaya, o ilagay mo mismo ang mga detalye.';
+
+  @override
   String get cameraPermissionDenied =>
       'Payagan ang Fundsy na gamitin ang camera para makapag-scan ng resibo, o pumili ng litrato mula sa iyong gallery.';
 
@@ -3592,4 +3630,46 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get riskSessionExpired =>
       'Nag-expire na ang iyong session. Mag-log in para makapagpatakbo ng risk analysis.';
+
+  @override
+  String get forgotPassword => 'Nakalimutan ang password?';
+
+  @override
+  String get forgotPasswordTitle => 'I-reset ang iyong password';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Ilagay ang email ng iyong account at padadalhan ka namin ng 6 na digit na code.';
+
+  @override
+  String get sendCode => 'Ipadala ang code';
+
+  @override
+  String get resetCodeTitle => 'Ilagay ang code';
+
+  @override
+  String resetCodeSubtitle(String email) {
+    return 'Kung may Fundsy account ang $email, nagpadala kami roon ng 6 na digit na code. Mag-e-expire ito sa loob ng 5 minuto.';
+  }
+
+  @override
+  String get newPasswordTitle => 'Gumawa ng bagong password';
+
+  @override
+  String get newPasswordSubtitle => 'Dapat iba ito sa luma mong password.';
+
+  @override
+  String get resetPasswordAction => 'I-reset ang password';
+
+  @override
+  String get passwordResetDone =>
+      'Na-update ang password. Mag-log in gamit ang bago mong password.';
+
+  @override
+  String get errorSamePassword =>
+      'Hindi puwedeng pareho ang bagong password sa luma mong password.';
+
+  @override
+  String get errorResetExpired =>
+      'Nag-expire na ang pag-reset na ito. Humingi ng bagong code at subukan ulit.';
 }

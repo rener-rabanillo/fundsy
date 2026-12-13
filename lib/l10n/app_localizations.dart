@@ -200,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @logOutConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Your data stays on this device. Log in again to pick up where you left off.'**
+  /// **'Logging out erases this device’s data. Your changes are uploaded first, and everything comes back when you log in again.'**
   String get logOutConfirmBody;
 
   /// No description provided for @logOutFailed.
@@ -296,7 +296,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'This permanently erases your accounts, transactions, budgets, goals and preferences on this device. It can’t be undone.'**
+  /// **'This permanently erases your accounts, transactions, budgets, goals and preferences, on the server and on this device. It can’t be undone.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountFailed.
@@ -304,6 +304,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t delete your account. Please try again.'**
   String get deleteAccountFailed;
+
+  /// No description provided for @deleteAccountFailedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete your account. {reason}'**
+  String deleteAccountFailedReason(String reason);
+
+  /// No description provided for @deleteAccountInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account…'**
+  String get deleteAccountInProgress;
+
+  /// No description provided for @logOutUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading your changes…'**
+  String get logOutUploading;
+
+  /// No description provided for @logOutInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out…'**
+  String get logOutInProgress;
+
+  /// No description provided for @serverWakeUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a minute while the server wakes up.'**
+  String get serverWakeUpHint;
+
+  /// No description provided for @logOutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes aren’t uploaded'**
+  String get logOutUnsyncedTitle;
+
+  /// No description provided for @logOutUnsyncedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change couldn’t be uploaded} other{{count} changes couldn’t be uploaded}}. Logging out now erases {count, plural, =1{it} other{them}} for good.'**
+  String logOutUnsyncedBody(int count);
+
+  /// No description provided for @logOutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out anyway'**
+  String get logOutAnyway;
 
   /// No description provided for @preferencesAppearance.
   ///
@@ -4514,6 +4562,12 @@ abstract class AppLocalizations {
   /// **'Couldn’t read the receipt’s details. Try a clearer photo.'**
   String get errorReceiptUnreadable;
 
+  /// No description provided for @errorReceiptAiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt reading isn’t available right now. Try again later, or enter the details yourself.'**
+  String get errorReceiptAiUnavailable;
+
   /// No description provided for @cameraPermissionDenied.
   ///
   /// In en, this message translates to:
@@ -6115,6 +6169,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session has expired. Log in to run a risk analysis.'**
   String get riskSessionExpired;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account’s email and we’ll send you a 6-digit code.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @resetCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get resetCodeTitle;
+
+  /// No description provided for @resetCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has a Fundsy account, we sent it a 6-digit code. It expires in 5 minutes.'**
+  String resetCodeSubtitle(String email);
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It must be different from your old password.'**
+  String get newPasswordSubtitle;
+
+  /// No description provided for @resetPasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordAction;
+
+  /// No description provided for @passwordResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Log in with your new password.'**
+  String get passwordResetDone;
+
+  /// No description provided for @errorSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password can’t be the same as your old password.'**
+  String get errorSamePassword;
+
+  /// No description provided for @errorResetExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This reset has expired. Request a new code and try again.'**
+  String get errorResetExpired;
 }
 
 class _AppLocalizationsDelegate

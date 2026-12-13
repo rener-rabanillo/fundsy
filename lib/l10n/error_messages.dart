@@ -51,6 +51,7 @@ String _codeMessage(AppLocalizations l10n, AppErrorCode code, Map<String, Object
     AppErrorCode.accountClosedForTransactions => l10n.errorAccountClosedForTransactions(account()),
     AppErrorCode.receiptNoText => l10n.errorReceiptNoText,
     AppErrorCode.receiptUnreadable => l10n.errorReceiptUnreadable,
+    AppErrorCode.receiptAiUnavailable => l10n.errorReceiptAiUnavailable,
     AppErrorCode.statementUnsupportedFile => l10n.errorStatementUnsupportedFile,
     AppErrorCode.statementTooLarge => l10n.errorStatementTooLarge,
     AppErrorCode.statementUnreadable => l10n.errorStatementUnreadable,
@@ -74,6 +75,8 @@ String _codeMessage(AppLocalizations l10n, AppErrorCode code, Map<String, Object
     AppErrorCode.invalidName => l10n.errorInvalidName,
     AppErrorCode.weakPassword => l10n.errorWeakPassword,
     AppErrorCode.incorrectPassword => l10n.errorIncorrectPassword,
+    AppErrorCode.samePassword => l10n.errorSamePassword,
+    AppErrorCode.resetExpired => l10n.errorResetExpired,
     AppErrorCode.invalidCode => l10n.errorInvalidCode,
     AppErrorCode.chatQuotaExceeded => l10n.errorChatQuotaExceeded(chatResetTime(args['resetsAt'])),
     AppErrorCode.tooManyRequests => switch (args['seconds']) {

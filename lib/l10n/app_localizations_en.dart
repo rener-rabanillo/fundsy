@@ -63,7 +63,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logOutConfirmBody =>
-      'Your data stays on this device. Log in again to pick up where you left off.';
+      'Logging out erases this device’s data. Your changes are uploaded first, and everything comes back when you log in again.';
 
   @override
   String get logOutFailed => 'Couldn’t log out. Please try again.';
@@ -114,11 +114,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'This permanently erases your accounts, transactions, budgets, goals and preferences on this device. It can’t be undone.';
+      'This permanently erases your accounts, transactions, budgets, goals and preferences, on the server and on this device. It can’t be undone.';
 
   @override
   String get deleteAccountFailed =>
       'Couldn’t delete your account. Please try again.';
+
+  @override
+  String deleteAccountFailedReason(String reason) {
+    return 'Couldn’t delete your account. $reason';
+  }
+
+  @override
+  String get deleteAccountInProgress => 'Deleting your account…';
+
+  @override
+  String get logOutUploading => 'Uploading your changes…';
+
+  @override
+  String get logOutInProgress => 'Logging out…';
+
+  @override
+  String get serverWakeUpHint =>
+      'This can take a minute while the server wakes up.';
+
+  @override
+  String get logOutUnsyncedTitle => 'Some changes aren’t uploaded';
+
+  @override
+  String logOutUnsyncedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes couldn’t be uploaded',
+      one: '1 change couldn’t be uploaded',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'them',
+      one: 'it',
+    );
+    return '$_temp0. Logging out now erases $_temp1 for good.';
+  }
+
+  @override
+  String get logOutAnyway => 'Log out anyway';
 
   @override
   String get preferencesAppearance => 'Appearance';
@@ -2587,6 +2628,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t read the receipt’s details. Try a clearer photo.';
 
   @override
+  String get errorReceiptAiUnavailable =>
+      'Receipt reading isn’t available right now. Try again later, or enter the details yourself.';
+
+  @override
   String get cameraPermissionDenied =>
       'Allow camera access for Fundsy to scan receipts, or choose a photo from your gallery.';
 
@@ -3550,4 +3595,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get riskSessionExpired =>
       'Your session has expired. Log in to run a risk analysis.';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get forgotPasswordTitle => 'Reset your password';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your account’s email and we’ll send you a 6-digit code.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get resetCodeTitle => 'Enter the code';
+
+  @override
+  String resetCodeSubtitle(String email) {
+    return 'If $email has a Fundsy account, we sent it a 6-digit code. It expires in 5 minutes.';
+  }
+
+  @override
+  String get newPasswordTitle => 'Create a new password';
+
+  @override
+  String get newPasswordSubtitle =>
+      'It must be different from your old password.';
+
+  @override
+  String get resetPasswordAction => 'Reset password';
+
+  @override
+  String get passwordResetDone =>
+      'Password updated. Log in with your new password.';
+
+  @override
+  String get errorSamePassword =>
+      'The new password can’t be the same as your old password.';
+
+  @override
+  String get errorResetExpired =>
+      'This reset has expired. Request a new code and try again.';
 }

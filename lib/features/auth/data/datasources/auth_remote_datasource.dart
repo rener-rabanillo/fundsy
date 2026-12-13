@@ -46,6 +46,24 @@ class AuthRemoteDatasource {
         ),
       );
 
+  /// `POST /auth/otp/verify` for `password_reset`: answers the single-use
+  /// verification token that [resetPassword] needs (valid 10 minutes).
+  Future<String> verifyPasswordResetOtp({required String email, required String otp}) async =>
+      (await _client.post(
+            '/auth/otp/verify',
+            body: {'identifier': email, 'purpose': 'password_reset', 'otp': otp},
+            authenticated: false,
+          ))['verification_token']
+          as String;
+
+  /// `POST /auth/password/reset`: sets the new password and signs out every
+  /// session. 422 `SAME_PASSWORD` leaves the token usable.
+  Future<void> resetPassword({required String verificationToken, required String newPassword}) => _client.post(
+    '/auth/password/reset',
+    body: {'verification_token': verificationToken, 'new_password': newPassword},
+    authenticated: false,
+  );
+
   /// `POST /auth/logout`: deletes the session (idempotent).
   Future<void> logOut(String refreshToken) =>
       _client.post('/auth/logout', body: {'refresh_token': refreshToken}, authenticated: false);

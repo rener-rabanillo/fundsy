@@ -19,6 +19,8 @@ abstract final class ApiErrorMapper {
     'INVALID_NAME' => const AuthException('Invalid name.', code: AppErrorCode.invalidName),
     'WEAK_PASSWORD' => const AuthException('Weak password.', code: AppErrorCode.weakPassword),
     'INCORRECT_PASSWORD' => const AuthException('Wrong current password.', code: AppErrorCode.incorrectPassword),
+    'SAME_PASSWORD' => const AuthException('The new password is the current one.', code: AppErrorCode.samePassword),
+    'INVALID_VERIFICATION_TOKEN' => const AuthException('The password reset expired.', code: AppErrorCode.resetExpired),
     'INVALID_OTP' => const AuthException('Wrong or expired code.', code: AppErrorCode.invalidCode),
     'AI_QUOTA_EXCEEDED' => QuotaExceededException('The daily chat allowance is used up.', resetsAt: _resetsAt(error)),
     'TOO_MANY_REQUESTS' => AuthException(

@@ -27,6 +27,19 @@ abstract interface class AuthRepository {
   /// Emails a new code for the same purpose.
   Future<VerificationChallenge> resendCode(VerificationChallenge challenge);
 
+  /// Emails a password-reset code to [email] if it belongs to a verified
+  /// account (the answer is the same either way). Returns how long to wait
+  /// before asking for another code.
+  Future<Duration> requestPasswordReset(String email);
+
+  /// Checks a password-reset code and returns the single-use token that
+  /// [resetPassword] needs.
+  Future<String> verifyPasswordResetCode(String email, String code);
+
+  /// Sets a new password with a token from [verifyPasswordResetCode]. Every
+  /// session of the account is signed out; the user logs in again.
+  Future<void> resetPassword(String verificationToken, String newPassword);
+
   /// Ends the session on the server (best effort) and forgets it here.
   Future<void> logOut();
 

@@ -17,7 +17,7 @@
   "drawerPrivacyPolicy": "Privacy Policy",
   "logOut": "Log out",
   "logOutConfirmTitle": "Log out?",
-  "logOutConfirmBody": "Your data stays on this device. Log in again to pick up where you left off.",
+  "logOutConfirmBody": "Logging out erases this device’s data. Your changes are uploaded first, and everything comes back when you log in again.",
   "logOutFailed": "Couldn’t log out. Please try again.",
   "profileDetails": "Details",
   "profileName": "Name",
@@ -33,8 +33,30 @@
   "profileManage": "Manage",
   "deleteAccount": "Delete account",
   "deleteAccountTitle": "Delete your account?",
-  "deleteAccountBody": "This permanently erases your accounts, transactions, budgets, goals and preferences on this device. It can’t be undone.",
+  "deleteAccountBody": "This permanently erases your accounts, transactions, budgets, goals and preferences, on the server and on this device. It can’t be undone.",
   "deleteAccountFailed": "Couldn’t delete your account. Please try again.",
+  "deleteAccountFailedReason": "Couldn’t delete your account. {reason}",
+  "@deleteAccountFailedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountInProgress": "Deleting your account…",
+  "logOutUploading": "Uploading your changes…",
+  "logOutInProgress": "Logging out…",
+  "serverWakeUpHint": "This can take a minute while the server wakes up.",
+  "logOutUnsyncedTitle": "Some changes aren’t uploaded",
+  "logOutUnsyncedBody": "{count, plural, =1{1 change couldn’t be uploaded} other{{count} changes couldn’t be uploaded}}. Logging out now erases {count, plural, =1{it} other{them}} for good.",
+  "@logOutUnsyncedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logOutAnyway": "Log out anyway",
   "preferencesAppearance": "Appearance",
   "preferencesTheme": "Theme",
   "themeSystem": "System",
@@ -1415,6 +1437,7 @@
   "receiptScanned": "Check the details from your receipt before saving.",
   "errorReceiptNoText": "No text was found. Try again with the whole receipt in view and good lighting.",
   "errorReceiptUnreadable": "Couldn’t read the receipt’s details. Try a clearer photo.",
+  "errorReceiptAiUnavailable": "Receipt reading isn’t available right now. Try again later, or enter the details yourself.",
   "cameraPermissionDenied": "Allow camera access for Fundsy to scan receipts, or choose a photo from your gallery.",
   "cameraUnavailable": "The camera isn’t available. You can still choose a photo from your gallery.",
   "galleryUnavailable": "Couldn’t open your gallery.",
@@ -2289,5 +2312,24 @@
   },
   "switchAccountConfirm": "Erase and log in",
   "chatSessionExpired": "Your session has expired. Log in to keep chatting with Fundsy.",
-  "riskSessionExpired": "Your session has expired. Log in to run a risk analysis."
+  "riskSessionExpired": "Your session has expired. Log in to run a risk analysis.",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordTitle": "Reset your password",
+  "forgotPasswordSubtitle": "Enter your account’s email and we’ll send you a 6-digit code.",
+  "sendCode": "Send code",
+  "resetCodeTitle": "Enter the code",
+  "resetCodeSubtitle": "If {email} has a Fundsy account, we sent it a 6-digit code. It expires in 5 minutes.",
+  "@resetCodeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "newPasswordTitle": "Create a new password",
+  "newPasswordSubtitle": "It must be different from your old password.",
+  "resetPasswordAction": "Reset password",
+  "passwordResetDone": "Password updated. Log in with your new password.",
+  "errorSamePassword": "The new password can’t be the same as your old password.",
+  "errorResetExpired": "This reset has expired. Request a new code and try again."
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/core/widgets/app_button.dart';
+import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/app_text_field.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
@@ -72,6 +73,19 @@ class _LoginFormState extends ConsumerState<LoginForm> {
   void _finish({required bool switchedAccount}) {
     if (_reauthenticating && !switchedAccount && context.canPop()) return context.pop();
     context.go('/home');
+  }
+
+  /// Opens the reset flow with the typed email. After a reset it comes back
+  /// with the email, and the user logs in with the new password.
+  Future<void> _forgotPassword() async {
+    final typed = _emailController.text.trim();
+    final email = await context.pushNamed<String>(
+      'forgot-password',
+      queryParameters: {if (typed.isNotEmpty) 'email': typed},
+    );
+    if (!mounted || email == null) return;
+    _emailController.text = email;
+    _passwordController.clear();
   }
 
   @override
@@ -160,6 +174,17 @@ class _LoginFormState extends ConsumerState<LoginForm> {
                     onPressed: () => context.pushReplacement('/signup'),
                   ),
                 ],
+                const SizedBox(height: 8.0),
+                Center(
+                  child: TextButton(
+                    onPressed: _isSubmitting ? null : _forgotPassword,
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.accentForeground,
+                      textStyle: context.textButtonStyle,
+                    ),
+                    child: Text(context.l10n.forgotPassword),
+                  ),
+                ),
               ],
             ),
           ),
