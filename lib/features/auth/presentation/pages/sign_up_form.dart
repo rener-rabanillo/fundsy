@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
@@ -15,7 +16,9 @@ import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// Four-step sign up: preferred name, email, password, confirm password.
-/// The bottom button says "Next" until the last step, then "Sign up".
+/// The bottom button says "Next" until the last step, then "Sign up". The
+/// last step says that signing up means agreeing to the Privacy Policy
+/// (a link to `/privacy-policy`, which is open while signed out).
 class SignUpForm extends ConsumerStatefulWidget {
   const SignUpForm({super.key});
 
@@ -197,19 +200,76 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
           PasswordChecklist(password: _passwordController.text),
         ],
       ),
-      _ => AppTextField(
-        controller: _confirmPasswordController,
-        label: context.l10n.confirmPassword,
-        hint: context.l10n.reenterPasswordHint,
-        leadingIcon: Symbols.lock_rounded,
-        isPassword: true,
-        textInputAction: TextInputAction.done,
-        autofillHints: const [AutofillHints.newPassword],
-        autofocus: true,
-        validator: (value) => AuthFieldValidators(context.l10n).confirmPassword(value, _passwordController.text),
-        onSubmitted: (_) => _next(),
+      _ => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppTextField(
+            controller: _confirmPasswordController,
+            label: context.l10n.confirmPassword,
+            hint: context.l10n.reenterPasswordHint,
+            leadingIcon: Symbols.lock_rounded,
+            isPassword: true,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.newPassword],
+            autofocus: true,
+            validator: (value) => AuthFieldValidators(context.l10n).confirmPassword(value, _passwordController.text),
+            onSubmitted: (_) => _next(),
+          ),
+          const SizedBox(height: 16.0),
+          const _PrivacyAgreement(),
+        ],
       ),
     };
+  }
+}
+
+/// "By signing up to Fundsy, you agree to the app's Privacy Policy." with
+/// "Privacy Policy" as a link to the policy screen.
+class _PrivacyAgreement extends StatefulWidget {
+  const _PrivacyAgreement();
+
+  @override
+  State<_PrivacyAgreement> createState() => _PrivacyAgreementState();
+}
+
+class _PrivacyAgreementState extends State<_PrivacyAgreement> {
+  /// Stands in for the link inside the translated sentence, so each language
+  /// can put the link where its grammar needs it.
+  static const String _linkMarker = '\u0000';
+
+  late final TapGestureRecognizer _openPolicy = TapGestureRecognizer()
+    ..onTap = () => context.pushNamed('privacy-policy');
+
+  @override
+  void dispose() {
+    _openPolicy.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final parts = l10n.signUpPrivacyAgreement(_linkMarker).split(_linkMarker);
+    return Text.rich(
+      TextSpan(
+        style: context.textStyles.bodySmall!.copyWith(color: context.muted, height: 1.5),
+        children: [
+          TextSpan(text: parts.first),
+          TextSpan(
+            text: l10n.drawerPrivacyPolicy,
+            recognizer: _openPolicy,
+            mouseCursor: SystemMouseCursors.click,
+            style: TextStyle(
+              color: context.accentForeground,
+              fontWeight: FontWeight.w500,
+              decoration: TextDecoration.underline,
+              decorationColor: context.accentForeground,
+            ),
+          ),
+          if (parts.length > 1) TextSpan(text: parts.sublist(1).join()),
+        ],
+      ),
+    );
   }
 }
 

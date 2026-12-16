@@ -233,6 +233,7 @@
   "signUpStepPasswordSubtitle": "Gawin itong matibay para ligtas ang iyong pananalapi.",
   "signUpStepConfirmTitle": "Kumpirmahin ang iyong password",
   "signUpStepConfirmSubtitle": "I-type muli ang iyong password para matiyak na tugma ito.",
+  "signUpPrivacyAgreement": "Sa pag-sign up sa Fundsy, sumasang-ayon ka sa {policy} ng app.",
   "signUpFailed": "Hindi maka-sign up. Pakisubukang muli.",
   "back": "Bumalik",
   "next": "Susunod",

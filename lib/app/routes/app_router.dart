@@ -57,6 +57,10 @@ const _authPaths = {'/', '/signup', '/login', '/verify', '/forgot-password'};
 /// can log in again from inside the app (or reset a forgotten password).
 const _reauthPaths = {'/login', '/verify', '/forgot-password'};
 
+/// Routes open whether or not the user is signed in: the Privacy Policy is
+/// linked from the sign-up form and from the drawer.
+const _publicPaths = {'/privacy-policy'};
+
 /// A `YYYY-MM` query parameter, or null when it's missing or malformed.
 YearMonth? _parseMonth(String? value) {
   if (value == null) return null;
@@ -79,6 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: isSignedIn,
     redirect: (context, state) {
       final location = state.matchedLocation;
+      if (_publicPaths.contains(location)) return null;
       final onAuthPath = _authPaths.contains(location);
       if (!isSignedIn.value) return onAuthPath ? null : '/';
       if (!onAuthPath) return null;

@@ -415,77 +415,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntroBody =>
-      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by our AI features) and the choices you have. Fundsy is developed by SquadCore [To be confirmed: registered business name and address].\nWe follow the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines [To be confirmed].';
+      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore [To be confirmed: registered business name and address].\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
 
   @override
   String get privacyCollectTitle => 'Information we collect';
 
   @override
   String get privacyCollectBody =>
-      'Information you give us:\n• Your account: your name and email address. Your password is never stored on your device.\n• Your finances: accounts and their balances, transactions (amounts, dates, descriptions, notes, categories), transfers, budgets, goals, scheduled transactions and reminders.\n• Your preferences: theme, language, currency and notification settings.\n\nInformation created when you use Fundsy:\n• Security records kept by our server: sign-ins, verification code requests, sign-outs and syncs, each with the time, the device and whether it succeeded, plus the devices currently signed in to your account and their approximate location [To be confirmed: whether location is recorded].\n• Notifications delivered to you, kept only on your device.\n\nWe don\'t collect your contacts, your precise location, or files on your device.';
+      'Information you give us:\n• Your account: your name, your email address and your password. Your password is never kept on your phone, and Fundsy keeps it only in a scrambled form that can\'t be turned back into your password.\n• Your finances: your accounts (names, types, balances, credit limits, interest and loan details), transactions (amounts, dates and times, descriptions, notes, categories), transfers, categories, budgets, goals, scheduled transactions and reminders.\n• Your preferences: theme, language, currency and notification settings.\n• What you give the AI features: your chat messages, the text read from receipts you scan, and the assumptions and estimates you enter for a risk analysis.\n\nInformation created when you use Fundsy:\n• Access logs: log-ins (including failed attempts), verification code requests, log-outs and backups (at most one entry an hour for each phone), each with the time, whether it worked, and your phone\'s Fundsy and Android versions. We don\'t keep your IP address or your location in them.\n• Logged-in phones: one entry for each phone, with its Fundsy and Android versions and when it was last used.\n• Your AI use: how much of your daily chat allowance you\'ve used, and your latest risk analysis results.\n• Notifications sent to you, kept only on your phone.\n\nTo stop abuse, Fundsy counts repeated attempts (such as log-ins) for a short time. The internet address used to count them is kept only in scrambled form, and the count is deleted when the time is up.\nWe don\'t collect your contacts, your precise location, or your photos and other files.';
 
   @override
   String get privacyUseTitle => 'How we use your information';
 
   @override
   String get privacyUseBody =>
-      'We use your information to:\n• show your balances, budgets, goals, reports and reminders;\n• back up and sync your data between your devices;\n• provide AI insights such as forecasts, risk alerts and the chat assistant;\n• keep your account secure (two-factor authentication, access logs, session management);\n• contact you about your account, such as verification codes.\n\nWe don\'t sell your information or use it for advertising.';
+      'We use your information to:\n• show your balances, budgets, goals, reports, calendar and reminders;\n• back up your data and keep it the same on every phone you log in on;\n• run the AI features you choose to use: the chat assistant, receipt scanning and the risk analysis;\n• keep your account safe: verification codes, two-step log-in, access logs, logged-in phones and limits on repeated attempts;\n• email you about your account, such as verification codes. We don\'t send marketing emails.\n\nWe don\'t sell your information, share it for advertising, or use it to build advertising profiles.';
 
   @override
   String get privacyStorageTitle => 'Where your data is stored';
 
   @override
   String get privacyStorageBody =>
-      'Fundsy is offline-first. Everything you record is saved first in a database on your device, and the app works without an internet connection.\nWhen you are online, your changes are uploaded in the background to our server so they can be backed up and synced to your other devices. Our server is hosted by [To be confirmed: hosting provider] in [To be confirmed: country or region].\nYour preferences are saved on your device and synced the same way.';
+      'Fundsy works offline first. Everything you record is saved on your phone first, and the app works without an internet connection.\nWhen you\'re online, your changes are backed up in the background to Fundsy\'s online service, so they\'re safe and your other phones receive them. Fundsy\'s online service and its database are hosted by Render (render.com) in [To be confirmed: Render region, e.g. Singapore or Oregon, USA]. Only Fundsy\'s online service can reach the database. If it is hosted outside the Philippines, your data is transferred there and protected as this policy describes.\nYour preferences are saved on your phone and backed up the same way. The keys that keep you logged in are kept in your phone\'s secure storage.';
 
   @override
   String get privacyAiTitle => 'AI features';
 
   @override
   String get privacyAiBody =>
-      'Fundsy\'s AI features (forecasts, risk detection, insights and the chat assistant) run through our own server, which sends requests to a large language model provider [To be confirmed: provider name]. The app never sends your data to an AI provider directly.\nTo answer you, the AI receives [To be confirmed: what is sent, e.g. your transactions, balances and budgets for the period you ask about, and your chat messages]. [To be confirmed: whether your name and email are removed first.]\nThe AI provider [To be confirmed: whether it keeps the data, for how long, and whether it may be used to train models].\nAI suggestions are informational and are not financial advice.';
+      'Fundsy\'s AI features go through Fundsy\'s own online service, which sends requests to DeepSeek, an AI company based in China, where your requests are processed. The app never sends your data to DeepSeek directly. Each feature sends only what it needs:\n• Chat assistant: your conversation (up to the last 20 messages) and a summary of your backed-up data: your name and currency, your accounts with their balances, your Money Bag, this month\'s budgets, your goals, your income and spending for the last 3 months, your 30 most recent transactions (date, description, amount, account and category) and your upcoming scheduled transactions. Your email address and your notes are not sent. Changes that aren\'t backed up yet aren\'t included.\n• Receipt scanning: the text read from the receipt on your phone, with the names and types of your open accounts and visible categories, so the AI can suggest which ones to use. The photo is never sent.\n• Risk analysis: the simulation runs on Fundsy\'s own online service, not at DeepSeek. DeepSeek receives only the results (scores, chances and amounts) and the names of the accounts, goals and categories involved, to write the explanations and recommendations. Your name and email address are not sent.\nRequests to DeepSeek carry a random Fundsy user ID, never your email address.\nFundsy doesn\'t store your chat messages or the AI\'s replies: it keeps only how much of your daily chat allowance you\'ve used, for 24 hours. Risk analysis results are kept for 30 days so you can see your latest one. Receipt suggestions are not stored.\n[To be confirmed: how long DeepSeek keeps API requests and whether it may use them to improve its models, from DeepSeek\'s current terms]\nAI answers can be wrong. They are suggestions, not financial advice, and Fundsy never changes your transactions or plans from an AI answer: you always confirm first.';
 
   @override
   String get privacyOnDeviceTitle => 'Processing on your device';
 
   @override
   String get privacyOnDeviceBody =>
-      '• Receipt scanning: text is read from the photo on your device with Google ML Kit. Fundsy doesn\'t upload the photo.\n• Voice entry: speech is turned into text by your device\'s speech recognition service (for example, Google\'s on Android), which may process the audio under its own privacy policy. Fundsy receives only the text.\n• Reminders are scheduled on your device.';
+      '• Receipt scanning: the text is read from the photo on your phone with Google ML Kit. The photo stays on your phone.\n• Statement import: CSV and PDF files are read on your phone. Only the transactions you confirm are saved (and backed up like any other transaction); the file itself isn\'t sent anywhere.\n• Voice typing (search and chat): your speech is turned into text by your phone\'s speech recognition service (for example, Google\'s on Android), which may process the audio under its own privacy policy. Fundsy receives only the text.\n• Reminders and earned interest are worked out and scheduled on your phone.\n• Fingerprint or face unlock is handled by your phone. Fundsy never receives your fingerprint or face.';
 
   @override
   String get privacySharingTitle => 'Sharing your information';
 
   @override
   String get privacySharingBody =>
-      'We share your information only:\n• with service providers that run Fundsy for us (server hosting, email delivery for verification codes, and the AI provider described above), under agreements that protect your data [To be confirmed: list of providers];\n• when the law requires it, such as a valid court order;\n• with your consent.';
+      'We share your information only:\n• with the service providers that run Fundsy for us: Render (hosting and database), [To be confirmed: email service name] (sending verification codes) and DeepSeek (the AI features described above). Each receives only what it needs to do this;\n• when the law requires it, such as a valid court order;\n• with your consent.\nWe don\'t sell your information.';
 
   @override
   String get privacyRetentionTitle => 'How long we keep your data';
 
   @override
   String get privacyRetentionBody =>
-      'Data on your device stays until you delete it or delete your account.\nOn our server, your data is kept while your account is active. When you delete your account, [To be confirmed: how soon server copies and backups are erased]. Access logs are kept for [To be confirmed: retention period].';
+      '• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept while your account exists. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results. [To be confirmed: how long the hosting provider\'s database backups keep copies after that]\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
 
   @override
   String get privacySecurityTitle => 'How we protect your data';
 
   @override
   String get privacySecurityBody =>
-      'Data travels between the app and our server over an encrypted connection [To be confirmed: TLS] and is stored [To be confirmed: encrypted at rest]. You can turn on two-factor authentication, review sign-ins in the access logs, and log out devices you don\'t recognize.';
+      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. [To be confirmed: whether the hosting provider encrypts stored data]\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
 
   @override
   String get privacyRightsTitle => 'Your rights';
 
   @override
   String get privacyRightsBody =>
-      'You have the right to:\n• be informed about how your data is processed;\n• access your data and get a copy of it [To be confirmed: how to request an export];\n• correct your data (you can edit your records and your name in the app);\n• object to processing and withdraw consent;\n• have your data erased: Delete account erases the data on your device and [To be confirmed: on our server];\n• data portability;\n• file a complaint with the National Privacy Commission.';
+      'Under the Data Privacy Act, you have the right to:\n• be informed about how your data is used (this policy);\n• access your data: everything you\'ve recorded is in the app, and you can ask us for a copy in a common format [To be confirmed: how to request it];\n• correct your data: edit your transactions, accounts and other entries, and your name in Account;\n• object and withdraw your consent: you can stop using the AI features at any time, or delete your account;\n• have your data erased: Delete account in Account erases it from your phone and from Fundsy\'s online backup;\n• file a complaint with the National Privacy Commission (privacy.gov.ph).';
 
   @override
   String get privacyPermissionsTitle => 'Device permissions';
 
   @override
   String get privacyPermissionsBody =>
-      'Fundsy asks for a permission only when you use the feature that needs it, and works without it:\n• Camera and photos: to scan receipts.\n• Microphone: for voice entry and voice search.\n• Notifications: for reminders. You can turn them off in Preferences.\n• Internet: to sync and use AI features.';
+      'Fundsy asks for a permission only when you use the feature that needs it, and works without it:\n• Camera and photos: to scan receipts.\n• Microphone and speech recognition: for voice typing in search and the chat.\n• Files: only the statement file you choose to import.\n• Notifications: for reminders. You can turn them off in Preferences.\n• Fingerprint or face unlock: for the app lock, if you turn it on in Security.\n• Internet: to back up your data and use the AI features.';
 
   @override
   String get privacyChildrenTitle => 'Children';
@@ -944,6 +944,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signUpStepConfirmSubtitle =>
       'Type your password again to make sure it matches.';
+
+  @override
+  String signUpPrivacyAgreement(String policy) {
+    return 'By signing up to Fundsy, you agree to the app\'s $policy.';
+  }
 
   @override
   String get signUpFailed => 'Couldn’t sign up. Please try again.';

@@ -10,7 +10,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
   /// Change with the policy text.
-  static final DateTime lastUpdated = DateTime(2026, 12, 11);
+  static final DateTime lastUpdated = DateTime(2026, 12, 13);
 
   @override
   Widget build(BuildContext context) {
