@@ -70,7 +70,7 @@ abstract final class AccountValidator {
       throw ArgumentError.value(
         openingBalance.toString(),
         'openingBalance',
-        type.isOnBudget || type == AccountType.asset
+        type == AccountType.cash || type == AccountType.asset
             ? 'Opening balance can’t be negative.'
             : 'Amount owed must be entered as a negative balance.',
       );

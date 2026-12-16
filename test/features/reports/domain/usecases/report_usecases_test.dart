@@ -61,6 +61,7 @@ void main() {
     }
     accounts.accounts
       ..[walletId] = wallet()
+      ..[bankId] = bank()
       ..[cardId] = card()
       ..[savingsAssetId] = savingsAsset();
   });
@@ -71,11 +72,12 @@ void main() {
     test('a month is summed per Sunday-to-Saturday week', () async {
       add(salaryId, EntrySide.credit, 5000000, DateTime(2026, 12, 1));
       add(foodId, EntrySide.debit, 30000, DateTime(2026, 12, 5, 23, 59));
-      add(foodId, EntrySide.debit, 20000, DateTime(2026, 12, 6), accountId: cardId);
+      add(foodId, EntrySide.debit, 20000, DateTime(2026, 12, 6), accountId: bankId);
       add(foodId, EntrySide.credit, 5000, DateTime(2026, 12, 7)); // refund
       add(salaryId, EntrySide.credit, 100000, DateTime(2026, 12, 31, 18));
-      // Ignored: off-budget account and other months.
+      // Ignored: off-budget accounts (credit cards included) and other months.
       add(foodId, EntrySide.debit, 99900, DateTime(2026, 12, 8), accountId: savingsAssetId);
+      add(foodId, EntrySide.debit, 99900, DateTime(2026, 12, 9), accountId: cardId);
       add(foodId, EntrySide.debit, 99900, DateTime(2026, 11, 30, 23, 59));
       add(foodId, EntrySide.debit, 99900, DateTime(2027, 1, 1));
 
@@ -125,7 +127,8 @@ void main() {
     test('ranks expense categories by net spending with their shares', () async {
       add(foodId, EntrySide.debit, 60000, DateTime(2026, 12, 2));
       add(foodId, EntrySide.credit, 10000, DateTime(2026, 12, 3)); // refund
-      add(transportId, EntrySide.debit, 30000, DateTime(2026, 12, 4), accountId: cardId);
+      add(transportId, EntrySide.debit, 30000, DateTime(2026, 12, 4), accountId: bankId);
+      add(transportId, EntrySide.debit, 99900, DateTime(2026, 12, 5), accountId: cardId); // credit: off-budget
       add(billsId, EntrySide.debit, 20000, DateTime(2026, 12, 9)); // hidden still counts
       add(salaryId, EntrySide.credit, 900000, DateTime(2026, 12, 1)); // income ignored
 

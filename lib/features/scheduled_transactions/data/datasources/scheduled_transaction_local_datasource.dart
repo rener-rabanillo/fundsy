@@ -210,7 +210,6 @@ class ScheduledTransactionLocalDatasource {
   Future<bool> _isOnBudget(DatabaseExecutor txn, Uint8List accountId) async {
     final rows = await txn.query('accounts', columns: ['type'], where: 'id = ?', whereArgs: [accountId]);
     if (rows.isEmpty) throw StateError('Account not found');
-    final type = rows.first['type'] as String;
-    return type == 'cash' || type == 'credit';
+    return rows.first['type'] == 'cash';
   }
 }

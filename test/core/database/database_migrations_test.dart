@@ -130,6 +130,40 @@ void main() {
     expect(indexes.map((row) => row['name']), contains('uq_transactions_import_fingerprint'));
   });
 
+  test('version 4 → 5 rebuilds the views so only cash accounts are on-budget', () async {
+    String toVersion4(String statement) => statement
+        .replaceAll("a.type = 'cash' THEN 1", "a.type IN ('cash', 'credit') THEN 1")
+        .replaceAll("a.type = 'cash' AND c.type = 'expense'", "a.type IN ('cash', 'credit') AND c.type = 'expense'");
+    final v4 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 4,
+        onCreate: (db, version) async {
+          for (final statement in DatabaseSchema.statements) {
+            await db.execute(toVersion4(statement));
+          }
+        },
+      ),
+    );
+    final creditId = DbCodecs.encodeId(IdGenerator.newId());
+    await v4.insert('accounts', {'id': creditId, 'type': 'credit', 'name': 'Visa', 'icon': 'ic_card', 'color': 0});
+    expect((await v4.query('all_accounts')).single['is_on_budget'], 1);
+    await v4.close();
+
+    final migrated = AppDatabase(databaseFactory: databaseFactoryFfi, path: path);
+    final db = await migrated.database;
+    expect((await db.query('all_accounts')).single['is_on_budget'], 0);
+    final views = await db.rawQuery("SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name");
+    await migrated.close();
+
+    final fresh = AppDatabase(databaseFactory: databaseFactoryFfi, path: inMemoryDatabasePath);
+    final freshViews = await (await fresh.database).rawQuery(
+      "SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name",
+    );
+    await fresh.close();
+    expect(views, freshViews);
+  });
+
   test('deleteAll removes every row', () async {
     final appDatabase = AppDatabase(databaseFactory: databaseFactoryFfi, path: path);
     final db = await appDatabase.database;

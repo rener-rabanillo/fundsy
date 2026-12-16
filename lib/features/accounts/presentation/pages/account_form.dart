@@ -28,7 +28,9 @@ import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
 import 'package:fundsy/core/widgets/responsive_layout.dart';
 
-/// The account types offered in step 1, with their card copy.
+/// The account types offered in step 1, with their card copy. Cash or Bank
+/// Account covers both `cash` (on-budget) and `asset` (left out of the
+/// budget): the "Include on budget" switch in step 2 picks one.
 List<({AccountType type, IconData icon, String title, String description})> _typeOptions(AppLocalizations l10n) => [
   (
     type: AccountType.cash,
@@ -43,10 +45,10 @@ List<({AccountType type, IconData icon, String title, String description})> _typ
     description: l10n.accountOptionCreditDescription,
   ),
   (
-    type: AccountType.asset,
-    icon: Symbols.savings_rounded,
-    title: l10n.accountTypeAsset,
-    description: l10n.accountOptionAssetDescription,
+    type: AccountType.loan,
+    icon: Symbols.account_balance_rounded,
+    title: l10n.accountTypeLoan,
+    description: l10n.accountOptionLoanDescription,
   ),
   (
     type: AccountType.liability,
@@ -54,13 +56,10 @@ List<({AccountType type, IconData icon, String title, String description})> _typ
     title: l10n.accountTypeLiability,
     description: l10n.accountOptionLiabilityDescription,
   ),
-  (
-    type: AccountType.loan,
-    icon: Symbols.account_balance_rounded,
-    title: l10n.accountTypeLoan,
-    description: l10n.accountOptionLoanDescription,
-  ),
 ];
+
+/// The step 1 card an account type belongs to.
+AccountType _optionTypeOf(AccountType type) => type == AccountType.asset ? AccountType.cash : type;
 
 String _dayCountDescription(AppLocalizations l10n, DayCountConvention convention) => switch (convention) {
   DayCountConvention.actual360 => l10n.dayCountActual360,
@@ -114,7 +113,9 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   bool _showIconError = false;
   final _startingBalance = TextEditingController();
 
-  // Cash and asset.
+  // Cash and asset. Off-budget makes a cash account an asset account; the
+  // type can't change once saved.
+  late bool _onBudget = _existing?.type != AccountType.asset;
   late bool _earnsInterest = false;
   final _interestRate = TextEditingController();
   final _withholdingTax = TextEditingController();
@@ -503,28 +504,24 @@ class _AccountFormState extends ConsumerState<AccountForm> {
       children: [
         _stepHeader(context.l10n.stepOneOfTwo, context.l10n.accountTypeQuestion),
         ...spaced([
-          for (final (title, onBudget) in [(context.l10n.onBudget, true), (context.l10n.excludedOnBudget, false)])
-            AppSection(
-              title: title,
-              children: [
-                for (final option in options.where((option) => option.type.isOnBudget == onBudget))
-                  RadioCard(
-                    title: option.title,
-                    description: option.description,
-                    icon: option.icon,
-                    selected: _type == option.type,
-                    onTap: () => setState(() => _type = option.type),
-                  ),
-              ],
+          for (final option in options)
+            RadioCard(
+              title: option.title,
+              description: option.description,
+              icon: option.icon,
+              selected: _optionTypeOf(_type!) == option.type,
+              onTap: () => setState(
+                () => _type = option.type == AccountType.cash && !_onBudget ? AccountType.asset : option.type,
+              ),
             ),
-        ], AppSpacing.section),
+        ], AppSpacing.listItem),
       ],
     );
   }
 
   Widget _buildDetailsStep(Currency currency) {
     final type = _type!;
-    final typeTitle = _typeOptions(context.l10n).firstWhere((option) => option.type == type).title;
+    final typeTitle = _typeOptions(context.l10n).firstWhere((option) => option.type == _optionTypeOf(type)).title;
     final owed = type == AccountType.credit || type == AccountType.liability || type == AccountType.loan;
     const gap = SizedBox(height: 24.0);
 
@@ -639,6 +636,22 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   List<Widget> _cashFields(Currency currency) {
     const gap = SizedBox(height: 24.0);
     return [
+      gap,
+      // Decides between a cash (on-budget) and an asset (off-budget) account,
+      // so it's fixed once the account is saved.
+      SwitchField(
+        title: context.l10n.includeOnBudget,
+        description: _isEditing
+            ? context.l10n.includeOnBudgetLocked
+            : (_onBudget ? context.l10n.includeOnBudgetOnDescription : context.l10n.includeOnBudgetOffDescription),
+        value: _onBudget,
+        onChanged: _saving || _isEditing
+            ? null
+            : (value) => setState(() {
+                _onBudget = value;
+                _type = value ? AccountType.cash : AccountType.asset;
+              }),
+      ),
       gap,
       SwitchField(
         title: context.l10n.earnsInterest,

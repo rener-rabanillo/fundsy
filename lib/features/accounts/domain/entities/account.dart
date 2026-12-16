@@ -18,9 +18,10 @@ enum AccountType {
 
   final String label;
 
-  /// Cash and credit accounts are part of the budget. Assets, liabilities and
-  /// loans are tracked for net worth only.
-  bool get isOnBudget => this == cash || this == credit;
+  /// Only cash accounts are part of the budget. Assets (cash accounts left
+  /// out of the budget), credit cards, liabilities and loans are tracked for
+  /// net worth only.
+  bool get isOnBudget => this == cash;
 }
 
 /// Something that holds money (assets) or represents money owed

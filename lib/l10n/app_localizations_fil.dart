@@ -1067,7 +1067,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Makatanggap ng notification bago ang takdang petsa.';
 
   @override
-  String get accountOptionCashTitle => 'Cash o Demand Deposit';
+  String get accountOptionCashTitle => 'Cash o Bank Account';
 
   @override
   String get accountOptionCashDescription =>
@@ -1077,14 +1077,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accountOptionCreditDescription => 'Ang iyong credit card.';
 
   @override
-  String get accountOptionAssetDescription =>
-      'Ang iyong mga ari-arian na hindi kasama sa budget.';
-
-  @override
   String get accountOptionLiabilityDescription => 'Mga bagay na inutang mo.';
 
   @override
   String get accountOptionLoanDescription => 'Ang iyong mga loan sa bangko.';
+
+  @override
+  String get includeOnBudget => 'Isama sa budget';
+
+  @override
+  String get includeOnBudgetOnDescription =>
+      'Mapupunta sa money bag ang kita rito, at bibilangin sa mga budget ang gastos nito.';
+
+  @override
+  String get includeOnBudgetOffDescription =>
+      'Kasama lang sa iyong net worth, hindi sa budget.';
+
+  @override
+  String get includeOnBudgetLocked =>
+      'Pinili noong idinagdag ang account. Hindi na ito mapapalitan.';
 
   @override
   String get dayCountActual360 =>

@@ -70,7 +70,8 @@ abstract final class DatabaseSchema {
   // ---------------------------------------------------------------------------
   // Accounts (supertype + one subtype table per detail shape)
   //
-  // On-budget accounts: cash, credit. Off-budget: asset, liability, loan.
+  // On-budget accounts: cash. Off-budget: asset (a cash account left out of
+  // the budget), credit, liability, loan.
   // The balance is never stored; read it from the `all_accounts` view.
   // ---------------------------------------------------------------------------
 
@@ -587,7 +588,7 @@ abstract final class DatabaseSchema {
     CREATE VIEW IF NOT EXISTS all_accounts AS
     SELECT
       a.id, a.type, a.name, a.icon, a.color, a.is_closed, a.version, a.created_at, a.updated_at,
-      CASE WHEN a.type IN ('cash', 'credit') THEN 1 ELSE 0 END AS is_on_budget,
+      CASE WHEN a.type = 'cash' THEN 1 ELSE 0 END AS is_on_budget,
       COALESCE(b.balance, 0) AS balance,
       ca.earned_interest_enabled, ca.annual_interest_rate, ca.withholding_tax, ca.required_daily_balance,
       ca.day_count_convention, ca.payout_cycle, ca.interest_start_date, ca.interest_category_id,
@@ -618,7 +619,7 @@ abstract final class DatabaseSchema {
     FROM transactions t
     JOIN accounts a ON a.id = t.account_id
     JOIN categories c ON c.id = t.category_id
-    WHERE a.type IN ('cash', 'credit') AND c.type = 'expense'
+    WHERE a.type = 'cash' AND c.type = 'expense'
     GROUP BY t.category_id, substr(t.occurred_at, 1, 7);
   ''';
 

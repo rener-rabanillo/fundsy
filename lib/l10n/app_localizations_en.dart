@@ -1072,7 +1072,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderBeforeDue => 'Get a notification before it’s due.';
 
   @override
-  String get accountOptionCashTitle => 'Cash or Demand Deposit';
+  String get accountOptionCashTitle => 'Cash or Bank Account';
 
   @override
   String get accountOptionCashDescription =>
@@ -1082,14 +1082,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountOptionCreditDescription => 'Your credit card.';
 
   @override
-  String get accountOptionAssetDescription =>
-      'Your assets not included in your budget.';
-
-  @override
   String get accountOptionLiabilityDescription => 'Things that you owe.';
 
   @override
   String get accountOptionLoanDescription => 'Your bank loans.';
+
+  @override
+  String get includeOnBudget => 'Include on budget';
+
+  @override
+  String get includeOnBudgetOnDescription =>
+      'Income here goes to your money bag, and its spending counts in your budgets.';
+
+  @override
+  String get includeOnBudgetOffDescription =>
+      'Counted in your net worth only, not in your budget.';
+
+  @override
+  String get includeOnBudgetLocked =>
+      'Chosen when the account was added. It can’t be changed.';
 
   @override
   String get dayCountActual360 => 'Interest is calculated on a 360-day year.';

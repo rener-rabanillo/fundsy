@@ -359,10 +359,13 @@ void main() {
 
     test('updateTransfer rewrites both legs and keeps their ids', () async {
       await store.transactions.addTransfer(_transfer());
-      await store.transactions.updateTransfer(_transfer(destination: cardId, amount: 120000));
+      // Paying the credit card leaves the budget, so it takes an expense category.
+      await store.transactions.updateTransfer(_transfer(destination: cardId, categoryId: foodId, amount: 120000));
 
       expect(await store.count('transactions'), 2);
-      expect((await store.transactions.getById(_destinationLegId))!.accountId, cardId);
+      final destination = (await store.transactions.getById(_destinationLegId))!;
+      expect((destination.accountId, destination.categoryId), (cardId, null));
+      expect((await store.transactions.getById(_sourceLegId))!.categoryId, foodId);
       expect(await balanceOf(walletId), -120000);
       expect(await balanceOf(bankId), 0);
       expect(await balanceOf(cardId), 120000);

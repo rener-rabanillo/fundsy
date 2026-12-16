@@ -83,9 +83,9 @@ void main() {
   });
 
   group('transfers', () {
-    test('between two on-budget accounts has no category', () async {
+    test('between two on-budget or two off-budget accounts has no category', () async {
       await validator.validateTransfer(transfer(from: bankId, to: walletId));
-      await validator.validateTransfer(transfer(from: walletId, to: cardId));
+      await validator.validateTransfer(transfer(from: savingsAssetId, to: cardId));
       await expectLater(
         validator.validateTransfer(transfer(from: bankId, to: walletId, categoryId: foodId)),
         throwsArgumentError,
@@ -99,6 +99,11 @@ void main() {
         throwsA(isA<RuleViolationException>()),
       );
       await validator.validateTransfer(transfer(from: walletId, to: savingsAssetId, categoryId: foodId));
+    });
+
+    test('paying a credit card from cash leaves the budget (credit is off-budget)', () async {
+      await expectLater(validator.validateTransfer(transfer(from: walletId, to: cardId)), throwsArgumentError);
+      await validator.validateTransfer(transfer(from: walletId, to: cardId, categoryId: foodId));
     });
 
     test('entering the budget needs an income category', () async {

@@ -1928,7 +1928,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountOptionCashTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cash or Demand Deposit'**
+  /// **'Cash or Bank Account'**
   String get accountOptionCashTitle;
 
   /// No description provided for @accountOptionCashDescription.
@@ -1943,12 +1943,6 @@ abstract class AppLocalizations {
   /// **'Your credit card.'**
   String get accountOptionCreditDescription;
 
-  /// No description provided for @accountOptionAssetDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Your assets not included in your budget.'**
-  String get accountOptionAssetDescription;
-
   /// No description provided for @accountOptionLiabilityDescription.
   ///
   /// In en, this message translates to:
@@ -1960,6 +1954,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your bank loans.'**
   String get accountOptionLoanDescription;
+
+  /// No description provided for @includeOnBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Include on budget'**
+  String get includeOnBudget;
+
+  /// No description provided for @includeOnBudgetOnDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Income here goes to your money bag, and its spending counts in your budgets.'**
+  String get includeOnBudgetOnDescription;
+
+  /// No description provided for @includeOnBudgetOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in your net worth only, not in your budget.'**
+  String get includeOnBudgetOffDescription;
+
+  /// No description provided for @includeOnBudgetLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen when the account was added. It can’t be changed.'**
+  String get includeOnBudgetLocked;
 
   /// No description provided for @dayCountActual360.
   ///

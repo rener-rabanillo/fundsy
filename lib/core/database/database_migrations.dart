@@ -9,7 +9,7 @@ import 'database_schema.dart';
 /// SQL must run on Android 8's SQLite 3.18: no `DROP COLUMN`/`RENAME COLUMN`,
 /// so a changed CHECK constraint means rebuilding the table.
 abstract final class DatabaseMigrations {
-  static const int latestVersion = 4;
+  static const int latestVersion = 5;
 
   static Future<void> upgrade(Database db, int oldVersion, int newVersion) async {
     for (var version = oldVersion + 1; version <= newVersion; version++) {
@@ -21,6 +21,7 @@ abstract final class DatabaseMigrations {
     2: _toVersion2,
     3: _toVersion3,
     4: _toVersion4,
+    5: _toVersion5,
   };
 
   /// Version 2: the `profile` table (moved out of SharedPreferences) and the
@@ -47,4 +48,15 @@ abstract final class DatabaseMigrations {
 
   /// Version 4: `sync_state`, which holds the pull cursor.
   static Future<void> _toVersion4(Transaction txn) => txn.execute(DatabaseSchema.syncStateTable);
+
+  /// Version 5: credit accounts left the budget, so only `cash` accounts are
+  /// on-budget in `all_accounts` and `category_monthly_spending`. Views are
+  /// `CREATE … IF NOT EXISTS`, so the changed ones are dropped and rebuilt.
+  static Future<void> _toVersion5(Transaction txn) async {
+    await txn.execute('DROP VIEW IF EXISTS all_accounts;');
+    await txn.execute('DROP VIEW IF EXISTS category_monthly_spending;');
+    for (final view in DatabaseSchema.views) {
+      await txn.execute(view);
+    }
+  }
 }

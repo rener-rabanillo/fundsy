@@ -316,7 +316,6 @@ class TransactionLocalDatasource {
   Future<bool> _isOnBudget(DatabaseExecutor db, Uint8List accountId) async {
     final rows = await db.query('accounts', columns: ['type'], where: 'id = ?', whereArgs: [accountId]);
     if (rows.isEmpty) throw StateError('Account not found');
-    final type = rows.first['type'] as String;
-    return type == 'cash' || type == 'credit';
+    return rows.first['type'] == 'cash';
   }
 }

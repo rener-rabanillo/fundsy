@@ -34,7 +34,7 @@ void main() {
     for (final category in [food(), salary(), _expense(_billsId, 'Bills'), _expense(_giftsId, 'Gifts', hidden: true)]) {
       await store.categories.add(category);
     }
-    for (final account in [wallet(), card(), savingsAsset()]) {
+    for (final account in [wallet(), bank(), card(), savingsAsset()]) {
       await store.accounts.add(account);
     }
   });
@@ -44,7 +44,8 @@ void main() {
   test('spent = debits − refunds on on-budget accounts, within the month only', () async {
     await store.transactions.add(_tx(walletId, salaryId, EntrySide.credit, 5000000, DateTime(2026, 12, 1)));
     await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 30000, DateTime(2026, 12, 1))); // first instant
-    await store.transactions.add(_tx(cardId, foodId, EntrySide.debit, 20000, DateTime(2026, 12, 31, 23, 59, 59)));
+    await store.transactions.add(_tx(bankId, foodId, EntrySide.debit, 20000, DateTime(2026, 12, 31, 23, 59, 59)));
+    await store.transactions.add(_tx(cardId, foodId, EntrySide.debit, 25000, DateTime(2026, 12, 10))); // credit: off
     await store.transactions.add(_tx(walletId, foodId, EntrySide.credit, 5000, DateTime(2026, 12, 15))); // refund
     await store.transactions.add(_tx(savingsAssetId, foodId, EntrySide.debit, 70000, DateTime(2026, 12, 15))); // off
     await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 90000, DateTime(2027, 1, 1))); // next month
@@ -78,7 +79,8 @@ void main() {
     await fund(YearMonth(2026, 11), 50000);
     await fund(YearMonth(2027, 1), 70000);
     await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 40000, DateTime(2026, 10, 5)));
-    await store.transactions.add(_tx(cardId, foodId, EntrySide.debit, 30000, DateTime(2026, 11, 5)));
+    await store.transactions.add(_tx(bankId, foodId, EntrySide.debit, 30000, DateTime(2026, 11, 5)));
+    await store.transactions.add(_tx(cardId, foodId, EntrySide.debit, 45000, DateTime(2026, 11, 8))); // credit: off
     await store.transactions.add(_tx(walletId, foodId, EntrySide.credit, 5000, DateTime(2026, 11, 6))); // refund
     await store.transactions.add(_tx(savingsAssetId, foodId, EntrySide.debit, 99000, DateTime(2026, 11, 7))); // off
     await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 10000, DateTime(2026, 12, 2)));

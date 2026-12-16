@@ -64,11 +64,11 @@ void main() {
       );
   });
 
-  test('total balance sums on-budget accounts only, owed credit included', () async {
+  test('total balance sums on-budget (cash) accounts only', () async {
     final summary = await getHomeSummary(month: december, currency: currency);
 
-    // 1,000.00 wallet - 250.00 owed on the card; the asset is off-budget.
-    expect(summary.totalBalance, php(75000));
+    // 1,000.00 wallet; the card and the asset are off-budget.
+    expect(summary.totalBalance, php(100000));
     expect(summary.received, php(0));
     expect(summary.spent, php(0));
     expect(summary.saved, php(0));
@@ -91,10 +91,16 @@ void main() {
         side: EntrySide.debit,
         minorUnits: 120000,
       ),
-      entry(accountId: cardId, categoryId: foodId, at: DateTime(2026, 12, 6), side: EntrySide.debit, minorUnits: 30000),
+      entry(
+        accountId: walletId,
+        categoryId: foodId,
+        at: DateTime(2026, 12, 6),
+        side: EntrySide.debit,
+        minorUnits: 30000,
+      ),
       // A refund lowers spending.
       entry(
-        accountId: cardId,
+        accountId: walletId,
         categoryId: foodId,
         at: DateTime(2026, 12, 7),
         side: EntrySide.credit,
@@ -115,7 +121,8 @@ void main() {
         side: EntrySide.debit,
         minorUnits: 10000,
       ),
-      // Ignored: off-budget account.
+      // Ignored: off-budget accounts (credit cards included).
+      entry(accountId: cardId, categoryId: foodId, at: DateTime(2026, 12, 9), side: EntrySide.debit, minorUnits: 45000),
       entry(
         accountId: savingsAssetId,
         categoryId: foodId,
