@@ -4532,12 +4532,6 @@ abstract class AppLocalizations {
   /// **'Scan receipt'**
   String get scanReceipt;
 
-  /// No description provided for @scanReceiptOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning receipts needs an internet connection.'**
-  String get scanReceiptOffline;
-
   /// No description provided for @scanReceiptHint.
   ///
   /// In en, this message translates to:

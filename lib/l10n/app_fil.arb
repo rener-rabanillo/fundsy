@@ -704,7 +704,6 @@
   "unread": "Hindi pa nababasa",
   "yesterdayAt": "Kahapon · {time}",
   "scanReceipt": "I-scan ang resibo",
-  "scanReceiptOffline": "Kailangan ng koneksyon sa internet para makapag-scan ng resibo.",
   "scanReceiptHint": "Ipasok ang buong resibo sa frame, sa maliwanag na lugar.",
   "capturePhoto": "Kumuha ng litrato",
   "openGallery": "Pumili mula sa gallery",

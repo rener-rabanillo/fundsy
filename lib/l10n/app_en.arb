@@ -1440,7 +1440,6 @@
     }
   },
   "scanReceipt": "Scan receipt",
-  "scanReceiptOffline": "Scanning receipts needs an internet connection.",
   "scanReceiptHint": "Fit the whole receipt in the frame, in good light.",
   "capturePhoto": "Take photo",
   "openGallery": "Choose from gallery",

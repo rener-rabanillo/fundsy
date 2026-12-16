@@ -2621,10 +2621,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scanReceipt => 'I-scan ang resibo';
 
   @override
-  String get scanReceiptOffline =>
-      'Kailangan ng koneksyon sa internet para makapag-scan ng resibo.';
-
-  @override
   String get scanReceiptHint =>
       'Ipasok ang buong resibo sa frame, sa maliwanag na lugar.';
 

@@ -2617,10 +2617,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanReceipt => 'Scan receipt';
 
   @override
-  String get scanReceiptOffline =>
-      'Scanning receipts needs an internet connection.';
-
-  @override
   String get scanReceiptHint =>
       'Fit the whole receipt in the frame, in good light.';
 

@@ -19,7 +19,6 @@ import 'package:fundsy/features/accounts/presentation/widgets/account_form_field
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
-import 'package:fundsy/features/receipts/presentation/providers/receipt_providers.dart';
 import 'package:fundsy/features/reminders/domain/entities/reminder.dart';
 import 'package:fundsy/features/reminders/presentation/providers/reminder_providers.dart';
 import 'package:fundsy/features/reminders/presentation/widgets/reminder_section.dart';
@@ -470,7 +469,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     final currency = ref.watch(currencyProvider).value;
     final accounts = ref.watch(accountsProvider);
     final categories = ref.watch(categoriesProvider);
-    final scanAvailable = ref.watch(receiptScanAvailableProvider);
     final accountById = {for (final account in accounts.value ?? const <Account>[]) account.id: account};
     final categoryById = {for (final category in categories.value ?? const <Category>[]) category.id: category};
 
@@ -504,8 +502,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         actions: [
           if (!_isEditing)
             IconButton(
-              tooltip: scanAvailable ? context.l10n.scanReceipt : context.l10n.scanReceiptOffline,
-              onPressed: scanAvailable && !_saving ? _scanReceipt : null,
+              tooltip: context.l10n.scanReceipt,
+              onPressed: _saving ? null : _scanReceipt,
               icon: const Icon(Symbols.photo_camera_rounded),
             ),
         ],

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,11 +21,10 @@ import 'package:fundsy/features/transactions/presentation/routing/transaction_pr
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
-/// Takes a photo of a receipt (or picks one from the gallery), reads it and
-/// has the server's AI interpret it. Pops with a [TransactionPrefill] for the
-/// new transaction form, or with nothing when the user closes it.
-///
-/// Needs a connection: the buttons are disabled while offline.
+/// Takes a photo of a receipt (or picks one from the gallery) and reads it
+/// (`ScanReceipt`: on the device, the server's AI only for what that missed).
+/// Pops with a [TransactionPrefill] for the new transaction form, or with
+/// nothing when the user closes it. Works offline.
 class ReceiptCameraScreen extends ConsumerStatefulWidget {
   const ReceiptCameraScreen({super.key});
 
@@ -156,7 +156,13 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.receiptScanned)));
       context.pop(_prefillOf(result));
-    } catch (error) {
+    } catch (error, stackTrace) {
+      // The message shown is generic for unexpected errors, so debug builds
+      // log the real one (type, details and where it was thrown).
+      if (kDebugMode) {
+        debugPrint('Receipt scan failed (${error.runtimeType}): $error');
+        debugPrintStack(stackTrace: stackTrace, label: 'Receipt scan stack');
+      }
       if (mounted) _finishWithError(_errorMessage(error));
     } finally {
       // Photos the camera took are temporary; gallery photos are the user's.
@@ -196,7 +202,6 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final online = ref.watch(receiptScanAvailableProvider);
     final controller = _controller;
     final ready = controller != null && controller.value.isInitialized;
     const foreground = AppColors.onDarkSurface;
@@ -243,10 +248,7 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
               top: 16.0,
               left: 24.0,
               right: 24.0,
-              child: _Banner(
-                icon: online ? Symbols.receipt_long_rounded : Symbols.cloud_off_rounded,
-                text: online ? l10n.scanReceiptHint : l10n.scanReceiptOffline,
-              ),
+              child: _Banner(icon: Symbols.receipt_long_rounded, text: l10n.scanReceiptHint),
             ),
             Positioned(
               left: 0.0,
@@ -261,16 +263,10 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
                       Expanded(
                         child: Align(
                           alignment: Alignment.centerLeft,
-                          child: _GalleryButton(
-                            tooltip: l10n.openGallery,
-                            onPressed: online && !_busy ? _pickFromGallery : null,
-                          ),
+                          child: _GalleryButton(tooltip: l10n.openGallery, onPressed: _busy ? null : _pickFromGallery),
                         ),
                       ),
-                      _CaptureButton(
-                        tooltip: l10n.capturePhoto,
-                        onPressed: online && ready && !_busy ? _capture : null,
-                      ),
+                      _CaptureButton(tooltip: l10n.capturePhoto, onPressed: ready && !_busy ? _capture : null),
                       const Expanded(child: SizedBox()),
                     ],
                   ),
