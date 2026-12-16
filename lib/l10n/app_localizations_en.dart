@@ -745,6 +745,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transactionTypeTransfer => 'Transfer';
 
   @override
+  String get transactionTypeIncome => 'Income';
+
+  @override
+  String get transactionTypeExpense => 'Expense';
+
+  @override
   String get transactionSortNewestFirst => 'Newest first';
 
   @override
@@ -1379,15 +1385,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descriptionLabel => 'Description';
-
-  @override
-  String get descriptionHintInflow => 'e.g. December salary';
-
-  @override
-  String get descriptionHintOutflow => 'e.g. Groceries';
-
-  @override
-  String get descriptionRequired => 'Enter a description.';
 
   @override
   String get fromLabel => 'From';

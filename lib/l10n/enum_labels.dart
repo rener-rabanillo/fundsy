@@ -82,8 +82,8 @@ extension SearchKindL10n on SearchKind {
 
 extension TransactionTypeL10n on TransactionType {
   String l10nLabel(BuildContext context) => switch (this) {
-    TransactionType.inflow => context.l10n.transactionTypeInflow,
-    TransactionType.outflow => context.l10n.transactionTypeOutflow,
+    TransactionType.inflow => context.l10n.transactionTypeIncome,
+    TransactionType.outflow => context.l10n.transactionTypeExpense,
     TransactionType.transfer => context.l10n.transactionTypeTransfer,
   };
 }

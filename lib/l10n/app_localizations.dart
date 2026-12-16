@@ -1307,6 +1307,18 @@ abstract class AppLocalizations {
   /// **'Transfer'**
   String get transactionTypeTransfer;
 
+  /// No description provided for @transactionTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get transactionTypeIncome;
+
+  /// No description provided for @transactionTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get transactionTypeExpense;
+
   /// No description provided for @transactionSortNewestFirst.
   ///
   /// In en, this message translates to:
@@ -2488,24 +2500,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description'**
   String get descriptionLabel;
-
-  /// No description provided for @descriptionHintInflow.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. December salary'**
-  String get descriptionHintInflow;
-
-  /// No description provided for @descriptionHintOutflow.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. Groceries'**
-  String get descriptionHintOutflow;
-
-  /// No description provided for @descriptionRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a description.'**
-  String get descriptionRequired;
 
   /// No description provided for @fromLabel.
   ///

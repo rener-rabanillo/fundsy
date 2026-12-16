@@ -105,7 +105,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   final _formKey = GlobalKey<FormState>();
   late final TransactionEntry? _existing = widget.entry;
   late final ScheduledTransaction? _schedule = widget.schedule;
-  final _description = TextEditingController();
   final _amount = TextEditingController();
   final _note = TextEditingController();
 
@@ -165,7 +164,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         _occurredAt = transaction.occurredAt;
         _accountId = transaction.accountId;
         _categoryId = transaction.categoryId;
-        _description.text = transaction.description;
         _amount.text = _moneyText(transaction.amount);
         _note.text = transaction.note ?? '';
       case TransferEntry(:final transfer):
@@ -188,7 +186,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       _fromId = schedule.sourceAccountId;
       _toId = schedule.destinationAccountId;
       _categoryId = schedule.categoryId;
-      if (schedule.type != TransactionType.transfer) _description.text = schedule.description;
       _amount.text = _moneyText(schedule.amount);
       _note.text = schedule.note ?? '';
       _cycle = schedule.postingCycle;
@@ -206,7 +203,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
 
   @override
   void dispose() {
-    _description.dispose();
     _amount.dispose();
     _note.dispose();
     super.dispose();
@@ -221,7 +217,9 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     _accountId = prefill.accountId;
     _fromId = prefill.accountId;
     _categoryId = prefill.categoryId;
-    _description.text = prefill.description ?? '';
+    // The form has no description field: a scanned receipt's description
+    // (usually the store) is kept as the note.
+    _note.text = prefill.description ?? '';
     _amount.text = prefill.amount ?? '';
   }
 
@@ -312,7 +310,16 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     }
   }
 
-  Future<void> _submit(Currency currency, Map<String, Account> accountById) async {
+  /// The description of an income or expense. The form has no description
+  /// field, so it's the category's name. When editing, a description that
+  /// isn't the original category's name (an imported or older one) is kept;
+  /// one that is follows the category.
+  String _singleDescription(Map<String, Category> categoryById, {String? original, String? originalCategoryId}) {
+    if (original != null && original != categoryById[originalCategoryId]?.name) return original;
+    return categoryById[_categoryId]?.name ?? original ?? '';
+  }
+
+  Future<void> _submit(Currency currency, Map<String, Account> accountById, Map<String, Category> categoryById) async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
 
@@ -322,7 +329,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
 
     setState(() => _saving = true);
     if (_isScheduled) {
-      await _submitSchedule(amount, note, accountById);
+      await _submitSchedule(amount, note, accountById, categoryById);
       return;
     }
     try {
@@ -335,7 +342,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
             categoryId: _isOpeningBalance ? null : _categoryId,
             kind: original?.kind ?? TransactionKind.standard,
             occurredAt: _occurredAt,
-            description: _description.text.trim(),
+            description: _singleDescription(
+              categoryById,
+              original: original?.description,
+              originalCategoryId: original?.categoryId,
+            ),
             side: _isOpeningBalance
                 ? original!.side
                 : (_type == TransactionType.inflow ? EntrySide.credit : EntrySide.debit),
@@ -383,8 +394,16 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
 
   /// Saves a scheduled (one-time or repeating) transaction and its reminder.
   /// The automation run that follows posts any occurrence already due.
-  Future<void> _submitSchedule(Money amount, String? note, Map<String, Account> accountById) async {
+  Future<void> _submitSchedule(
+    Money amount,
+    String? note,
+    Map<String, Account> accountById,
+    Map<String, Category> categoryById,
+  ) async {
     final original = _schedule;
+    // A transfer's description names its accounts, so it isn't kept when the
+    // schedule becomes an income or expense.
+    final originalSingle = original?.type == TransactionType.transfer ? null : original;
     final isTransfer = _type == TransactionType.transfer;
     final source = accountById[_fromId];
     final destination = accountById[_toId];
@@ -407,7 +426,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               source?.name ?? context.l10n.accountFallback,
               destination?.name ?? context.l10n.accountFallback,
             )
-          : _description.text.trim(),
+          : _singleDescription(
+              categoryById,
+              original: originalSingle?.description,
+              originalCategoryId: originalSingle?.categoryId,
+            ),
       amount: amount,
       note: note,
       postingCycle: _cycle,
@@ -449,6 +472,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     final categories = ref.watch(categoriesProvider);
     final scanAvailable = ref.watch(receiptScanAvailableProvider);
     final accountById = {for (final account in accounts.value ?? const <Account>[]) account.id: account};
+    final categoryById = {for (final category in categories.value ?? const <Category>[]) category.id: category};
 
     final Widget body;
     if (accounts.hasError || categories.hasError) {
@@ -515,7 +539,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
                         ? context.l10n.commonSave
                         : (_isScheduled ? context.l10n.schedule : context.l10n.commonAdd),
                     isLoading: _saving,
-                    onPressed: currency == null ? null : () => _submit(currency, accountById),
+                    onPressed: currency == null ? null : () => _submit(currency, accountById, categoryById),
                   ),
                 ),
               ],
@@ -686,7 +710,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     ];
   }
 
-  /// Inflow and outflow: account + category side by side, then description.
+  /// Income and expense: account + category side by side. There's no
+  /// description field: the category's name is the description.
   List<Widget> _singleFields(List<Account> accounts, List<Category> categories) {
     final isInflow = _type == TransactionType.inflow;
     final categoryType = isInflow ? CategoryType.income : CategoryType.expense;
@@ -729,16 +754,6 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
             ),
           ],
         ],
-      ),
-      const SizedBox(height: 24.0),
-      AppTextField(
-        controller: _description,
-        label: context.l10n.descriptionLabel,
-        hint: isInflow ? context.l10n.descriptionHintInflow : context.l10n.descriptionHintOutflow,
-        leadingIcon: Symbols.short_text_rounded,
-        textCapitalization: TextCapitalization.sentences,
-        textInputAction: TextInputAction.next,
-        validator: (value) => (value ?? '').trim().isEmpty ? context.l10n.descriptionRequired : null,
       ),
     ];
   }
@@ -910,7 +925,8 @@ class _CycleSheet extends StatelessWidget {
   }
 }
 
-/// The Inflow / Outflow / Transfer segmented buttons.
+/// The Income / Expense / Transfer segmented buttons (inflow / outflow /
+/// transfer in the domain).
 class _TypeSelector extends StatelessWidget {
   const _TypeSelector({required this.value, required this.isEnabled, required this.onChanged});
 

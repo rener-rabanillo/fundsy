@@ -732,6 +732,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get transactionTypeTransfer => 'Paglilipat';
 
   @override
+  String get transactionTypeIncome => 'Kita';
+
+  @override
+  String get transactionTypeExpense => 'Gastos';
+
+  @override
   String get transactionSortNewestFirst => 'Pinakabago muna';
 
   @override
@@ -1380,15 +1386,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get descriptionLabel => 'Paglalarawan';
-
-  @override
-  String get descriptionHintInflow => 'hal. Sahod ng Disyembre';
-
-  @override
-  String get descriptionHintOutflow => 'hal. Grocery';
-
-  @override
-  String get descriptionRequired => 'Maglagay ng paglalarawan.';
 
   @override
   String get fromLabel => 'Mula';
