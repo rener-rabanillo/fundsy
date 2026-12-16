@@ -8,6 +8,7 @@ import 'package:fundsy/core/widgets/placeholder_view.dart';
 import 'package:fundsy/features/security/presentation/providers/security_providers.dart';
 import 'package:fundsy/features/security/presentation/widgets/security_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/security/access-logs`: every access log entry as a table (time, action,
 /// device, status), scrolling sideways on narrow screens.
@@ -20,55 +21,57 @@ class AccessLogsScreen extends ConsumerWidget {
     final logs = ref.watch(accessLogsProvider(null));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.accessLogs)),
-      body: switch (logs) {
-        AsyncData(value: final entries) when entries.isEmpty => PlaceholderView(
-          icon: Symbols.history_rounded,
-          title: l10n.accessLogs,
-          message: l10n.accessLogsEmpty,
-        ),
-        AsyncData(value: final entries) => ListView(
-          padding: AppSpacing.pagePadding,
-          children: [
-            AppCard(
-              padding: EdgeInsets.zero,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: DataTable(
-                  headingTextStyle: context.cardTitleStyle,
-                  dataTextStyle: context.bodyText.copyWith(color: context.colors.onSurface),
-                  columns: [
-                    DataColumn(label: Text(l10n.accessLogTime)),
-                    DataColumn(label: Text(l10n.accessLogAction)),
-                    DataColumn(label: Text(l10n.accessLogDevice)),
-                    DataColumn(label: Text(l10n.accessLogStatus)),
-                  ],
-                  rows: [
-                    for (final entry in entries)
-                      DataRow(
-                        cells: [
-                          DataCell(Text(formatSecurityTime(entry.occurredAt))),
-                          DataCell(Text(entry.action.label(context))),
-                          DataCell(Text(deviceLabel(context, entry.device))),
-                          DataCell(
-                            Text(
-                              entry.status.label(context),
-                              style: context.bodyText.copyWith(color: entry.status.color(context)),
+      body: ResponsiveCenter(
+        child: switch (logs) {
+          AsyncData(value: final entries) when entries.isEmpty => PlaceholderView(
+            icon: Symbols.history_rounded,
+            title: l10n.accessLogs,
+            message: l10n.accessLogsEmpty,
+          ),
+          AsyncData(value: final entries) => ListView(
+            padding: AppSpacing.pagePadding,
+            children: [
+              AppCard(
+                padding: EdgeInsets.zero,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: DataTable(
+                    headingTextStyle: context.cardTitleStyle,
+                    dataTextStyle: context.bodyText.copyWith(color: context.colors.onSurface),
+                    columns: [
+                      DataColumn(label: Text(l10n.accessLogTime)),
+                      DataColumn(label: Text(l10n.accessLogAction)),
+                      DataColumn(label: Text(l10n.accessLogDevice)),
+                      DataColumn(label: Text(l10n.accessLogStatus)),
+                    ],
+                    rows: [
+                      for (final entry in entries)
+                        DataRow(
+                          cells: [
+                            DataCell(Text(formatSecurityTime(entry.occurredAt))),
+                            DataCell(Text(entry.action.label(context))),
+                            DataCell(Text(deviceLabel(context, entry.device))),
+                            DataCell(
+                              Text(
+                                entry.status.label(context),
+                                style: context.bodyText.copyWith(color: entry.status.color(context)),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                  ],
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-        AsyncError(:final error) => RetryMessage(
-          message: securityErrorMessage(context, error),
-          onRetry: () => ref.invalidate(accessLogsProvider(null)),
-        ),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+            ],
+          ),
+          AsyncError(:final error) => RetryMessage(
+            message: securityErrorMessage(context, error),
+            onRetry: () => ref.invalidate(accessLogsProvider(null)),
+          ),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
+      ),
     );
   }
 }

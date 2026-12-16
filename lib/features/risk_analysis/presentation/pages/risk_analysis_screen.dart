@@ -16,6 +16,8 @@ import 'package:fundsy/features/risk_analysis/presentation/widgets/risk_sheets.d
 import 'package:fundsy/features/risk_analysis/presentation/widgets/risk_widgets.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 
 /// Risk Analysis: the server's Monte Carlo simulation of the user's synced
 /// data, explained by Fundsy. Evaluation gauge, net worth outlook (most
@@ -61,32 +63,34 @@ class RiskAnalysisScreen extends ConsumerWidget {
     } else if (state.running && analysis == null) {
       body = _Running(message: l10n.riskAnalysisRunning);
     } else if (analysis == null) {
-      body = ListView(
-        padding: AppSpacing.pagePadding,
-        children: [
-          PlaceholderView(
-            icon: Symbols.monitor_heart_rounded,
-            title: l10n.riskAnalysisIntroTitle,
-            message: l10n.riskAnalysisIntroBody,
-          ),
-          if (state.error != null && !state.needsEstimates) ...[
-            const SizedBox(height: AppSpacing.card),
-            Text(
-              appErrorMessage(context, state.error!),
-              textAlign: TextAlign.center,
-              style: context.bodyText.copyWith(color: context.colors.error),
+      body = ResponsiveCenter(
+        child: ListView(
+          padding: AppSpacing.pagePadding,
+          children: [
+            PlaceholderView(
+              icon: Symbols.monitor_heart_rounded,
+              title: l10n.riskAnalysisIntroTitle,
+              message: l10n.riskAnalysisIntroBody,
+            ),
+            if (state.error != null && !state.needsEstimates) ...[
+              const SizedBox(height: AppSpacing.card),
+              Text(
+                appErrorMessage(context, state.error!),
+                textAlign: TextAlign.center,
+                style: context.bodyText.copyWith(color: context.colors.error),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.section),
+            AppButton(
+              label: state.needsEstimates ? l10n.riskEstimatesTitle : l10n.riskAnalysisRun,
+              onPressed: !canRun
+                  ? null
+                  : state.needsEstimates
+                  ? () => _askEstimates(context, ref)
+                  : () => _run(context, ref),
             ),
           ],
-          const SizedBox(height: AppSpacing.section),
-          AppButton(
-            label: state.needsEstimates ? l10n.riskEstimatesTitle : l10n.riskAnalysisRun,
-            onPressed: !canRun
-                ? null
-                : state.needsEstimates
-                ? () => _askEstimates(context, ref)
-                : () => _run(context, ref),
-          ),
-        ],
+        ),
       );
     } else {
       body = _Results(
@@ -180,17 +184,7 @@ class _Results extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final generated = DateFormat.yMMMd().add_jm().format(analysis.generatedAt.toLocal());
-    final sections = <Widget>[
-      if (running) LinearProgressIndicator(color: context.accent),
-      if (error != null)
-        Text(appErrorMessage(context, error!), style: context.bodyText.copyWith(color: context.colors.error)),
-      RiskEvaluationCard(evaluation: analysis.evaluation),
-      if (!analysis.narrativeAvailable) Text(l10n.riskNarrativeUnavailable, style: context.cardLabelStyle),
-      if (analysis.distribution.isNotEmpty)
-        AppSection(
-          title: l10n.riskNetWorthTitle,
-          children: [NetWorthOutlookCard(analysis: analysis)],
-        ),
+    final details = <Widget>[
       AppSection(
         title: l10n.riskRisksTitle,
         children: analysis.risks.isEmpty
@@ -220,6 +214,18 @@ class _Results extends StatelessWidget {
               ),
           ],
         ),
+    ];
+    final summary = <Widget>[
+      if (running) LinearProgressIndicator(color: context.accent),
+      if (error != null)
+        Text(appErrorMessage(context, error!), style: context.bodyText.copyWith(color: context.colors.error)),
+      RiskEvaluationCard(evaluation: analysis.evaluation),
+      if (!analysis.narrativeAvailable) Text(l10n.riskNarrativeUnavailable, style: context.cardLabelStyle),
+      if (analysis.distribution.isNotEmpty)
+        AppSection(
+          title: l10n.riskNetWorthTitle,
+          children: [NetWorthOutlookCard(analysis: analysis)],
+        ),
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -238,7 +244,15 @@ class _Results extends StatelessWidget {
         ],
       ),
     ];
-    return ListView(padding: AppSpacing.pagePadding, children: spaced(sections, AppSpacing.section));
+    Widget scroll(List<Widget> children) =>
+        ListView(padding: AppSpacing.pagePadding, children: spaced(children, AppSpacing.section));
+    // Wide: the evaluation, outlook and Run again on the left, the risks and
+    // recommendations on the right. Narrow: the risks come before the footer.
+    return TwoPaneLayout(
+      single: (context) => scroll([...summary.take(summary.length - 1), ...details, summary.last]),
+      start: (context) => scroll(summary),
+      end: (context) => scroll(details),
+    );
   }
 }
 

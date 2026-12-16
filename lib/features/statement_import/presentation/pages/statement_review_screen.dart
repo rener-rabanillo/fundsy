@@ -21,6 +21,7 @@ import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/accounts/:id/import`: every row of the uploaded statement with a green
 /// check, a red cross and the reasons it failed, or a gray skip mark when it
@@ -77,20 +78,22 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
     if (preview == null) {
       return Scaffold(
         appBar: appBar,
-        body: Column(
-          children: [
-            Expanded(
-              child: PlaceholderView(
-                icon: Symbols.upload_file_rounded,
-                title: l10n.statementNothingTitle,
-                message: l10n.statementNothingBody,
+        body: ResponsiveCenter(
+          child: Column(
+            children: [
+              Expanded(
+                child: PlaceholderView(
+                  icon: Symbols.upload_file_rounded,
+                  title: l10n.statementNothingTitle,
+                  message: l10n.statementNothingBody,
+                ),
               ),
-            ),
-            Padding(
-              padding: AppSpacing.pagePadding,
-              child: AppButton(label: l10n.statementChooseFile, onPressed: _chooseAnother),
-            ),
-          ],
+              Padding(
+                padding: AppSpacing.pagePadding,
+                child: AppButton(label: l10n.statementChooseFile, onPressed: _chooseAnother),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -161,59 +164,63 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
 
     return Scaffold(
       appBar: appBar,
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  summary,
-                  if (defaults != null) ...[const SizedBox(height: AppSpacing.section), defaults],
-                  const SizedBox(height: AppSpacing.section),
-                  SectionTitle(l10n.statementRecords),
-                  const SizedBox(height: AppSpacing.sectionTitleGap),
-                ],
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0.0, AppSpacing.page, AppSpacing.page),
-            sliver: SliverList.separated(
-              itemCount: preview.records.length + 1,
-              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
-              itemBuilder: (context, index) =>
-                  index == 0 ? _HeadingTile(preview: preview) : _RecordTile(record: preview.records[index - 1]),
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.listItem, AppSpacing.page, AppSpacing.page),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!preview.allPassed || !defaultsChosen) ...[
-                Text(
-                  preview.allPassed
-                      ? l10n.statementPickDefaultsHint
-                      : preview.nothingNew
-                      ? l10n.statementNothingNew
-                      : l10n.statementFixHint,
-                  textAlign: TextAlign.center,
-                  style: context.bodyText.copyWith(color: context.muted),
+      body: ResponsiveCenter(
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    summary,
+                    if (defaults != null) ...[const SizedBox(height: AppSpacing.section), defaults],
+                    const SizedBox(height: AppSpacing.section),
+                    SectionTitle(l10n.statementRecords),
+                    const SizedBox(height: AppSpacing.sectionTitleGap),
+                  ],
                 ),
-                const SizedBox(height: AppSpacing.listItem),
-              ],
-              AppButton(
-                label: l10n.statementConfirm(preview.newCount),
-                isLoading: _saving,
-                onPressed: canConfirm ? () => _confirm(preview) : null,
               ),
-            ],
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0.0, AppSpacing.page, AppSpacing.page),
+              sliver: SliverList.separated(
+                itemCount: preview.records.length + 1,
+                separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
+                itemBuilder: (context, index) =>
+                    index == 0 ? _HeadingTile(preview: preview) : _RecordTile(record: preview.records[index - 1]),
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: ResponsiveCenter(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.listItem, AppSpacing.page, AppSpacing.page),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!preview.allPassed || !defaultsChosen) ...[
+                  Text(
+                    preview.allPassed
+                        ? l10n.statementPickDefaultsHint
+                        : preview.nothingNew
+                        ? l10n.statementNothingNew
+                        : l10n.statementFixHint,
+                    textAlign: TextAlign.center,
+                    style: context.bodyText.copyWith(color: context.muted),
+                  ),
+                  const SizedBox(height: AppSpacing.listItem),
+                ],
+                AppButton(
+                  label: l10n.statementConfirm(preview.newCount),
+                  isLoading: _saving,
+                  onPressed: canConfirm ? () => _confirm(preview) : null,
+                ),
+              ],
+            ),
           ),
         ),
       ),

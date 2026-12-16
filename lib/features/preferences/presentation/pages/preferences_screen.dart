@@ -18,6 +18,7 @@ import 'package:fundsy/features/reminders/presentation/providers/reminder_provid
 import 'package:fundsy/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/preferences`: theme, language, currency, notifications and the sync
 /// status. Changes apply at once.
@@ -67,104 +68,106 @@ class PreferencesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.drawerPreferences)),
-      body: ListView(
-        padding: AppSpacing.pagePadding,
-        children: spaced([
-          AppSection(
-            title: l10n.preferencesAppearance,
-            children: [
-              Row(
-                children: [
-                  for (final (index, (theme, icon, title, tooltip)) in [
-                    (ThemePreference.system, Symbols.contrast_rounded, l10n.themeSystem, l10n.themeSystemDescription),
-                    (ThemePreference.light, Symbols.light_mode_rounded, l10n.themeLight, null),
-                    (ThemePreference.dark, Symbols.dark_mode_rounded, l10n.themeDark, null),
-                  ].indexed) ...[
-                    if (index > 0) const SizedBox(width: AppSpacing.listItem),
-                    Expanded(
-                      child: SquareRadioCard(
-                        title: title,
-                        icon: icon,
-                        tooltip: tooltip,
-                        selected: preferences.theme == theme,
-                        onTap: () => _update(context, ref, preferences.copyWith(theme: theme)),
+      body: ResponsiveCenter(
+        child: ListView(
+          padding: AppSpacing.pagePadding,
+          children: spaced([
+            AppSection(
+              title: l10n.preferencesAppearance,
+              children: [
+                Row(
+                  children: [
+                    for (final (index, (theme, icon, title, tooltip)) in [
+                      (ThemePreference.system, Symbols.contrast_rounded, l10n.themeSystem, l10n.themeSystemDescription),
+                      (ThemePreference.light, Symbols.light_mode_rounded, l10n.themeLight, null),
+                      (ThemePreference.dark, Symbols.dark_mode_rounded, l10n.themeDark, null),
+                    ].indexed) ...[
+                      if (index > 0) const SizedBox(width: AppSpacing.listItem),
+                      Expanded(
+                        child: SquareRadioCard(
+                          title: title,
+                          icon: icon,
+                          tooltip: tooltip,
+                          selected: preferences.theme == theme,
+                          onTap: () => _update(context, ref, preferences.copyWith(theme: theme)),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
-              ),
-            ],
-          ),
-          AppSection(
-            title: l10n.preferencesLanguageAndRegion,
-            children: [
-              LabeledDropdown<AppLanguage>(
-                label: l10n.preferencesLanguage,
-                icon: Symbols.translate_rounded,
-                value: preferences.language,
-                items: AppLanguage.values,
-                labelOf: (language) => switch (language) {
-                  AppLanguage.english => l10n.languageEnglish,
-                  AppLanguage.filipino => l10n.languageFilipino,
-                },
-                onChanged: (language) {
-                  if (language != null) _update(context, ref, preferences.copyWith(language: language));
-                },
-              ),
-              PickerField(
-                label: l10n.preferencesCurrency,
-                icon: Symbols.payments_rounded,
-                text: currency == null ? preferences.currencyCode : currencyLabel(currency),
-                onTap: () async {
-                  final code = await showCurrencyPicker(context, selectedCode: preferences.currencyCode);
-                  if (code != null && context.mounted) {
-                    await _update(context, ref, ref.read(preferencesProvider).copyWith(currencyCode: code));
-                  }
-                },
-              ),
-            ],
-          ),
-          AppSection(
-            title: l10n.preferencesNotifications,
-            children: [
-              SwitchField(
-                title: l10n.notificationsEnabled,
-                description: l10n.notificationsEnabledDescription,
-                value: notificationsOn,
-                onChanged: (on) async {
-                  if (on) await requestReminderPermission(ref);
-                  if (context.mounted) await _update(context, ref, preferences.copyWith(notificationsEnabled: on));
-                },
-              ),
-              SwitchField(
-                title: l10n.dailyReminder,
-                description: l10n.dailyReminderDescription,
-                value: dailyOn,
-                onChanged: daily.isLoading || !notificationsOn
-                    ? null
-                    : (on) async {
-                        if (on) await requestReminderPermission(ref);
-                        if (context.mounted) await _saveDaily(context, ref, on ? dailyTime : null);
-                      },
-              ),
-              Opacity(
-                opacity: dailyOn && notificationsOn ? 1.0 : 0.5,
-                child: PickerField(
-                  label: l10n.dailyReminderTime,
-                  icon: Symbols.schedule_rounded,
-                  text: formatReminderTime(dailyTime),
-                  onTap: dailyOn && notificationsOn
-                      ? () async {
-                          final picked = await pickReminderTime(context, dailyTime);
-                          if (picked != null && context.mounted) await _saveDaily(context, ref, picked);
-                        }
-                      : null,
                 ),
-              ),
-            ],
-          ),
-          AppSection(title: l10n.preferencesSync, children: const [_SyncStatus()]),
-        ], AppSpacing.section),
+              ],
+            ),
+            AppSection(
+              title: l10n.preferencesLanguageAndRegion,
+              children: [
+                LabeledDropdown<AppLanguage>(
+                  label: l10n.preferencesLanguage,
+                  icon: Symbols.translate_rounded,
+                  value: preferences.language,
+                  items: AppLanguage.values,
+                  labelOf: (language) => switch (language) {
+                    AppLanguage.english => l10n.languageEnglish,
+                    AppLanguage.filipino => l10n.languageFilipino,
+                  },
+                  onChanged: (language) {
+                    if (language != null) _update(context, ref, preferences.copyWith(language: language));
+                  },
+                ),
+                PickerField(
+                  label: l10n.preferencesCurrency,
+                  icon: Symbols.payments_rounded,
+                  text: currency == null ? preferences.currencyCode : currencyLabel(currency),
+                  onTap: () async {
+                    final code = await showCurrencyPicker(context, selectedCode: preferences.currencyCode);
+                    if (code != null && context.mounted) {
+                      await _update(context, ref, ref.read(preferencesProvider).copyWith(currencyCode: code));
+                    }
+                  },
+                ),
+              ],
+            ),
+            AppSection(
+              title: l10n.preferencesNotifications,
+              children: [
+                SwitchField(
+                  title: l10n.notificationsEnabled,
+                  description: l10n.notificationsEnabledDescription,
+                  value: notificationsOn,
+                  onChanged: (on) async {
+                    if (on) await requestReminderPermission(ref);
+                    if (context.mounted) await _update(context, ref, preferences.copyWith(notificationsEnabled: on));
+                  },
+                ),
+                SwitchField(
+                  title: l10n.dailyReminder,
+                  description: l10n.dailyReminderDescription,
+                  value: dailyOn,
+                  onChanged: daily.isLoading || !notificationsOn
+                      ? null
+                      : (on) async {
+                          if (on) await requestReminderPermission(ref);
+                          if (context.mounted) await _saveDaily(context, ref, on ? dailyTime : null);
+                        },
+                ),
+                Opacity(
+                  opacity: dailyOn && notificationsOn ? 1.0 : 0.5,
+                  child: PickerField(
+                    label: l10n.dailyReminderTime,
+                    icon: Symbols.schedule_rounded,
+                    text: formatReminderTime(dailyTime),
+                    onTap: dailyOn && notificationsOn
+                        ? () async {
+                            final picked = await pickReminderTime(context, dailyTime);
+                            if (picked != null && context.mounted) await _saveDaily(context, ref, picked);
+                          }
+                        : null,
+                  ),
+                ),
+              ],
+            ),
+            AppSection(title: l10n.preferencesSync, children: const [_SyncStatus()]),
+          ], AppSpacing.section),
+        ),
       ),
     );
   }

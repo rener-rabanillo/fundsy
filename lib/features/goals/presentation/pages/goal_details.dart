@@ -21,6 +21,7 @@ import 'package:fundsy/features/plan/presentation/widgets/fund_sheet.dart';
 import 'package:fundsy/features/plan/presentation/widgets/plan_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 
 /// One goal (`/plan/goals/:id`): funded amount, what's left, actions and,
 /// for fixed goals, the contribution schedule.
@@ -195,37 +196,34 @@ class _GoalDetailsViewState extends ConsumerState<_GoalDetailsView> {
           subtitle: subtitle,
         ),
       ),
-      body: RefreshIndicator(
-        color: context.accent,
+      // Wide: the figures and actions on the left, the contribution schedule
+      // (if any) on the right.
+      body: TwoPaneScrollView(
         onRefresh: () async => ref.invalidate(goalProvider(_goal.id)),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(child: header),
-            if (schedule != null && schedule.contributions.isNotEmpty)
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.section, AppSpacing.page, 0.0),
-                sliver: SliverToBoxAdapter(
-                  child: AppSection(
-                    title: context.l10n.contributionSchedule,
-                    children: [
-                      Text(
-                        context.l10n.contributionProgress(
-                          '${schedule.fundedCount}',
-                          '${schedule.contributions.length}',
-                          '${schedule.contributionPerPeriod}',
-                          goal.schedule!.contributionPeriod.l10nLabel(context).toLowerCase(),
-                        ),
-                        style: context.bodyText.copyWith(color: context.muted),
+        start: [SliverToBoxAdapter(child: header)],
+        end: [
+          if (schedule != null && schedule.contributions.isNotEmpty)
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.section, AppSpacing.page, 0.0),
+              sliver: SliverToBoxAdapter(
+                child: AppSection(
+                  title: context.l10n.contributionSchedule,
+                  children: [
+                    Text(
+                      context.l10n.contributionProgress(
+                        '${schedule.fundedCount}',
+                        '${schedule.contributions.length}',
+                        '${schedule.contributionPerPeriod}',
+                        goal.schedule!.contributionPeriod.l10nLabel(context).toLowerCase(),
                       ),
-                      for (final contribution in schedule.contributions) _ContributionTile(contribution: contribution),
-                    ],
-                  ),
+                      style: context.bodyText.copyWith(color: context.muted),
+                    ),
+                    for (final contribution in schedule.contributions) _ContributionTile(contribution: contribution),
+                  ],
                 ),
               ),
-            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

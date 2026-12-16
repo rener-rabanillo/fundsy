@@ -8,6 +8,7 @@ import 'package:fundsy/core/widgets/app_logo.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/features/auth/presentation/widgets/auth_prompt.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/`: the logo over the FUNDSY wordmark, a short title and tagline, then
 /// Get started and the log-in link.
@@ -18,36 +19,39 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Fills the free space; the logo shrinks on short screens.
-              const Expanded(child: _Hero()),
-              const SizedBox(height: 32.0),
-              Text(
-                l10n.onboardingTitle,
-                style: context.textStyles.headlineMedium!.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: context.colors.onSurface,
+      body: ResponsiveCenter(
+        maxWidth: ContentWidth.auth,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Fills the free space; the logo shrinks on short screens.
+                const Expanded(child: _Hero()),
+                const SizedBox(height: 32.0),
+                Text(
+                  l10n.onboardingTitle,
+                  style: context.textStyles.headlineMedium!.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: context.colors.onSurface,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8.0),
-              Text(
-                l10n.onboardingSubtitle,
-                style: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w300, color: context.muted),
-              ),
-              const SizedBox(height: 32.0),
-              AppButton(label: l10n.getStarted, onPressed: () => context.push('/signup')),
-              const SizedBox(height: 8.0),
-              AuthPrompt(
-                message: l10n.haveAccountPrompt,
-                actionLabel: l10n.logIn,
-                onPressed: () => context.push('/login'),
-              ),
-            ],
+                const SizedBox(height: 8.0),
+                Text(
+                  l10n.onboardingSubtitle,
+                  style: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w300, color: context.muted),
+                ),
+                const SizedBox(height: 32.0),
+                AppButton(label: l10n.getStarted, onPressed: () => context.push('/signup')),
+                const SizedBox(height: 8.0),
+                AuthPrompt(
+                  message: l10n.haveAccountPrompt,
+                  actionLabel: l10n.logIn,
+                  onPressed: () => context.push('/login'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

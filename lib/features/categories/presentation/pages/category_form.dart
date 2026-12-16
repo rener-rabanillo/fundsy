@@ -17,6 +17,7 @@ import 'package:fundsy/features/categories/presentation/widgets/category_dialogs
 import 'package:fundsy/features/categories/presentation/widgets/icon_color_pickers.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// Creates a category when [category] is null, otherwise edits it.
 ///
@@ -115,121 +116,128 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
 
     return Scaffold(
       appBar: AppBar(title: Text(_isEditing ? context.l10n.editCategory : context.l10n.newCategory)),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(24.0),
-          children: [
-            if (!_isEditing) ...[
-              Text(context.l10n.typeLabel, style: labelStyle),
-              const SizedBox(height: 8.0),
-              SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<CategoryType>(
-                  segments: [
-                    for (final type in CategoryType.values)
-                      ButtonSegment(
-                        value: type,
-                        label: Text(type.l10nLabel(context)),
-                        enabled: !widget.lockType || type == widget.initialType,
-                      ),
-                  ],
-                  selected: {_type},
-                  showSelectedIcon: false,
-                  onSelectionChanged: (selection) => setState(() => _type = selection.single),
-                  style: SegmentedButton.styleFrom(
-                    backgroundColor: context.fieldFill,
-                    foregroundColor: context.colors.onSurface,
-                    disabledForegroundColor: context.muted.withValues(alpha: 0.6),
-                    disabledBackgroundColor: context.fieldFill,
-                    selectedBackgroundColor: context.primaryButton,
-                    selectedForegroundColor: context.onPrimaryButton,
-                    side: BorderSide.none,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(_fieldRadius)),
-                    textStyle: context.textStyles.bodyMedium!.copyWith(fontWeight: FontWeight.w500),
-                    minimumSize: const Size.fromHeight(48.0),
+      body: ResponsiveCenter(
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(24.0),
+            children: [
+              if (!_isEditing) ...[
+                Text(context.l10n.typeLabel, style: labelStyle),
+                const SizedBox(height: 8.0),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<CategoryType>(
+                    segments: [
+                      for (final type in CategoryType.values)
+                        ButtonSegment(
+                          value: type,
+                          label: Text(type.l10nLabel(context)),
+                          enabled: !widget.lockType || type == widget.initialType,
+                        ),
+                    ],
+                    selected: {_type},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (selection) => setState(() => _type = selection.single),
+                    style: SegmentedButton.styleFrom(
+                      backgroundColor: context.fieldFill,
+                      foregroundColor: context.colors.onSurface,
+                      disabledForegroundColor: context.muted.withValues(alpha: 0.6),
+                      disabledBackgroundColor: context.fieldFill,
+                      selectedBackgroundColor: context.primaryButton,
+                      selectedForegroundColor: context.onPrimaryButton,
+                      side: BorderSide.none,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(_fieldRadius)),
+                      textStyle: context.textStyles.bodyMedium!.copyWith(fontWeight: FontWeight.w500),
+                      minimumSize: const Size.fromHeight(48.0),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 24.0),
-            ],
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.commonIcon, style: labelStyle),
-                    const SizedBox(height: 8.0),
-                    IconPickerButton(
-                      icon: _icon,
-                      color: _color,
-                      size: _iconSize,
-                      hasError: _showIconError,
-                      onPressed: _saving ? null : _pickIcon,
+                const SizedBox(height: 24.0),
+              ],
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(context.l10n.commonIcon, style: labelStyle),
+                      const SizedBox(height: 8.0),
+                      IconPickerButton(
+                        icon: _icon,
+                        color: _color,
+                        size: _iconSize,
+                        hasError: _showIconError,
+                        onPressed: _saving ? null : _pickIcon,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 16.0),
+                  Expanded(
+                    child: AppTextField(
+                      controller: _nameController,
+                      label: context.l10n.commonName,
+                      hint: context.l10n.categoryNameHint,
+                      leadingIcon: Symbols.label_rounded,
+                      readOnly: _nameLocked,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.done,
+                      validator: (value) => (value ?? '').trim().isEmpty ? context.l10n.enterCategoryName : null,
+                      onSubmitted: (_) => _submit(),
                     ),
-                  ],
+                  ),
+                ],
+              ),
+              if (_nameLocked) ...[
+                const SizedBox(height: 8.0),
+                CardLabel(context.l10n.categoryNameLocked, maxLines: 3),
+              ],
+              if (_showIconError) ...[
+                const SizedBox(height: 8.0),
+                Text(
+                  context.l10n.chooseAnIconError,
+                  style: context.textStyles.bodySmall!.copyWith(color: context.colors.error),
+                ),
+              ],
+              const SizedBox(height: 24.0),
+              Text(context.l10n.commonColor, style: labelStyle),
+              const SizedBox(height: 8.0),
+              ColorPickerField(color: _color, onPressed: _saving ? null : _pickColor),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: ResponsiveCenter(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 52.0,
+                    child: OutlinedButton(
+                      onPressed: _saving ? null : () => context.pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.accentForeground,
+                        side: BorderSide(color: context.accentForeground),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
+                        textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      child: Text(context.l10n.commonCancel),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 16.0),
                 Expanded(
-                  child: AppTextField(
-                    controller: _nameController,
-                    label: context.l10n.commonName,
-                    hint: context.l10n.categoryNameHint,
-                    leadingIcon: Symbols.label_rounded,
-                    readOnly: _nameLocked,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.done,
-                    validator: (value) => (value ?? '').trim().isEmpty ? context.l10n.enterCategoryName : null,
-                    onSubmitted: (_) => _submit(),
+                  child: AppButton(
+                    label: _isEditing ? context.l10n.commonSave : context.l10n.commonAdd,
+                    isLoading: _saving,
+                    onPressed: _submit,
                   ),
                 ),
               ],
             ),
-            if (_nameLocked) ...[const SizedBox(height: 8.0), CardLabel(context.l10n.categoryNameLocked, maxLines: 3)],
-            if (_showIconError) ...[
-              const SizedBox(height: 8.0),
-              Text(
-                context.l10n.chooseAnIconError,
-                style: context.textStyles.bodySmall!.copyWith(color: context.colors.error),
-              ),
-            ],
-            const SizedBox(height: 24.0),
-            Text(context.l10n.commonColor, style: labelStyle),
-            const SizedBox(height: 8.0),
-            ColorPickerField(color: _color, onPressed: _saving ? null : _pickColor),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: SizedBox(
-                  height: 52.0,
-                  child: OutlinedButton(
-                    onPressed: _saving ? null : () => context.pop(),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: context.accentForeground,
-                      side: BorderSide(color: context.accentForeground),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
-                      textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    child: Text(context.l10n.commonCancel),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 16.0),
-              Expanded(
-                child: AppButton(
-                  label: _isEditing ? context.l10n.commonSave : context.l10n.commonAdd,
-                  isLoading: _saving,
-                  onPressed: _submit,
-                ),
-              ),
-            ],
           ),
         ),
       ),

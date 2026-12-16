@@ -35,6 +35,7 @@ import 'package:fundsy/features/transactions/presentation/widgets/transaction_wi
 import 'package:fundsy/l10n/formatters.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// Which accounts each transaction type can post to (closed ones never).
 /// Inflow: cash and asset. Outflow: cash, credit and asset (credit cards are
@@ -485,38 +486,40 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
             ),
         ],
       ),
-      body: body,
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: SizedBox(
-                  height: 52.0,
-                  child: OutlinedButton(
-                    onPressed: _saving ? null : () => context.pop(),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: context.accentForeground,
-                      side: BorderSide(color: context.accentForeground),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
-                      textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+      body: ResponsiveCenter(child: body),
+      bottomNavigationBar: ResponsiveCenter(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 52.0,
+                    child: OutlinedButton(
+                      onPressed: _saving ? null : () => context.pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.accentForeground,
+                        side: BorderSide(color: context.accentForeground),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
+                        textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      child: Text(context.l10n.commonCancel),
                     ),
-                    child: Text(context.l10n.commonCancel),
                   ),
                 ),
-              ),
-              const SizedBox(width: 16.0),
-              Expanded(
-                child: AppButton(
-                  label: _isEditing
-                      ? context.l10n.commonSave
-                      : (_isScheduled ? context.l10n.schedule : context.l10n.commonAdd),
-                  isLoading: _saving,
-                  onPressed: currency == null ? null : () => _submit(currency, accountById),
+                const SizedBox(width: 16.0),
+                Expanded(
+                  child: AppButton(
+                    label: _isEditing
+                        ? context.l10n.commonSave
+                        : (_isScheduled ? context.l10n.schedule : context.l10n.commonAdd),
+                    isLoading: _saving,
+                    onPressed: currency == null ? null : () => _submit(currency, accountById),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

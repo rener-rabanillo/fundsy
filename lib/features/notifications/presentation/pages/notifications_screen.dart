@@ -10,6 +10,7 @@ import 'package:fundsy/features/categories/presentation/widgets/category_icon.da
 import 'package:fundsy/features/notifications/domain/entities/app_notification.dart';
 import 'package:fundsy/features/notifications/presentation/providers/notification_providers.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/notifications`: every delivered reminder kept on this device, newest
 /// first. Unread ones carry a dot; read ones a double check. Tapping one marks
@@ -22,43 +23,45 @@ class NotificationsScreen extends ConsumerWidget {
     final notifications = ref.watch(notificationsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.notifications)),
-      body: RefreshIndicator(
-        color: context.accent,
-        onRefresh: () => ref.refresh(notificationsProvider.future),
-        child: switch (notifications) {
-          AsyncData(:final value) when value.isEmpty => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            children: [
-              const SizedBox(height: 48.0),
-              Icon(Symbols.notifications_none_rounded, size: 40.0, color: context.muted),
-              const SizedBox(height: 8.0),
-              Text(
-                context.l10n.noNotificationsYet,
-                textAlign: TextAlign.center,
-                style: context.bodyText.copyWith(color: context.muted),
-              ),
-            ],
-          ),
-          AsyncData(:final value) => ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            itemCount: value.length,
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
-            itemBuilder: (context, index) => NotificationCard(notification: value[index]),
-          ),
-          AsyncError() => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            children: [
-              RetryMessage(
-                message: context.l10n.notificationsLoadFailed,
-                onRetry: () => ref.invalidate(notificationsProvider),
-              ),
-            ],
-          ),
-          _ => Center(child: CircularProgressIndicator(color: context.accent)),
-        },
+      body: ResponsiveCenter(
+        child: RefreshIndicator(
+          color: context.accent,
+          onRefresh: () => ref.refresh(notificationsProvider.future),
+          child: switch (notifications) {
+            AsyncData(:final value) when value.isEmpty => ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              children: [
+                const SizedBox(height: 48.0),
+                Icon(Symbols.notifications_none_rounded, size: 40.0, color: context.muted),
+                const SizedBox(height: 8.0),
+                Text(
+                  context.l10n.noNotificationsYet,
+                  textAlign: TextAlign.center,
+                  style: context.bodyText.copyWith(color: context.muted),
+                ),
+              ],
+            ),
+            AsyncData(:final value) => ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              itemCount: value.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
+              itemBuilder: (context, index) => NotificationCard(notification: value[index]),
+            ),
+            AsyncError() => ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              children: [
+                RetryMessage(
+                  message: context.l10n.notificationsLoadFailed,
+                  onRetry: () => ref.invalidate(notificationsProvider),
+                ),
+              ],
+            ),
+            _ => Center(child: CircularProgressIndicator(color: context.accent)),
+          },
+        ),
       ),
     );
   }

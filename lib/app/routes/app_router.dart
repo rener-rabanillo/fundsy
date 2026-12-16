@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/drawer/app_drawer.dart';
 import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/core/layouts/main_app_layout.dart';
+import 'package:fundsy/core/layouts/tablet_app_layout.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 import 'package:fundsy/features/accounts/presentation/pages/account_details.dart';
 import 'package:fundsy/features/accounts/presentation/pages/account_form.dart';
 import 'package:fundsy/features/accounts/presentation/pages/accounts_screen.dart';
@@ -165,16 +167,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => MainAppLayout(
-          navigationShell: navigationShell,
-          drawer: const AppDrawer(),
+        builder: (context, state, navigationShell) {
           // Every tab but Plan shows the notifications button (with its
           // count) and search. Plan's month stepper replaces them.
-          actionsFor: (index) => switch (index) {
+          List<Widget> actionsFor(int index) => switch (index) {
             2 => const [PlanMonthStepper()],
             _ => [const NotificationsButton(), const SearchButton()],
-          },
-        ),
+          };
+          // Phones get the bottom navigation bar; tablets (600 wide or more)
+          // the navigation rail on the side.
+          return ResponsiveLayoutBuilder(
+            phone: (context) =>
+                MainAppLayout(navigationShell: navigationShell, drawer: const AppDrawer(), actionsFor: actionsFor),
+            tablet: (context) =>
+                TabletAppLayout(navigationShell: navigationShell, drawer: const AppDrawer(), actionsFor: actionsFor),
+          );
+        },
         branches: [
           StatefulShellBranch(
             routes: [
@@ -278,7 +286,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/transactions',
                 name: 'transactions',
-                builder: (context, state) => const TransactionsScreen(),
+                builder: (context, state) =>
+                    const ResponsiveCenter(maxWidth: ContentWidth.tab, child: TransactionsScreen()),
                 routes: [
                   GoRoute(
                     parentNavigatorKey: _rootNavigatorKey,

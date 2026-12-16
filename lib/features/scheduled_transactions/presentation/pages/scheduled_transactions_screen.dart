@@ -14,6 +14,7 @@ import 'package:fundsy/features/scheduled_transactions/domain/entities/upcoming_
 import 'package:fundsy/features/scheduled_transactions/presentation/providers/scheduled_transaction_providers.dart';
 import 'package:fundsy/features/scheduled_transactions/presentation/widgets/upcoming_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/scheduled-transactions`: everything that will post by itself, soonest
 /// first (scheduled and repeating transactions, and earned interest).
@@ -40,42 +41,44 @@ class ScheduledTransactionsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.scheduledTransactions)),
-      body: RefreshIndicator(
-        color: context.accent,
-        onRefresh: () => ref.read(automationControllerProvider.notifier).runNow(),
-        child: switch (upcoming) {
-          AsyncData(value: final items) when items.isEmpty => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            children: const [UpcomingEmptyView()],
-          ),
-          AsyncData(value: final items) => ListView.separated(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            itemCount: items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
-            itemBuilder: (context, index) {
-              final item = items[index];
-              return UpcomingTile(
-                item: item,
-                category: categories[item.categoryId],
-                subtitle: subtitle(item),
-                onTap: () => context.pushNamed('scheduled-transaction-details', pathParameters: {'id': item.id}),
-              );
-            },
-          ),
-          AsyncError() => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pagePadding,
-            children: [
-              RetryMessage(
-                message: context.l10n.scheduledLoadFailed,
-                onRetry: () => ref.invalidate(upcomingTransactionsProvider),
-              ),
-            ],
-          ),
-          _ => Center(child: CircularProgressIndicator(color: context.accent)),
-        },
+      body: ResponsiveCenter(
+        child: RefreshIndicator(
+          color: context.accent,
+          onRefresh: () => ref.read(automationControllerProvider.notifier).runNow(),
+          child: switch (upcoming) {
+            AsyncData(value: final items) when items.isEmpty => ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              children: const [UpcomingEmptyView()],
+            ),
+            AsyncData(value: final items) => ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return UpcomingTile(
+                  item: item,
+                  category: categories[item.categoryId],
+                  subtitle: subtitle(item),
+                  onTap: () => context.pushNamed('scheduled-transaction-details', pathParameters: {'id': item.id}),
+                );
+              },
+            ),
+            AsyncError() => ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: AppSpacing.pagePadding,
+              children: [
+                RetryMessage(
+                  message: context.l10n.scheduledLoadFailed,
+                  onRetry: () => ref.invalidate(upcomingTransactionsProvider),
+                ),
+              ],
+            ),
+            _ => Center(child: CircularProgressIndicator(color: context.accent)),
+          },
+        ),
       ),
     );
   }

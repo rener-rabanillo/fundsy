@@ -28,6 +28,7 @@ import 'package:fundsy/features/plan/presentation/widgets/plan_widgets.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction_entry.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 
 /// One expense category's budget for a month (`/plan/budgets/:id?month=`):
 /// funding, carry-over, what's left and spent, actions, and that month's
@@ -143,83 +144,79 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
           subtitle: context.l10n.budgetMonthSubtitle(monthLabel(budget.month)),
         ),
       ),
-      body: RefreshIndicator(
-        color: context.accent,
+      // Wide: the figures and actions on the left, the transactions on the right.
+      body: TwoPaneScrollView(
         onRefresh: () async => ref
           ..invalidate(budgetProvider(_key))
           ..invalidate(categoryMonthTransactionsProvider(_key)),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    HeroFigure(
-                      label: context.l10n.fundedThisMonth,
-                      value: AmountText(
-                        amount: budget.amountFunded,
-                        style: context.textStyles.headlineLarge!.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: context.colors.onSurface,
-                        ),
-                        alignment: Alignment.center,
+        start: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HeroFigure(
+                    label: context.l10n.fundedThisMonth,
+                    value: AmountText(
+                      amount: budget.amountFunded,
+                      style: context.textStyles.headlineLarge!.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.onSurface,
                       ),
+                      alignment: Alignment.center,
                     ),
-                    const SizedBox(height: AppSpacing.section),
-                    StatRow(
-                      large: true,
-                      stats: [
-                        (label: carryLabel, amount: carry, color: budget.hasOverdraft ? TrackColors.overspent : null),
-                        (
-                          label: remainingLabel,
-                          amount: remaining,
-                          color: budget.isOverspent ? TrackColors.overspent : null,
-                        ),
-                        (label: context.l10n.spent, amount: budget.amountSpent, color: null),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.section),
-                    SquareActionBar(
-                      actions: [
-                        SquareActionButton(
-                          icon: Symbols.swap_horiz_rounded,
-                          label: context.l10n.moveFunds,
-                          onPressed: _busy ? null : _moveFunds,
-                        ),
-                        SquareActionButton(
-                          icon: Symbols.visibility_off_rounded,
-                          label: context.l10n.hide,
-                          tooltip: context.l10n.hideCategory,
-                          onPressed: _busy ? null : _hide,
-                        ),
-                        SquareActionButton(
-                          icon: Symbols.edit_rounded,
-                          label: context.l10n.commonEdit,
-                          tooltip: context.l10n.editCategory,
-                          onPressed: _busy
-                              ? null
-                              : () => context.pushNamed('edit-category', pathParameters: {'id': budget.categoryId}),
-                        ),
-                        SquareActionButton(
-                          icon: Symbols.delete_rounded,
-                          label: context.l10n.commonDelete,
-                          tooltip: context.l10n.deleteCategory,
-                          isDestructive: true,
-                          onPressed: _busy ? null : _delete,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: AppSpacing.section),
+                  StatRow(
+                    large: true,
+                    stats: [
+                      (label: carryLabel, amount: carry, color: budget.hasOverdraft ? TrackColors.overspent : null),
+                      (
+                        label: remainingLabel,
+                        amount: remaining,
+                        color: budget.isOverspent ? TrackColors.overspent : null,
+                      ),
+                      (label: context.l10n.spent, amount: budget.amountSpent, color: null),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.section),
+                  SquareActionBar(
+                    actions: [
+                      SquareActionButton(
+                        icon: Symbols.swap_horiz_rounded,
+                        label: context.l10n.moveFunds,
+                        onPressed: _busy ? null : _moveFunds,
+                      ),
+                      SquareActionButton(
+                        icon: Symbols.visibility_off_rounded,
+                        label: context.l10n.hide,
+                        tooltip: context.l10n.hideCategory,
+                        onPressed: _busy ? null : _hide,
+                      ),
+                      SquareActionButton(
+                        icon: Symbols.edit_rounded,
+                        label: context.l10n.commonEdit,
+                        tooltip: context.l10n.editCategory,
+                        onPressed: _busy
+                            ? null
+                            : () => context.pushNamed('edit-category', pathParameters: {'id': budget.categoryId}),
+                      ),
+                      SquareActionButton(
+                        icon: Symbols.delete_rounded,
+                        label: context.l10n.commonDelete,
+                        tooltip: context.l10n.deleteCategory,
+                        isDestructive: true,
+                        onPressed: _busy ? null : _delete,
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            _CategoryTransactions(budgetKey: _key),
-            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
-          ],
-        ),
+          ),
+        ],
+        end: [_CategoryTransactions(budgetKey: _key)],
       ),
     );
   }

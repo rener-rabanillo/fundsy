@@ -12,6 +12,7 @@ import 'package:fundsy/features/profile/domain/usecases/update_profile_name.dart
 import 'package:fundsy/features/profile/presentation/providers/profile_providers.dart';
 import 'package:fundsy/features/profile/presentation/widgets/account_actions.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/profile`: the user's name (editable) and email (read-only), plus Delete
 /// account at the bottom left. Log out is in the drawer.
@@ -24,16 +25,19 @@ class ProfileScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.drawerAccount)),
-      body: profile.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => RetryMessage(message: l10n.profileLoadFailed, onRetry: () => ref.invalidate(profileProvider)),
-        data: (profile) => profile == null
-            ? PlaceholderView(
-                icon: Symbols.person_rounded,
-                title: l10n.profileMissing,
-                message: l10n.profileMissingMessage,
-              )
-            : _ProfileBody(profile: profile),
+      body: ResponsiveCenter(
+        child: profile.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) =>
+              RetryMessage(message: l10n.profileLoadFailed, onRetry: () => ref.invalidate(profileProvider)),
+          data: (profile) => profile == null
+              ? PlaceholderView(
+                  icon: Symbols.person_rounded,
+                  title: l10n.profileMissing,
+                  message: l10n.profileMissingMessage,
+                )
+              : _ProfileBody(profile: profile),
+        ),
       ),
     );
   }

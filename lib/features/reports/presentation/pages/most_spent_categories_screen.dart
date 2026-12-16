@@ -14,6 +14,8 @@ import 'package:fundsy/features/reports/presentation/widgets/report_widgets.dart
 import 'package:fundsy/features/reports/presentation/widgets/spending_donut.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 
 /// `/home/most-spent-categories?period=`: the period selector, a large
 /// donut, then every expense category with spending, from most to least,
@@ -78,39 +80,52 @@ class _MostSpentCategoriesScreenState extends ConsumerState<MostSpentCategoriesS
       _ => [const ChartLoading(height: _donutSize)],
     };
 
+    final period = Row(
+      children: [
+        Expanded(
+          child: Text(
+            ranking.value == null ? _period.l10nLabel(context) : reportRangeLabel(ranking.value!.range),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textButtonStyle,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.listItem),
+        PeriodSelector(
+          selected: _period,
+          onChanged: (period) => setState(() {
+            _period = period;
+            _selected = null;
+          }),
+        ),
+      ],
+    );
+    // The period and the donut (or the loading/error state), then the ranking.
+    final summary = [period, ...content.take(1)];
+    final ranked = content.skip(1).toList();
+
+    Widget scroll(List<Widget> children) => RefreshIndicator(
+      color: context.accent,
+      onRefresh: () => ref.refresh(mostSpentCategoriesProvider(_period).future),
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: AppSpacing.pagePadding,
+        children: spaced(children, AppSpacing.section),
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.mostSpentCategories)),
-      body: RefreshIndicator(
-        color: context.accent,
-        onRefresh: () => ref.refresh(mostSpentCategoriesProvider(_period).future),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: AppSpacing.pagePadding,
-          children: spaced([
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    ranking.value == null ? _period.l10nLabel(context) : reportRangeLabel(ranking.value!.range),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textButtonStyle,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.listItem),
-                PeriodSelector(
-                  selected: _period,
-                  onChanged: (period) => setState(() {
-                    _period = period;
-                    _selected = null;
-                  }),
-                ),
-              ],
+      // Wide: the period and donut on the left, the categories on the right.
+      body: ranked.isEmpty
+          ? ResponsiveCenter(child: scroll(summary))
+          : TwoPaneLayout(
+              startFlex: 1,
+              endFlex: 1,
+              single: (context) => scroll([...summary, ...ranked]),
+              start: (context) => scroll(summary),
+              end: (context) => scroll(ranked),
             ),
-            ...content,
-          ], AppSpacing.section),
-        ),
-      ),
     );
   }
 }

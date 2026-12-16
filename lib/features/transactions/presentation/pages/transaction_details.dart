@@ -21,6 +21,7 @@ import 'package:fundsy/features/transactions/presentation/providers/transaction_
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_feedback.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// One transaction as a digital receipt, with Edit and Delete below. Opening
 /// either leg of a transfer shows the whole transfer.
@@ -106,35 +107,37 @@ class _DetailsViewState extends ConsumerState<_DetailsView> {
       appBar: AppBar(
         title: Text(entry is TransferEntry ? context.l10n.transactionTypeTransfer : context.l10n.transaction),
       ),
-      body: RefreshIndicator(
-        color: context.accent,
-        onRefresh: () => ref.refresh(transactionEntryProvider(widget.transactionId).future),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: AppSpacing.pagePadding,
-          children: [
-            _Receipt(entry: entry, accounts: accounts, categories: categories),
-            const SizedBox(height: AppSpacing.section),
-            SquareActionBar(
-              actions: [
-                SquareActionButton(
-                  icon: Symbols.edit_rounded,
-                  label: context.l10n.commonEdit,
-                  tooltip: entry is TransferEntry ? context.l10n.editTransfer : context.l10n.editTransaction,
-                  onPressed: _busy
-                      ? null
-                      : () => context.pushNamed('edit-transaction', pathParameters: {'id': widget.transactionId}),
-                ),
-                SquareActionButton(
-                  icon: Symbols.delete_rounded,
-                  label: context.l10n.commonDelete,
-                  tooltip: entry is TransferEntry ? context.l10n.deleteTransfer : context.l10n.deleteTransaction,
-                  isDestructive: true,
-                  onPressed: _busy ? null : _delete,
-                ),
-              ],
-            ),
-          ],
+      body: ResponsiveCenter(
+        child: RefreshIndicator(
+          color: context.accent,
+          onRefresh: () => ref.refresh(transactionEntryProvider(widget.transactionId).future),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: AppSpacing.pagePadding,
+            children: [
+              _Receipt(entry: entry, accounts: accounts, categories: categories),
+              const SizedBox(height: AppSpacing.section),
+              SquareActionBar(
+                actions: [
+                  SquareActionButton(
+                    icon: Symbols.edit_rounded,
+                    label: context.l10n.commonEdit,
+                    tooltip: entry is TransferEntry ? context.l10n.editTransfer : context.l10n.editTransaction,
+                    onPressed: _busy
+                        ? null
+                        : () => context.pushNamed('edit-transaction', pathParameters: {'id': widget.transactionId}),
+                  ),
+                  SquareActionButton(
+                    icon: Symbols.delete_rounded,
+                    label: context.l10n.commonDelete,
+                    tooltip: entry is TransferEntry ? context.l10n.deleteTransfer : context.l10n.deleteTransaction,
+                    isDestructive: true,
+                    onPressed: _busy ? null : _delete,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

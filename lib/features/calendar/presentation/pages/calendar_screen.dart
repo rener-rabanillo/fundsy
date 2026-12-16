@@ -12,6 +12,7 @@ import 'package:fundsy/features/calendar/domain/entities/month_activity.dart';
 import 'package:fundsy/features/calendar/presentation/providers/calendar_providers.dart';
 import 'package:fundsy/features/plan/presentation/widgets/plan_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// Colors of the calendar's figures: the same green and red as the track
 /// bars.
@@ -35,32 +36,34 @@ class CalendarScreen extends ConsumerWidget {
         title: Text(context.l10n.calendar),
         actions: [MonthStepper(month: month, onPrevious: controller.previous, onNext: controller.next)],
       ),
-      body: RefreshIndicator(
-        color: context.accent,
-        onRefresh: () => ref.refresh(monthActivityProvider(month).future),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: AppSpacing.pagePadding,
-          children: [
-            _Totals(activity: activity),
-            const SizedBox(height: AppSpacing.section),
-            GestureDetector(
-              onHorizontalDragEnd: (details) {
-                final velocity = details.primaryVelocity ?? 0.0;
-                if (velocity > 200.0) controller.previous();
-                if (velocity < -200.0) controller.next();
-              },
-              child: AppCard(
-                padding: const EdgeInsets.all(AppSpacing.card),
-                child: switch (activity) {
-                  AsyncError() => _Error(onRetry: () => ref.invalidate(monthActivityProvider(month))),
-                  _ => _MonthGrid(month: month, activity: activity.value, loading: activity.isLoading),
+      body: ResponsiveCenter(
+        child: RefreshIndicator(
+          color: context.accent,
+          onRefresh: () => ref.refresh(monthActivityProvider(month).future),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: AppSpacing.pagePadding,
+            children: [
+              _Totals(activity: activity),
+              const SizedBox(height: AppSpacing.section),
+              GestureDetector(
+                onHorizontalDragEnd: (details) {
+                  final velocity = details.primaryVelocity ?? 0.0;
+                  if (velocity > 200.0) controller.previous();
+                  if (velocity < -200.0) controller.next();
                 },
+                child: AppCard(
+                  padding: const EdgeInsets.all(AppSpacing.card),
+                  child: switch (activity) {
+                    AsyncError() => _Error(onRetry: () => ref.invalidate(monthActivityProvider(month))),
+                    _ => _MonthGrid(month: month, activity: activity.value, loading: activity.isLoading),
+                  },
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.sectionTitleGap),
-            const _Legend(),
-          ],
+              const SizedBox(height: AppSpacing.sectionTitleGap),
+              const _Legend(),
+            ],
+          ),
         ),
       ),
     );

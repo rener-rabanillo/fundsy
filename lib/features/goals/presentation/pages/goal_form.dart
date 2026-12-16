@@ -24,6 +24,7 @@ import 'package:fundsy/features/reminders/presentation/providers/reminder_provid
 import 'package:fundsy/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// The goal types offered in step 1, with their card copy.
 List<({GoalType type, IconData icon, String description})> _typeOptions(AppLocalizations l10n) => [
@@ -221,40 +222,44 @@ class _GoalFormState extends ConsumerState<GoalForm> {
           ),
           title: Text(_isEditing ? context.l10n.editGoal : context.l10n.newGoal),
         ),
-        body: currency == null
-            ? Center(child: CircularProgressIndicator(color: context.accent))
-            : Form(key: _formKey, child: _step == 0 ? _buildTypeStep() : _buildDetailsStep(currency)),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 52.0,
-                    child: OutlinedButton(
-                      onPressed: _saving ? null : _back,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: context.accentForeground,
-                        side: BorderSide(color: context.accentForeground),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
-                        textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+        body: ResponsiveCenter(
+          child: currency == null
+              ? Center(child: CircularProgressIndicator(color: context.accent))
+              : Form(key: _formKey, child: _step == 0 ? _buildTypeStep() : _buildDetailsStep(currency)),
+        ),
+        bottomNavigationBar: ResponsiveCenter(
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 52.0,
+                      child: OutlinedButton(
+                        onPressed: _saving ? null : _back,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: context.accentForeground,
+                          side: BorderSide(color: context.accentForeground),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
+                          textStyle: context.textStyles.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+                        ),
+                        child: Text(!_isEditing && _step == 1 ? context.l10n.back : context.l10n.commonCancel),
                       ),
-                      child: Text(!_isEditing && _step == 1 ? context.l10n.back : context.l10n.commonCancel),
                     ),
                   ),
-                ),
-                const SizedBox(width: 16.0),
-                Expanded(
-                  child: _step == 0
-                      ? AppButton(label: context.l10n.next, onPressed: () => setState(() => _step = 1))
-                      : AppButton(
-                          label: _isEditing ? context.l10n.commonSave : context.l10n.commonAdd,
-                          isLoading: _saving,
-                          onPressed: currency == null ? null : () => _submit(currency),
-                        ),
-                ),
-              ],
+                  const SizedBox(width: 16.0),
+                  Expanded(
+                    child: _step == 0
+                        ? AppButton(label: context.l10n.next, onPressed: () => setState(() => _step = 1))
+                        : AppButton(
+                            label: _isEditing ? context.l10n.commonSave : context.l10n.commonAdd,
+                            isLoading: _saving,
+                            onPressed: currency == null ? null : () => _submit(currency),
+                          ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/home/presentation/widgets/home_greeting.dart';
@@ -16,7 +18,7 @@ import 'package:fundsy/features/scheduled_transactions/presentation/providers/sc
 import 'package:fundsy/features/scheduled_transactions/presentation/widgets/upcoming_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
-/// The Home tab body: the date and a greeting, a 2×2 grid of shortcuts, the UPCOMING scheduled
+/// The Home tab body: the date and a greeting, a 2×2 grid of shortcuts (one row of 4 from 600 wide), the UPCOMING scheduled
 /// transactions in a horizontal list, then the reports (Incomes vs Expenses,
 /// Most Spent Categories, Budgets vs Actuals). The app bar and bottom navigation come
 /// from `MainAppLayout`. Pulling down refreshes and runs the automations.
@@ -32,41 +34,48 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return RefreshIndicator(
+    final overview = [
+      const HomeGreeting(),
+      // 2×2 when narrow, one row of 4 from 600 wide.
+      ResponsiveLayoutBuilder.sized(
+        builder: (context, size) => GridView.count(
+          crossAxisCount: size.isTablet ? 4 : 2,
+          mainAxisSpacing: AppSpacing.listItem,
+          crossAxisSpacing: AppSpacing.listItem,
+          childAspectRatio: 1.6,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            for (final shortcut in _shortcuts(context.l10n))
+              HomeShortcutButton(
+                icon: shortcut.icon,
+                label: shortcut.label,
+                onPressed: () => context.pushNamed(shortcut.route),
+              ),
+          ],
+        ),
+      ),
+      const _UpcomingSection(),
+    ];
+    const reports = [IncomeExpenseCard(), MostSpentCategoriesCard(), BudgetsVsActualsCard()];
+
+    Widget scroll(EdgeInsets padding, List<Widget> children) => RefreshIndicator(
       color: context.accent,
       onRefresh: () => ref.read(automationControllerProvider.notifier).runNow(),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: AppSpacing.tabListPadding,
-        children: [
-          const HomeGreeting(),
-          const SizedBox(height: AppSpacing.section),
-          GridView.count(
-            crossAxisCount: 2,
-            mainAxisSpacing: AppSpacing.listItem,
-            crossAxisSpacing: AppSpacing.listItem,
-            childAspectRatio: 1.6,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              for (final shortcut in _shortcuts(context.l10n))
-                HomeShortcutButton(
-                  icon: shortcut.icon,
-                  label: shortcut.label,
-                  onPressed: () => context.pushNamed(shortcut.route),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.section),
-          const _UpcomingSection(),
-          const SizedBox(height: AppSpacing.section),
-          const IncomeExpenseCard(),
-          const SizedBox(height: AppSpacing.section),
-          const MostSpentCategoriesCard(),
-          const SizedBox(height: AppSpacing.section),
-          const BudgetsVsActualsCard(),
-        ],
+        padding: padding,
+        children: spaced(children, AppSpacing.section),
       ),
+    );
+
+    // Wide: the greeting, shortcuts and upcoming on the left, the reports on
+    // the right.
+    return TwoPaneLayout(
+      singleMaxWidth: ContentWidth.tab,
+      single: (context) => scroll(AppSpacing.tabListPadding, [...overview, ...reports]),
+      start: (context) => scroll(AppSpacing.pagePadding, overview),
+      end: (context) => scroll(AppSpacing.pagePadding, reports),
     );
   }
 }

@@ -13,6 +13,7 @@ import 'package:fundsy/features/profile/presentation/providers/profile_providers
 import 'package:fundsy/features/search/presentation/providers/search_providers.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/chat`: a conversation with Fundsy, the user's personal finance
 /// assistant. The server answers from the user's own synced data. The input
@@ -190,33 +191,35 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: chat.isEmpty
-                ? ChatWelcome(firstName: firstName, onSuggestion: canSend ? _send : null)
-                : _Conversation(
-                    state: chat,
-                    onRetry: online && !sessionExpired && !limitReached
-                        ? () => ref.read(chatControllerProvider.notifier).retry(languageCode: _languageCode)
-                        : null,
-                  ),
-          ),
-          if (!online) const _OfflineBanner(),
-          if (sessionExpired) SessionExpiredBanner(message: l10n.chatSessionExpired),
-          if (limitReached)
-            ChatLimitReachedBar(resetTime: chatResetTime(usage?.resetsAt))
-          else
-            ChatInputBar(
-              controller: _controller,
-              focusNode: _focus,
-              listening: _listening,
-              canSend: canSend,
-              onSend: _send,
-              onMic: _toggleDictation,
-              note: note,
+      body: ResponsiveCenter(
+        child: Column(
+          children: [
+            Expanded(
+              child: chat.isEmpty
+                  ? ChatWelcome(firstName: firstName, onSuggestion: canSend ? _send : null)
+                  : _Conversation(
+                      state: chat,
+                      onRetry: online && !sessionExpired && !limitReached
+                          ? () => ref.read(chatControllerProvider.notifier).retry(languageCode: _languageCode)
+                          : null,
+                    ),
             ),
-        ],
+            if (!online) const _OfflineBanner(),
+            if (sessionExpired) SessionExpiredBanner(message: l10n.chatSessionExpired),
+            if (limitReached)
+              ChatLimitReachedBar(resetTime: chatResetTime(usage?.resetsAt))
+            else
+              ChatInputBar(
+                controller: _controller,
+                focusNode: _focus,
+                listening: _listening,
+                canSend: canSend,
+                onSend: _send,
+                onMic: _toggleDictation,
+                note: note,
+              ),
+          ],
+        ),
       ),
     );
   }

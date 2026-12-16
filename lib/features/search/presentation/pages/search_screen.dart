@@ -11,6 +11,7 @@ import 'package:fundsy/features/search/domain/services/search_index.dart';
 import 'package:fundsy/features/search/presentation/providers/search_providers.dart';
 import 'package:fundsy/features/search/presentation/widgets/search_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/search`: a search box in the app bar (with dictation) over accounts,
 /// categories, goals and transactions. While typing, the body suggests
@@ -164,17 +165,19 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
         ],
       ),
-      body: switch (index) {
-        AsyncData(:final value) => _body(value),
-        AsyncError() => Padding(
-          padding: AppSpacing.pagePadding,
-          child: RetryMessage(
-            message: context.l10n.searchLoadFailed,
-            onRetry: () => ref.invalidate(searchIndexProvider),
+      body: ResponsiveCenter(
+        child: switch (index) {
+          AsyncData(:final value) => _body(value),
+          AsyncError() => Padding(
+            padding: AppSpacing.pagePadding,
+            child: RetryMessage(
+              message: context.l10n.searchLoadFailed,
+              onRetry: () => ref.invalidate(searchIndexProvider),
+            ),
           ),
-        ),
-        _ => Center(child: CircularProgressIndicator(color: context.accent)),
-      },
+          _ => Center(child: CircularProgressIndicator(color: context.accent)),
+        },
+      ),
     );
 
     // While dictating, a blocking overlay covers the screen until the user

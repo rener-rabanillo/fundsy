@@ -12,6 +12,7 @@ import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/features/auth/presentation/validators/auth_validators.dart';
 import 'package:fundsy/features/auth/presentation/widgets/password_checklist.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// Four-step sign up: preferred name, email, password, confirm password.
 /// The bottom button says "Next" until the last step, then "Sign up".
@@ -106,40 +107,43 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
             icon: const Icon(Symbols.arrow_back_rounded),
           ),
         ),
-        body: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-                    children: [
-                      _StepProgress(current: _step, total: _stepCount),
-                      const SizedBox(height: 24.0),
-                      Text(
-                        step.title,
-                        style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface),
-                      ),
-                      const SizedBox(height: 8.0),
-                      Text(step.subtitle, style: context.textStyles.bodyLarge!.copyWith(color: context.muted)),
-                      const SizedBox(height: 32.0),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 200),
-                        child: KeyedSubtree(key: ValueKey(_step), child: _buildField()),
-                      ),
-                    ],
+        body: ResponsiveCenter(
+          maxWidth: ContentWidth.auth,
+          child: SafeArea(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+                      children: [
+                        _StepProgress(current: _step, total: _stepCount),
+                        const SizedBox(height: 24.0),
+                        Text(
+                          step.title,
+                          style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface),
+                        ),
+                        const SizedBox(height: 8.0),
+                        Text(step.subtitle, style: context.textStyles.bodyLarge!.copyWith(color: context.muted)),
+                        const SizedBox(height: 32.0),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          child: KeyedSubtree(key: ValueKey(_step), child: _buildField()),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 16.0),
-                  child: AppButton(
-                    label: _isLastStep ? context.l10n.signUp : context.l10n.next,
-                    isLoading: _isSubmitting,
-                    onPressed: _next,
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 16.0),
+                    child: AppButton(
+                      label: _isLastStep ? context.l10n.signUp : context.l10n.next,
+                      isLoading: _isSubmitting,
+                      onPressed: _next,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -13,6 +13,7 @@ import 'package:fundsy/features/auth/domain/entities/auth_entities.dart';
 import 'package:fundsy/features/auth/presentation/providers/auth_providers.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// The `/verify` route's query parameters for [challenge]: `email`,
 /// `purpose` (`verify-email` | `two-factor`) and `resend` (seconds).
@@ -139,41 +140,44 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
     };
     return Scaffold(
       appBar: AppBar(),
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-            children: [
-              Text(title, style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface)),
-              const SizedBox(height: 8.0),
-              Text(
-                l10n.verifyCodeSubtitle(_challenge.email),
-                style: context.textStyles.bodyLarge!.copyWith(color: context.muted),
-              ),
-              const SizedBox(height: 32.0),
-              AppTextField(
-                controller: _codeController,
-                label: l10n.verificationCodeLabel,
-                hint: l10n.verificationCodeHint,
-                leadingIcon: Symbols.pin_rounded,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
-                autofillHints: const [AutofillHints.oneTimeCode],
-                validator: (value) => _sixDigits.hasMatch(value?.trim() ?? '') ? null : l10n.verificationCodeRequired,
-                onSubmitted: (_) => _verify(),
-              ),
-              const SizedBox(height: 32.0),
-              AppButton(label: l10n.verifyCodeAction, isLoading: _isSubmitting, onPressed: _verify),
-              const SizedBox(height: 8.0),
-              Center(
-                child: AppTextButton(
-                  icon: Symbols.refresh_rounded,
-                  label: _resendIn > 0 ? l10n.resendCodeIn(_resendIn) : l10n.resendCode,
-                  onPressed: _resendIn > 0 || _isResending || _isSubmitting ? null : _resend,
+      body: ResponsiveCenter(
+        maxWidth: ContentWidth.auth,
+        child: SafeArea(
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+              children: [
+                Text(title, style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface)),
+                const SizedBox(height: 8.0),
+                Text(
+                  l10n.verifyCodeSubtitle(_challenge.email),
+                  style: context.textStyles.bodyLarge!.copyWith(color: context.muted),
                 ),
-              ),
-            ],
+                const SizedBox(height: 32.0),
+                AppTextField(
+                  controller: _codeController,
+                  label: l10n.verificationCodeLabel,
+                  hint: l10n.verificationCodeHint,
+                  leadingIcon: Symbols.pin_rounded,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  validator: (value) => _sixDigits.hasMatch(value?.trim() ?? '') ? null : l10n.verificationCodeRequired,
+                  onSubmitted: (_) => _verify(),
+                ),
+                const SizedBox(height: 32.0),
+                AppButton(label: l10n.verifyCodeAction, isLoading: _isSubmitting, onPressed: _verify),
+                const SizedBox(height: 8.0),
+                Center(
+                  child: AppTextButton(
+                    icon: Symbols.refresh_rounded,
+                    label: _resendIn > 0 ? l10n.resendCodeIn(_resendIn) : l10n.resendCode,
+                    onPressed: _resendIn > 0 || _isResending || _isSubmitting ? null : _resend,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

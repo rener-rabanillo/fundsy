@@ -14,6 +14,7 @@ import 'package:fundsy/features/auth/presentation/validators/auth_validators.dar
 import 'package:fundsy/features/auth/presentation/widgets/auth_prompt.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/login`. While the session is expired (the user is still in the app with
 /// their local data) it's the "Log in again" form: the email is filled in,
@@ -125,68 +126,71 @@ class _LoginFormState extends ConsumerState<LoginForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: AutofillGroup(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-              children: [
-                Text(
-                  _reauthenticating ? context.l10n.reauthTitle : context.l10n.welcomeBack,
-                  style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface),
-                ),
-                const SizedBox(height: 8.0),
-                Text(
-                  _reauthenticating ? context.l10n.reauthSubtitle : context.l10n.logInSubtitle,
-                  style: context.textStyles.bodyLarge!.copyWith(color: context.muted),
-                ),
-                const SizedBox(height: 32.0),
-                AppTextField(
-                  controller: _emailController,
-                  label: context.l10n.profileEmail,
-                  hint: context.l10n.emailHint,
-                  leadingIcon: Symbols.mail_rounded,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const [AutofillHints.email],
-                  validator: AuthFieldValidators(context.l10n).email,
-                ),
-                const SizedBox(height: 20.0),
-                AppTextField(
-                  controller: _passwordController,
-                  label: context.l10n.passwordLabel,
-                  hint: context.l10n.enterPasswordHint,
-                  leadingIcon: Symbols.lock_rounded,
-                  isPassword: true,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.password],
-                  validator: AuthFieldValidators(context.l10n).loginPassword,
-                  onSubmitted: (_) => _submit(),
-                ),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: _isSubmitting ? null : _forgotPassword,
-                    style: TextButton.styleFrom(
-                      foregroundColor: context.accentForeground,
-                      textStyle: context.textButtonStyle,
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    ),
-                    child: Text(context.l10n.forgotPassword),
+      body: ResponsiveCenter(
+        maxWidth: ContentWidth.auth,
+        child: SafeArea(
+          child: Form(
+            key: _formKey,
+            child: AutofillGroup(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+                children: [
+                  Text(
+                    _reauthenticating ? context.l10n.reauthTitle : context.l10n.welcomeBack,
+                    style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface),
                   ),
-                ),
-                const SizedBox(height: 16.0),
-                AppButton(label: context.l10n.logIn, isLoading: _isSubmitting, onPressed: _submit),
-                if (!_reauthenticating) ...[
                   const SizedBox(height: 8.0),
-                  AuthPrompt(
-                    message: context.l10n.noAccountPrompt,
-                    actionLabel: context.l10n.signUp,
-                    onPressed: () => context.pushReplacement('/signup'),
+                  Text(
+                    _reauthenticating ? context.l10n.reauthSubtitle : context.l10n.logInSubtitle,
+                    style: context.textStyles.bodyLarge!.copyWith(color: context.muted),
                   ),
+                  const SizedBox(height: 32.0),
+                  AppTextField(
+                    controller: _emailController,
+                    label: context.l10n.profileEmail,
+                    hint: context.l10n.emailHint,
+                    leadingIcon: Symbols.mail_rounded,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const [AutofillHints.email],
+                    validator: AuthFieldValidators(context.l10n).email,
+                  ),
+                  const SizedBox(height: 20.0),
+                  AppTextField(
+                    controller: _passwordController,
+                    label: context.l10n.passwordLabel,
+                    hint: context.l10n.enterPasswordHint,
+                    leadingIcon: Symbols.lock_rounded,
+                    isPassword: true,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const [AutofillHints.password],
+                    validator: AuthFieldValidators(context.l10n).loginPassword,
+                    onSubmitted: (_) => _submit(),
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: _isSubmitting ? null : _forgotPassword,
+                      style: TextButton.styleFrom(
+                        foregroundColor: context.accentForeground,
+                        textStyle: context.textButtonStyle,
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      ),
+                      child: Text(context.l10n.forgotPassword),
+                    ),
+                  ),
+                  const SizedBox(height: 16.0),
+                  AppButton(label: context.l10n.logIn, isLoading: _isSubmitting, onPressed: _submit),
+                  if (!_reauthenticating) ...[
+                    const SizedBox(height: 8.0),
+                    AuthPrompt(
+                      message: context.l10n.noAccountPrompt,
+                      actionLabel: context.l10n.signUp,
+                      onPressed: () => context.pushReplacement('/signup'),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

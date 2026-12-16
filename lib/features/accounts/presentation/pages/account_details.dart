@@ -26,6 +26,7 @@ import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 import 'package:fundsy/features/transactions/presentation/providers/transaction_providers.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 
 /// One account: its balance, actions and transactions. Loans add an
 /// amortization tab.
@@ -166,64 +167,80 @@ class _AccountDetailsViewState extends ConsumerState<_AccountDetailsView> {
       ),
     );
 
+    Future<void> refresh() async {
+      ref
+        ..invalidate(accountProvider(account.id))
+        ..invalidate(accountTransactionsProvider(account.id));
+    }
+
     if (account is! LoanAccount) {
+      // Wide: the balance and actions on the left, the transactions on the right.
       return Scaffold(
         appBar: appBar,
-        body: RefreshIndicator(
-          color: context.accent,
-          onRefresh: () async {
-            ref
-              ..invalidate(accountProvider(account.id))
-              ..invalidate(accountTransactionsProvider(account.id));
-          },
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(child: header),
-              transactions,
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
-            ],
-          ),
+        body: TwoPaneScrollView(
+          onRefresh: refresh,
+          start: [SliverToBoxAdapter(child: header)],
+          end: [transactions],
         ),
       );
     }
+
+    final tabBar = TabBar(
+      labelColor: context.accentForeground,
+      unselectedLabelColor: context.muted,
+      indicatorColor: context.accent,
+      dividerColor: context.outline,
+      labelStyle: context.textButtonStyle,
+      unselectedLabelStyle: context.textStyles.bodyLarge,
+      tabs: [
+        Tab(text: context.l10n.tabTransactions),
+        Tab(text: context.l10n.tabAmortization),
+      ],
+    );
+    Widget tabViews() => TabBarView(
+      children: [
+        CustomScrollView(
+          slivers: [
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.section)),
+            transactions,
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
+          ],
+        ),
+        _AmortizationList(accountId: account.id),
+      ],
+    );
 
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: appBar,
-        body: NestedScrollView(
-          headerSliverBuilder: (context, _) => [
-            SliverToBoxAdapter(child: header),
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: _TabBarDelegate(
-                TabBar(
-                  labelColor: context.accentForeground,
-                  unselectedLabelColor: context.muted,
-                  indicatorColor: context.accent,
-                  dividerColor: context.outline,
-                  labelStyle: context.textButtonStyle,
-                  unselectedLabelStyle: context.textStyles.bodyLarge,
-                  tabs: [
-                    Tab(text: context.l10n.tabTransactions),
-                    Tab(text: context.l10n.tabAmortization),
-                  ],
-                ),
-                Theme.of(context).scaffoldBackgroundColor,
+        // Wide: the balance and actions on the left, the Transactions /
+        // Amortization tabs on the right.
+        body: TwoPaneLayout(
+          single: (context) => NestedScrollView(
+            headerSliverBuilder: (context, _) => [
+              SliverToBoxAdapter(child: header),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _TabBarDelegate(tabBar, Theme.of(context).scaffoldBackgroundColor),
               ),
-            ),
-          ],
-          body: TabBarView(
+            ],
+            body: tabViews(),
+          ),
+          start: (context) => CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: header),
+              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
+            ],
+          ),
+          end: (context) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CustomScrollView(
-                slivers: [
-                  const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.section)),
-                  transactions,
-                  const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.page)),
-                ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
+                child: tabBar,
               ),
-              _AmortizationList(accountId: account.id),
+              Expanded(child: tabViews()),
             ],
           ),
         ),

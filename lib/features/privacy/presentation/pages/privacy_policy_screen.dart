@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/privacy-policy`: what Fundsy does with the user's data.
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -34,21 +35,23 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.drawerPrivacyPolicy)),
-      body: SelectionArea(
-        child: ListView(
-          padding: AppSpacing.pagePadding,
-          children: spaced([
-            CardLabel(l10n.privacyLastUpdated(DateFormat.yMMMMd().format(lastUpdated))),
-            for (final (index, (title, text)) in sections.indexed)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${index + 1}. $title', style: context.headingStyle),
-                  const SizedBox(height: 8.0),
-                  Text(text, style: body),
-                ],
-              ),
-          ], AppSpacing.section),
+      body: ResponsiveCenter(
+        child: SelectionArea(
+          child: ListView(
+            padding: AppSpacing.pagePadding,
+            children: spaced([
+              CardLabel(l10n.privacyLastUpdated(DateFormat.yMMMMd().format(lastUpdated))),
+              for (final (index, (title, text)) in sections.indexed)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${index + 1}. $title', style: context.headingStyle),
+                    const SizedBox(height: 8.0),
+                    Text(text, style: body),
+                  ],
+                ),
+            ], AppSpacing.section),
+          ),
         ),
       ),
     );

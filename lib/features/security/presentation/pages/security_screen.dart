@@ -17,6 +17,7 @@ import 'package:fundsy/features/security/presentation/widgets/change_password_sh
 import 'package:fundsy/features/security/presentation/widgets/confirm_password_dialog.dart';
 import 'package:fundsy/features/security/presentation/widgets/security_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/security`: password, authentication (two-factor and the biometric app
 /// lock), recent access logs and active sessions. Everything but the
@@ -51,117 +52,119 @@ class SecurityScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.drawerSecurity)),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await ref.read(connectionMonitorProvider.notifier).check();
-          ref
-            ..invalidate(twoFactorEnabledProvider)
-            ..invalidate(accessLogsProvider)
-            ..invalidate(activeSessionsProvider);
-        },
-        child: ListView(
-          padding: AppSpacing.pagePadding,
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: spaced([
-            if (offline)
-              SecurityNotice(icon: Symbols.wifi_off_rounded, message: l10n.errorNoInternet)
-            else if (unavailable)
-              SecurityNotice(icon: Symbols.cloud_off_rounded, message: l10n.errorServerUnavailable),
-            AppSection(
-              title: l10n.securityPassword,
-              children: [
-                ListItemCard(
-                  leading: const TintedIcon(icon: Symbols.password_rounded),
-                  title: l10n.changePassword,
-                  label: l10n.changePasswordDescription,
-                  dimmed: !canAct,
-                  trailing: Icon(Symbols.chevron_right_rounded, color: context.muted),
-                  onTap: canAct
-                      ? () async {
-                          if (await showChangePasswordSheet(context) && context.mounted) {
-                            showCategorySnackBar(context, l10n.passwordChanged);
-                          }
-                        }
-                      : null,
-                ),
-              ],
-            ),
-            AppSection(
-              title: l10n.securityAuthentication,
-              children: [
-                SwitchField(
-                  title: l10n.twoFactorTitle,
-                  description: l10n.twoFactorDescription,
-                  value: twoFactor.value ?? false,
-                  onChanged: canAct
-                      ? (on) async {
-                          final password = await showConfirmPasswordDialog(
-                            context,
-                            title: l10n.twoFactorTitle,
-                            message: l10n.twoFactorPasswordPrompt,
-                          );
-                          if (password == null || !context.mounted) return;
-                          await _run(context, () async {
-                            await SetTwoFactorEnabled(repository)(on, currentPassword: password);
-                            ref.invalidate(twoFactorEnabledProvider);
-                          });
-                        }
-                      : null,
-                ),
-                // On this device only, so it works offline.
-                SwitchField(
-                  title: l10n.biometricTitle,
-                  description: l10n.biometricDescription,
-                  value: ref.watch(biometricLockProvider),
-                  onChanged: (on) => _run(
-                    context,
-                    () => ref
-                        .read(biometricLockProvider.notifier)
-                        .set(on, reason: on ? l10n.biometricEnableReason : l10n.biometricDisableReason),
-                  ),
-                ),
-              ],
-            ),
-            AppSection(
-              title: l10n.accessLogs,
-              trailing: canAct
-                  ? AppTextButton(
-                      icon: Symbols.table_rows_rounded,
-                      label: l10n.commonSeeMore,
-                      onPressed: () => context.pushNamed('access-logs'),
-                    )
-                  : null,
-              children: switch (logs) {
-                AsyncData(value: final entries) when entries.isEmpty => [SecurityListMessage(l10n.accessLogsEmpty)],
-                AsyncData(value: final entries) => [for (final entry in entries) _AccessLogCard(entry)],
-                AsyncError(:final error) => [SecurityListMessage(securityErrorMessage(context, error))],
-                _ => const [LinearProgressIndicator()],
-              },
-            ),
-            AppSection(
-              title: l10n.activeSessions,
-              children: switch (sessions) {
-                AsyncData(value: final list) when list.isEmpty => [SecurityListMessage(l10n.sessionsEmpty)],
-                AsyncData(value: final list) => [
-                  for (final session in list)
-                    _SessionCard(
-                      session,
-                      onLogOut: canAct && !session.isCurrent
-                          ? () async {
-                              if (!await _confirmSessionLogOut(context, session) || !context.mounted) return;
-                              await _run(context, () async {
-                                await LogOutSession(repository)(session);
-                                ref.invalidate(activeSessionsProvider);
-                              }, done: l10n.sessionLoggedOut);
+      body: ResponsiveCenter(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await ref.read(connectionMonitorProvider.notifier).check();
+            ref
+              ..invalidate(twoFactorEnabledProvider)
+              ..invalidate(accessLogsProvider)
+              ..invalidate(activeSessionsProvider);
+          },
+          child: ListView(
+            padding: AppSpacing.pagePadding,
+            physics: const AlwaysScrollableScrollPhysics(),
+            children: spaced([
+              if (offline)
+                SecurityNotice(icon: Symbols.wifi_off_rounded, message: l10n.errorNoInternet)
+              else if (unavailable)
+                SecurityNotice(icon: Symbols.cloud_off_rounded, message: l10n.errorServerUnavailable),
+              AppSection(
+                title: l10n.securityPassword,
+                children: [
+                  ListItemCard(
+                    leading: const TintedIcon(icon: Symbols.password_rounded),
+                    title: l10n.changePassword,
+                    label: l10n.changePasswordDescription,
+                    dimmed: !canAct,
+                    trailing: Icon(Symbols.chevron_right_rounded, color: context.muted),
+                    onTap: canAct
+                        ? () async {
+                            if (await showChangePasswordSheet(context) && context.mounted) {
+                              showCategorySnackBar(context, l10n.passwordChanged);
                             }
-                          : null,
-                    ),
+                          }
+                        : null,
+                  ),
                 ],
-                AsyncError(:final error) => [SecurityListMessage(securityErrorMessage(context, error))],
-                _ => const [LinearProgressIndicator()],
-              },
-            ),
-          ], AppSpacing.section),
+              ),
+              AppSection(
+                title: l10n.securityAuthentication,
+                children: [
+                  SwitchField(
+                    title: l10n.twoFactorTitle,
+                    description: l10n.twoFactorDescription,
+                    value: twoFactor.value ?? false,
+                    onChanged: canAct
+                        ? (on) async {
+                            final password = await showConfirmPasswordDialog(
+                              context,
+                              title: l10n.twoFactorTitle,
+                              message: l10n.twoFactorPasswordPrompt,
+                            );
+                            if (password == null || !context.mounted) return;
+                            await _run(context, () async {
+                              await SetTwoFactorEnabled(repository)(on, currentPassword: password);
+                              ref.invalidate(twoFactorEnabledProvider);
+                            });
+                          }
+                        : null,
+                  ),
+                  // On this device only, so it works offline.
+                  SwitchField(
+                    title: l10n.biometricTitle,
+                    description: l10n.biometricDescription,
+                    value: ref.watch(biometricLockProvider),
+                    onChanged: (on) => _run(
+                      context,
+                      () => ref
+                          .read(biometricLockProvider.notifier)
+                          .set(on, reason: on ? l10n.biometricEnableReason : l10n.biometricDisableReason),
+                    ),
+                  ),
+                ],
+              ),
+              AppSection(
+                title: l10n.accessLogs,
+                trailing: canAct
+                    ? AppTextButton(
+                        icon: Symbols.table_rows_rounded,
+                        label: l10n.commonSeeMore,
+                        onPressed: () => context.pushNamed('access-logs'),
+                      )
+                    : null,
+                children: switch (logs) {
+                  AsyncData(value: final entries) when entries.isEmpty => [SecurityListMessage(l10n.accessLogsEmpty)],
+                  AsyncData(value: final entries) => [for (final entry in entries) _AccessLogCard(entry)],
+                  AsyncError(:final error) => [SecurityListMessage(securityErrorMessage(context, error))],
+                  _ => const [LinearProgressIndicator()],
+                },
+              ),
+              AppSection(
+                title: l10n.activeSessions,
+                children: switch (sessions) {
+                  AsyncData(value: final list) when list.isEmpty => [SecurityListMessage(l10n.sessionsEmpty)],
+                  AsyncData(value: final list) => [
+                    for (final session in list)
+                      _SessionCard(
+                        session,
+                        onLogOut: canAct && !session.isCurrent
+                            ? () async {
+                                if (!await _confirmSessionLogOut(context, session) || !context.mounted) return;
+                                await _run(context, () async {
+                                  await LogOutSession(repository)(session);
+                                  ref.invalidate(activeSessionsProvider);
+                                }, done: l10n.sessionLoggedOut);
+                              }
+                            : null,
+                      ),
+                  ],
+                  AsyncError(:final error) => [SecurityListMessage(securityErrorMessage(context, error))],
+                  _ => const [LinearProgressIndicator()],
+                },
+              ),
+            ], AppSpacing.section),
+          ),
         ),
       ),
     );

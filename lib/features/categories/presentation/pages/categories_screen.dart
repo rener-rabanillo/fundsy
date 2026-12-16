@@ -15,11 +15,27 @@ import 'package:fundsy/features/categories/presentation/widgets/category_dialogs
 import 'package:fundsy/features/categories/presentation/widgets/category_icon.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
-/// Income and expense categories in two tabs. The app bar's add button opens
-/// the form for the selected tab's type.
+/// Income and expense categories in two tabs (side by side, without tabs,
+/// from 840 wide). The app bar's add button opens the form for the selected
+/// tab's type.
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ResponsiveLayoutBuilder(
+      breakpoint: Breakpoints.twoPane,
+      phone: (context) => const _TabbedCategories(),
+      tablet: (context) => const _SideBySideCategories(),
+    );
+  }
+}
+
+/// Narrow screens: one tab per type.
+class _TabbedCategories extends StatelessWidget {
+  const _TabbedCategories();
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +68,70 @@ class CategoriesScreen extends StatelessWidget {
               overlayColor: WidgetStatePropertyAll(context.accent.withValues(alpha: 0.08)),
             ),
           ),
-          body: TabBarView(children: [for (final type in CategoryType.values) _CategoryList(type: type)]),
+          body: ResponsiveCenter(
+            child: TabBarView(
+              children: [
+                for (final type in CategoryType.values) _CategoryList(type: type, padding: AppSpacing.pagePadding),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Wide screens (840 or more): every type in its own column, under its
+/// title. The add button lets the form preselect nothing: the type is picked
+/// there.
+class _SideBySideCategories extends StatelessWidget {
+  const _SideBySideCategories();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.l10n.categories),
+        actionsPadding: const EdgeInsets.only(right: 8.0),
+        actions: [
+          IconButton(
+            tooltip: context.l10n.newCategory,
+            icon: const Icon(Symbols.add_rounded),
+            onPressed: () => context.pushNamed('new-category'),
+          ),
+        ],
+      ),
+      body: ResponsiveCenter(
+        maxWidth: ContentWidth.wide,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (index, type) in CategoryType.values.indexed) ...[
+              if (index > 0) VerticalDivider(width: 1.0, thickness: 1.0, color: context.outline),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
+                      child: SectionTitle(type.l10nLabel(context)),
+                    ),
+                    Expanded(
+                      child: _CategoryList(
+                        type: type,
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.page,
+                          AppSpacing.sectionTitleGap,
+                          AppSpacing.page,
+                          AppSpacing.page,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -60,9 +139,10 @@ class CategoriesScreen extends StatelessWidget {
 }
 
 class _CategoryList extends ConsumerWidget {
-  const _CategoryList({required this.type});
+  const _CategoryList({required this.type, required this.padding});
 
   final CategoryType type;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -95,7 +175,7 @@ class _CategoryList extends ConsumerWidget {
                     )
                   : ListView.separated(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: AppSpacing.pagePadding,
+                      padding: padding,
                       itemCount: categories.length,
                       separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.listItem),
                       itemBuilder: (context, index) => _CategoryTile(category: categories[index]),

@@ -26,6 +26,7 @@ import 'package:fundsy/features/transactions/presentation/pages/transaction_form
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_feedback.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/l10n/enum_labels.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 /// `/scheduled-transactions/:id`, laid out like an invoice: a header with the
 /// reference number and status, the parties and dates, a table of line items
@@ -134,13 +135,15 @@ class _InvoiceViewState extends ConsumerState<_InvoiceView> {
       appBar: AppBar(
         title: Text(item is UpcomingInterest ? context.l10n.earnedInterest : context.l10n.scheduledTransaction),
       ),
-      body: ListView(
-        padding: AppSpacing.pagePadding,
-        children: [
-          _Invoice(item: item, category: category, accounts: accounts),
-          const SizedBox(height: AppSpacing.section),
-          SquareActionBar(actions: actions),
-        ],
+      body: ResponsiveCenter(
+        child: ListView(
+          padding: AppSpacing.pagePadding,
+          children: [
+            _Invoice(item: item, category: category, accounts: accounts),
+            const SizedBox(height: AppSpacing.section),
+            SquareActionBar(actions: actions),
+          ],
+        ),
       ),
     );
   }

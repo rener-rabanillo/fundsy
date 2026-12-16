@@ -6,6 +6,8 @@ import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/placeholder_view.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
+import 'package:fundsy/core/widgets/two_pane_layout.dart';
 import 'package:fundsy/features/budgets/presentation/providers/budget_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/goals/presentation/providers/goal_providers.dart';
@@ -15,7 +17,8 @@ import 'package:fundsy/features/plan/presentation/widgets/fund_sheet.dart';
 import 'package:fundsy/features/plan/presentation/widgets/plan_widgets.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
-/// The Plan tab body: the money bag and the Budgets / Goals tabs. The app
+/// The Plan tab body: the money bag and the Budgets / Goals tabs (on wide
+/// screens the money bag stays in the left column, the tabs on the right). The app
 /// bar (with the month stepper, see `PlanMonthStepper`) and bottom
 /// navigation come from `MainAppLayout`.
 class PlanScreen extends ConsumerWidget {
@@ -36,52 +39,77 @@ class PlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final month = ref.watch(planMonthProvider);
+    final moneyBag = MoneyBag(
+      amount: ref.watch(moneyBagProvider),
+      onFund: () => _fund(context, ref),
+      onRetry: () => ref.invalidate(moneyBagProvider),
+    );
 
-    return DefaultTabController(
+    // The Budgets / Goals tabs, with [tabBarPadding] around the tab bar and
+    // [listPadding] inside each list.
+    Widget tabs({required EdgeInsets tabBarPadding, required EdgeInsets listPadding}) => DefaultTabController(
       length: 2,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, AppSpacing.listItem),
-            child: MoneyBag(
-              amount: ref.watch(moneyBagProvider),
-              onFund: () => _fund(context, ref),
-              onRetry: () => ref.invalidate(moneyBagProvider),
+            padding: tabBarPadding,
+            child: TabBar(
+              tabs: [
+                Tab(text: context.l10n.budgets),
+                Tab(text: context.l10n.goals),
+              ],
+              indicatorColor: context.accent,
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelColor: context.accentForeground,
+              unselectedLabelColor: context.muted,
+              labelStyle: context.textButtonStyle,
+              unselectedLabelStyle: context.textStyles.bodyLarge,
+              dividerColor: context.outline,
+              overlayColor: WidgetStatePropertyAll(context.accent.withValues(alpha: 0.08)),
             ),
-          ),
-          TabBar(
-            tabs: [
-              Tab(text: context.l10n.budgets),
-              Tab(text: context.l10n.goals),
-            ],
-            indicatorColor: context.accent,
-            indicatorSize: TabBarIndicatorSize.tab,
-            labelColor: context.accentForeground,
-            unselectedLabelColor: context.muted,
-            labelStyle: context.textButtonStyle,
-            unselectedLabelStyle: context.textStyles.bodyLarge,
-            dividerColor: context.outline,
-            overlayColor: WidgetStatePropertyAll(context.accent.withValues(alpha: 0.08)),
           ),
           Expanded(
             child: TabBarView(
               children: [
-                _BudgetsTab(month: month),
-                const _GoalsTab(),
+                _BudgetsTab(month: month, padding: listPadding),
+                _GoalsTab(padding: listPadding),
               ],
             ),
           ),
         ],
       ),
     );
+
+    // Wide: the money bag stays on the left, the tabs fill the right column.
+    return TwoPaneLayout(
+      singleMaxWidth: ContentWidth.tab,
+      single: (context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, AppSpacing.listItem),
+            child: moneyBag,
+          ),
+          Expanded(
+            child: tabs(tabBarPadding: EdgeInsets.zero, listPadding: AppSpacing.tabListPadding),
+          ),
+        ],
+      ),
+      start: (context) => ListView(padding: AppSpacing.pagePadding, children: [moneyBag]),
+      end: (context) => tabs(
+        tabBarPadding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.page, AppSpacing.page, 0.0),
+        listPadding: AppSpacing.pagePadding,
+      ),
+    );
   }
 }
 
 class _BudgetsTab extends ConsumerWidget {
-  const _BudgetsTab({required this.month});
+  const _BudgetsTab({required this.month, required this.padding});
 
   final YearMonth month;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -106,7 +134,7 @@ class _BudgetsTab extends ConsumerWidget {
             ),
             data: (budgets) => ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: AppSpacing.tabListPadding,
+              padding: padding,
               children: [
                 addButton,
                 const SizedBox(height: AppSpacing.section),
@@ -138,7 +166,9 @@ class _BudgetsTab extends ConsumerWidget {
 }
 
 class _GoalsTab extends ConsumerWidget {
-  const _GoalsTab();
+  const _GoalsTab({required this.padding});
+
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -158,7 +188,7 @@ class _GoalsTab extends ConsumerWidget {
                 _TabError(message: context.l10n.goalsLoadFailed, onRetry: () => ref.invalidate(goalsProvider)),
             data: (goals) => ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: AppSpacing.tabListPadding,
+              padding: padding,
               children: [
                 addButton,
                 const SizedBox(height: AppSpacing.section),

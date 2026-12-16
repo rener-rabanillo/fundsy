@@ -14,6 +14,7 @@ import 'package:fundsy/features/auth/presentation/validators/auth_validators.dar
 import 'package:fundsy/features/auth/presentation/widgets/password_checklist.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
+import 'package:fundsy/core/widgets/responsive_layout.dart';
 
 enum _Step { email, code, password }
 
@@ -190,39 +191,42 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       },
       child: Scaffold(
         appBar: AppBar(),
-        body: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: AutofillGroup(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-                children: [
-                  Text(title, style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface)),
-                  const SizedBox(height: 8.0),
-                  Text(subtitle, style: context.textStyles.bodyLarge!.copyWith(color: context.muted)),
-                  const SizedBox(height: 32.0),
-                  ..._fields(),
-                  const SizedBox(height: 32.0),
-                  AppButton(
-                    label: switch (_step) {
-                      _Step.email => l10n.sendCode,
-                      _Step.code => l10n.verifyCodeAction,
-                      _Step.password => l10n.resetPasswordAction,
-                    },
-                    isLoading: _isSubmitting,
-                    onPressed: _submit,
-                  ),
-                  if (_step == _Step.code) ...[
+        body: ResponsiveCenter(
+          maxWidth: ContentWidth.auth,
+          child: SafeArea(
+            child: Form(
+              key: _formKey,
+              child: AutofillGroup(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
+                  children: [
+                    Text(title, style: context.textStyles.headlineSmall!.copyWith(color: context.colors.onSurface)),
                     const SizedBox(height: 8.0),
-                    Center(
-                      child: AppTextButton(
-                        icon: Symbols.refresh_rounded,
-                        label: _resendIn > 0 ? l10n.resendCodeIn(_resendIn) : l10n.resendCode,
-                        onPressed: _resendIn > 0 || _isResending || _isSubmitting ? null : _resend,
-                      ),
+                    Text(subtitle, style: context.textStyles.bodyLarge!.copyWith(color: context.muted)),
+                    const SizedBox(height: 32.0),
+                    ..._fields(),
+                    const SizedBox(height: 32.0),
+                    AppButton(
+                      label: switch (_step) {
+                        _Step.email => l10n.sendCode,
+                        _Step.code => l10n.verifyCodeAction,
+                        _Step.password => l10n.resetPasswordAction,
+                      },
+                      isLoading: _isSubmitting,
+                      onPressed: _submit,
                     ),
+                    if (_step == _Step.code) ...[
+                      const SizedBox(height: 8.0),
+                      Center(
+                        child: AppTextButton(
+                          icon: Symbols.refresh_rounded,
+                          label: _resendIn > 0 ? l10n.resendCodeIn(_resendIn) : l10n.resendCode,
+                          onPressed: _resendIn > 0 || _isResending || _isSubmitting ? null : _resend,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
