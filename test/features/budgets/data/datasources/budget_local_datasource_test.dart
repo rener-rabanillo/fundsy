@@ -55,6 +55,7 @@ void main() {
       to: BudgetLocation(categoryId: foodId, month: december),
       amount: php(60000),
     );
+    await store.plan.createBudget(categoryId: _billsId, month: december, amount: php(0));
 
     final budgets = {for (final budget in await store.budgets.getForMonth(december)) budget.categoryId: budget};
     final food = budgets[foodId]!;
@@ -98,6 +99,9 @@ void main() {
   });
 
   test('hidden categories are left out of the list but can be read one by one', () async {
+    for (final id in [foodId, _billsId, _giftsId]) {
+      await store.plan.createBudget(categoryId: id, month: december, amount: php(0));
+    }
     expect((await store.budgets.getForMonth(december)).map((budget) => budget.categoryName), ['Bills', 'Food']);
 
     await store.transactions.add(_tx(walletId, _giftsId, EntrySide.debit, 1000, DateTime(2026, 12, 20)));
@@ -106,5 +110,17 @@ void main() {
     final gifts = (await store.budgets.getOne(_giftsId, december))!;
     expect(gifts.amountSpent, php(1000));
     expect(await store.budgets.getOne(salaryId, december), isNull, reason: 'income categories have no budget');
+  });
+
+  test('lists only the budgets added by that month, which carry over to later months', () async {
+    final november = YearMonth(2026, 11);
+    expect(await store.budgets.getForMonth(december), isEmpty, reason: 'categories are not budgets by themselves');
+
+    await store.plan.createBudget(categoryId: foodId, month: november, amount: php(0));
+    await store.plan.createBudget(categoryId: _billsId, month: december, amount: php(0));
+
+    expect((await store.budgets.getForMonth(november)).map((budget) => budget.categoryId), [foodId]);
+    expect((await store.budgets.getForMonth(december)).map((budget) => budget.categoryId), [_billsId, foodId]);
+    expect((await store.budgets.getForMonth(YearMonth(2027, 3))), hasLength(2));
   });
 }

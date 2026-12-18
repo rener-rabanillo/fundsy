@@ -7,6 +7,7 @@ import 'package:fundsy/core/sync/outbox_queue.dart';
 import 'package:fundsy/core/sync/sync_remote_datasource.dart';
 import 'package:fundsy/core/sync/sync_service.dart';
 import 'package:fundsy/core/sync/sync_store.dart';
+import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 
@@ -373,5 +374,32 @@ void main() {
       expect(remote.asked, [99, 0]);
       expect(await sync.cursor(), 3);
     });
+  });
+
+  group('default categories created on a second phone', () {
+    test('lose a conflict to an edit the user made on another phone', () async {
+      final salaryDefault = DefaultCategory.salary;
+      await phone.categories.addMissing([salaryDefault.toCategory('Salary')]);
+      final operation = (await OutboxQueue(phone.appDatabase).claim()).single;
+      final payload = jsonDecode(operation.payload!) as Map<String, Object?>;
+      // Renamed on the other phone long ago (version 1), still older than now.
+      final record = {...payload, 'name': 'Wages', 'version': 1, 'updated_at': '2020-01-01T00:00:00.000Z'};
+
+      final report = await sync.resolveConflicts([
+        (operation, SyncResult(SyncOutcome.conflict, version: 1, record: record)),
+      ]);
+
+      expect(report.serverWon, 1);
+      expect((await phone.categories.getById(salaryDefault.id))?.name, 'Wages');
+      expect(await phone.count('sync_outbox'), 0);
+    });
+  });
+
+  test('hasPulled is false until the first pull, even an empty one', () async {
+    expect(await sync.hasPulled(), isFalse);
+    await sync.applyPull(const [], cursor: 0);
+    expect(await sync.hasPulled(), isTrue);
+    await sync.restartPull();
+    expect(await sync.hasPulled(), isFalse);
   });
 }

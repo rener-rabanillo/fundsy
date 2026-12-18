@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Color;
+import 'package:fundsy/features/categories/data/datasources/category_local_datasource.dart';
 import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
@@ -92,73 +94,26 @@ void main() {
     expect(await store.plan.getMoneyBag(), php(3000000));
   });
 
-  group('delete with a replacement', () {
-    const groceriesId = '01936f4e-0000-7000-8000-0000000000b1';
-    final december = YearMonth(2026, 12);
-    final november = YearMonth(2026, 11);
-    const groceries = Category(
-      id: groceriesId,
-      type: CategoryType.expense,
-      name: 'Groceries',
-      icon: 'ic_food',
-      color: color,
-      isHidden: false,
-    );
-    final spend = Transaction(
-      id: '01936f4e-0000-7000-8000-0000000000c6',
-      accountId: walletId,
-      categoryId: foodId,
-      occurredAt: DateTime(2026, 12, 3),
-      description: 'Lunch',
-      side: EntrySide.debit,
-      amount: php(25000),
+  test('transactions block the delete, so the category is hidden instead', () async {
+    await store.categories.add(food());
+    await store.categories.add(salary());
+    await store.accounts.add(wallet());
+    await store.transactions.add(_income(3000000));
+    await store.transactions.add(
+      Transaction(
+        id: '01936f4e-0000-7000-8000-0000000000c6',
+        accountId: walletId,
+        categoryId: foodId,
+        occurredAt: DateTime(2026, 12, 3),
+        description: 'Lunch',
+        side: EntrySide.debit,
+        amount: php(25000),
+      ),
     );
 
-    setUp(() async {
-      for (final category in [food(), salary(), groceries]) {
-        await store.categories.add(category);
-      }
-      await store.accounts.add(wallet());
-      await store.transactions.add(_income(3000000));
-      await store.transactions.add(spend);
-    });
-
-    Future<void> fund(String categoryId, YearMonth month, int amount) => store.plan.moveFunds(
-      from: const MoneyBagLocation(),
-      to: BudgetLocation(categoryId: categoryId, month: month),
-      amount: php(amount),
-    );
-
-    test('without one, transactions block the delete', () async {
-      expect(await store.categories.countTransactions(foodId), 1);
-      await expectLater(store.categories.delete(foodId), throwsA(isA<DependencyException>()));
-      expect(await store.categories.getById(foodId), isNotNull);
-    });
-
-    test('moves transactions and adds funding to the replacement month by month', () async {
-      await fund(foodId, december, 500000);
-      await fund(foodId, november, 100000);
-      await fund(groceriesId, december, 200000);
-      final bagBefore = await store.plan.getMoneyBag();
-
-      await store.categories.delete(foodId, replacementId: groceriesId);
-
-      expect(await store.categories.getById(foodId), isNull);
-      expect((await store.transactions.getById(spend.id))!.categoryId, groceriesId);
-      expect(await store.pendingOperation('transaction', spend.id), 'insert');
-      expect((await store.budgets.getOne(groceriesId, december))!.amountFunded, php(700000));
-      expect((await store.budgets.getOne(groceriesId, november))!.amountFunded, php(100000));
-      expect(await store.count('monthly_budget_allocations'), 2);
-      expect(await store.plan.getMoneyBag(), bagBefore, reason: 'funding moved, not released');
-    });
-
-    test('the replacement must be the same type', () async {
-      await expectLater(
-        store.categories.delete(foodId, replacementId: salaryId),
-        throwsA(isA<RuleViolationException>()),
-      );
-      expect((await store.transactions.getById(spend.id))!.categoryId, foodId, reason: 'rolled back');
-    });
+    expect(await store.categories.countTransactions(foodId), 1);
+    await expectLater(store.categories.delete(foodId), throwsA(isA<DependencyException>()));
+    expect(await store.categories.getById(foodId), isNotNull);
   });
 
   test('addMissing inserts only the new ids, each with an outbox row', () async {
@@ -175,5 +130,47 @@ void main() {
     expect((await store.categories.getById(salaryId))!.name, 'Salary');
     expect(await store.pendingOperation('category', salaryId), 'insert');
     expect(await store.count('categories'), 2);
+  });
+
+  test('addMissing stamps the new rows as never edited, so any real edit wins a sync conflict', () async {
+    await store.categories.addMissing([salary()]);
+
+    final row = (await store.rows('categories')).single;
+    expect(row['updated_at'], CategoryLocalDatasource.neverEdited);
+    expect(row['updated_at'], '1970-01-01T00:00:00.000Z');
+    final payload = (await store.rows('sync_outbox')).single['payload'] as String;
+    expect(payload, contains('"updated_at":"1970-01-01T00:00:00.000Z"'));
+  });
+
+  test('addMissing records the default list version on this device only', () async {
+    expect(await store.categories.defaultsVersion(), 0);
+
+    await store.categories.addMissing([], defaultsVersion: 2);
+
+    expect(await store.categories.defaultsVersion(), 2);
+    expect(await store.count('sync_outbox'), 0);
+  });
+
+  test('restyleUntouched gives never-edited rows the new icon and keeps them never edited', () async {
+    await store.categories.addMissing([salary()]);
+    await store.categories.add(food()); // edited by the user: a real timestamp
+    Category restyled(Category category) => Category(
+      id: category.id,
+      type: category.type,
+      name: 'Ignored',
+      icon: 'cat_salary',
+      color: const Color(0xFF2E9E5B),
+      isHidden: false,
+    );
+
+    await store.categories.restyleUntouched([restyled(salary()), restyled(food())]);
+
+    final salaryRow = (await store.rows('categories')).firstWhere((row) => row['icon'] == 'cat_salary');
+    expect(salaryRow['updated_at'], CategoryLocalDatasource.neverEdited);
+    expect(salaryRow['name'], 'Salary', reason: 'only the icon and color change');
+    expect(salaryRow['version'], 1);
+    expect((await store.categories.getById(foodId))!.icon, 'ic_food');
+    final payloads = [for (final row in await store.rows('sync_outbox')) row['payload'] as String];
+    expect(payloads.where((payload) => payload.contains('"icon":"cat_salary"')), isNotEmpty);
   });
 }

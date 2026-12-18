@@ -16,6 +16,12 @@ class _FakePlanRepository implements PlanRepository {
   @override
   Future<void> moveFunds({required FundLocation from, required FundLocation to, required Money amount}) async =>
       moves.add((from, to, amount));
+
+  @override
+  Future<void> createBudget({required String categoryId, required YearMonth month, required Money amount}) async {}
+
+  @override
+  Future<Money> removeBudget(String categoryId, YearMonth month) async => php(0);
 }
 
 void main() {

@@ -218,6 +218,23 @@ void main() {
     expect(repository.interpreted, isFalse);
   });
 
+  test('the two steps on their own: the text as read, then its details', () async {
+    final repository = _FakeReceiptRepository(text: '  $fullReceipt\n ', error: offline);
+    final text = await scanReceipt(repository).readText('receipt.jpg');
+    expect(text, fullReceipt);
+    final result = await scanReceipt(repository)
+        .interpret(text, accounts: [wallet()], categories: [groceries], languageCode: 'en', now: now);
+    expect(result.amount, php(66080));
+    expect(result.categoryId, groceries.id);
+  });
+
+  test('reading a photo without text fails at the first step', () async {
+    await expectLater(
+      scanReceipt(_FakeReceiptRepository(text: ' ')).readText('receipt.jpg'),
+      throwsA(isA<RuleViolationException>().having((error) => error.code, 'code', AppErrorCode.receiptNoText)),
+    );
+  });
+
   test('nothing usable from the device or the server fails as unreadable', () async {
     final repository = _FakeReceiptRepository(
       text: '0000 1111',

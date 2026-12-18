@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
 import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 import 'package:fundsy/core/domain/frequency.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
@@ -13,6 +14,7 @@ import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/app_text_field.dart';
 import 'package:fundsy/core/widgets/async_entity_scaffold.dart';
+import 'package:fundsy/features/accounts/domain/brand_interest.dart';
 import 'package:fundsy/features/accounts/domain/entities/entities.dart';
 import 'package:fundsy/features/accounts/presentation/providers/account_provider.dart';
 import 'package:fundsy/features/accounts/presentation/widgets/account_feedback.dart';
@@ -109,7 +111,6 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   // Shared.
   late final _name = TextEditingController(text: _existing?.name);
   late String? _icon = _existing?.icon;
-  late Color _color = _existing?.color ?? AppColors.primary;
   bool _showIconError = false;
   final _startingBalance = TextEditingController();
 
@@ -127,6 +128,10 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   /// Interest is posted to the protected Earned Interest category. Accounts
   /// saved before it existed keep the category they were given.
   String _interestCategoryId = DefaultCategory.earnedInterestId;
+
+  /// With a bank or e-wallet logo that has an interest preset, the preset is
+  /// used unless the user chooses to type their own details.
+  bool _useOwnInterest = false;
 
   // Credit.
   final _creditLimit = TextEditingController();
@@ -149,6 +154,21 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   int? _customSecondDay;
 
   bool get _isEditing => _existing != null;
+
+  /// The icon's own color; a legacy icon keeps the account's color.
+  Color get _color => AppIcons.colorOf(_icon ?? '', fallback: _existing?.color ?? AppColors.primary);
+
+  /// The chosen logo's interest preset, for cash and asset accounts.
+  BrandInterest? get _brandInterest =>
+      _type == AccountType.cash || _type == AccountType.asset ? BrandInterest.of(_icon) : null;
+
+  /// The preset the account will get, or null when the user types the details.
+  BrandInterest? get _activePreset => _useOwnInterest ? null : _brandInterest;
+
+  static DateTime _today() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
 
   @override
   void initState() {
@@ -181,6 +201,9 @@ class _AccountFormState extends ConsumerState<AccountForm> {
         _customSecondDay = loan.semiMonthlyDays?.second;
       case CashAccount() || null:
         break;
+    }
+    if (_existing case CashAccount(:final icon, :final earnedInterest)) {
+      _useOwnInterest = !(BrandInterest.of(icon)?.matches(earnedInterest) ?? true);
     }
     final reminderType = _reminderType(_existing?.type);
     final existing = _existing;
@@ -283,18 +306,66 @@ class _AccountFormState extends ConsumerState<AccountForm> {
   }
 
   Future<void> _pickIcon() async {
-    final icon = await showIconPicker(context, selected: _icon, color: _color);
-    if (icon != null) {
-      setState(() {
-        _icon = icon;
-        _showIconError = false;
-      });
-    }
+    final icon = await showIconPicker(context, group: AppIconGroup.account, selected: _icon);
+    if (icon == null) return;
+    setState(() {
+      // Another logo brings its own interest preset.
+      if (BrandInterest.of(icon) != BrandInterest.of(_icon)) _useOwnInterest = false;
+      _icon = icon;
+      _showIconError = false;
+      final brand = AppIcons.of(icon)?.name;
+      if (brand != null && _name.text.trim().isEmpty) _name.text = brand;
+    });
   }
 
-  Future<void> _pickColor() async {
-    final color = await showColorPickerDialog(context, _color);
-    if (color != null) setState(() => _color = color);
+  /// Unlocks the interest fields, filled in with the preset.
+  void _useOwnInterestDetails(Currency currency) {
+    setState(() {
+      _useOwnInterest = true;
+      if (_brandInterest case BrandEarnsInterest preset) {
+        _earnsInterest = true;
+        _interestRate.text = _fixedText(preset.annualRate);
+        _withholdingTax.text = BrandEarnsInterest.withholdingTax;
+        _requiredDailyBalance.text = _moneyText(Money.fromIntWithCurrency(preset.requiredDailyBalance, currency));
+        _dayCount = BrandEarnsInterest.dayCount;
+        _payoutCycle = preset.payoutCycle;
+        _interestStart ??= _today();
+      } else {
+        _earnsInterest = false;
+      }
+    });
+  }
+
+  /// A cash or asset account's interest details. Off pauses automatic
+  /// posting but keeps the details (the ones typed in, or else the saved
+  /// ones).
+  EarnedInterest? _interestToSave(Currency currency) {
+    final saved = switch (_existing) {
+      CashAccount(:final earnedInterest) => earnedInterest,
+      _ => null,
+    };
+    switch (_activePreset) {
+      case BrandEarnsInterest preset:
+        return preset.toEarnedInterest(
+          currency,
+          startDate: preset.matches(saved) ? saved!.startDate : _today(),
+          categoryId: _interestCategoryId,
+        );
+      case BrandNoInterest():
+        return saved?.copyWith(isEnabled: false);
+      case null:
+        if (!_earnsInterest) return _interestFromFields(currency, enabled: false) ?? saved?.copyWith(isEnabled: false);
+        return EarnedInterest(
+          annualInterestRate: _parseFixed(_interestRate.text)!,
+          withholdingTax: _parseFixed(_withholdingTax.text)!,
+          requiredDailyBalance:
+              _parseMoney(_requiredDailyBalance.text, currency) ?? Money.fromIntWithCurrency(0, currency),
+          dayCountConvention: _dayCount,
+          payoutCycle: _payoutCycle!,
+          startDate: _interestStart!,
+          categoryId: _interestCategoryId,
+        );
+    }
   }
 
   void _back() {
@@ -335,23 +406,7 @@ class _AccountFormState extends ConsumerState<AccountForm> {
         color: _color,
         balance: balance,
         isClosed: isClosed,
-        // Off pauses automatic posting but keeps the details (the ones typed
-        // in, or else the saved ones).
-        earnedInterest: _earnsInterest
-            ? EarnedInterest(
-                annualInterestRate: _parseFixed(_interestRate.text)!,
-                withholdingTax: _parseFixed(_withholdingTax.text)!,
-                requiredDailyBalance: _parseMoney(_requiredDailyBalance.text, currency) ?? zero,
-                dayCountConvention: _dayCount,
-                payoutCycle: _payoutCycle!,
-                startDate: _interestStart!,
-                categoryId: _interestCategoryId,
-              )
-            : (_interestFromFields(currency, enabled: false) ??
-                  switch (existing) {
-                    CashAccount(:final earnedInterest?) => earnedInterest.copyWith(isEnabled: false),
-                    _ => null,
-                  }),
+        earnedInterest: _interestToSave(currency),
       ),
       AccountType.credit => CreditAccount(
         id: id,
@@ -572,9 +627,6 @@ class _AccountFormState extends ConsumerState<AccountForm> {
           const SizedBox(height: 8.0),
           Text(context.l10n.chooseAnIcon, style: context.textStyles.bodySmall!.copyWith(color: context.colors.error)),
         ],
-        gap,
-        FieldLabel(context.l10n.commonColor),
-        ColorPickerField(color: _color, onPressed: _saving ? null : _pickColor),
         if (!_isEditing) ...[
           gap,
           _amountField(
@@ -653,19 +705,8 @@ class _AccountFormState extends ConsumerState<AccountForm> {
               }),
       ),
       gap,
-      SwitchField(
-        title: context.l10n.earnsInterest,
-        description:
-            switch (_existing) {
-              CashAccount(:final isDemandDeposit) => isDemandDeposit,
-              _ => false,
-            }
-            ? context.l10n.earnsInterestOnDescription
-            : context.l10n.earnsInterestOffDescription,
-        value: _earnsInterest,
-        onChanged: _saving ? null : (value) => setState(() => _earnsInterest = value),
-      ),
-      if (_earnsInterest) ...[
+      ..._interestSwitch(currency),
+      if (_activePreset == null && _earnsInterest) ...[
         gap,
         _percentField(_interestRate, context.l10n.interestRateLabel),
         gap,
@@ -707,6 +748,61 @@ class _AccountFormState extends ConsumerState<AccountForm> {
           hint: context.l10n.interestStartsOnHint,
           onChanged: (date) => setState(() => _interestStart = date),
           validator: (_) => _interestStart == null ? context.l10n.interestStartRequired : null,
+        ),
+      ],
+    ];
+  }
+
+  /// The Earns interest switch. With a logo's preset it's locked and says
+  /// what will be used, with a button to type other details instead.
+  List<Widget> _interestSwitch(Currency currency) {
+    final preset = _activePreset;
+    final brandInterest = _brandInterest;
+    final bank = AppIcons.of(_icon ?? '')?.name ?? '';
+    return [
+      SwitchField(
+        title: context.l10n.earnsInterest,
+        descriptionMaxLines: 5,
+        description: switch (preset) {
+          BrandEarnsInterest(:final annualRate, :final requiredDailyBalance, :final payoutCycle) =>
+            requiredDailyBalance == 0
+                ? context.l10n.brandInterestDescription(
+                    bank,
+                    _fixedText(annualRate),
+                    payoutCycle.l10nLabel(context).toLowerCase(),
+                  )
+                : context.l10n.brandInterestWithMinimum(
+                    bank,
+                    _fixedText(annualRate),
+                    payoutCycle.l10nLabel(context).toLowerCase(),
+                    Money.fromIntWithCurrency(requiredDailyBalance, currency).toString(),
+                  ),
+          BrandNoInterest() => context.l10n.brandNoInterest(bank),
+          null =>
+            switch (_existing) {
+                  CashAccount(:final isDemandDeposit) => isDemandDeposit,
+                  _ => false,
+                }
+                ? context.l10n.earnsInterestOnDescription
+                : context.l10n.earnsInterestOffDescription,
+        },
+        value: preset == null ? _earnsInterest : preset is BrandEarnsInterest,
+        onChanged: _saving || preset != null ? null : (value) => setState(() => _earnsInterest = value),
+      ),
+      if (brandInterest != null) ...[
+        const SizedBox(height: 8.0),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AppTextButton(
+            icon: preset == null ? Symbols.undo_rounded : Symbols.edit_rounded,
+            label: preset == null ? context.l10n.brandInterestUsePreset(bank) : context.l10n.brandInterestUseOwn,
+            highlighted: true,
+            onPressed: _saving
+                ? null
+                : preset == null
+                ? () => setState(() => _useOwnInterest = false)
+                : () => _useOwnInterestDetails(currency),
+          ),
         ),
       ],
     ];

@@ -2,9 +2,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 
-/// A category's `assets/icons/<icon>.svg`, painted on a rounded square of
-/// [color] (40px with a 10px radius by default, the card icon size). The glyph turns dark when [color] is light, so it stays readable.
+/// A record's icon on a rounded square (40px with a 10px radius by default,
+/// the card icon size), for categories, accounts and goals alike:
+/// - a drawn icon (`AppIcons`) shows as it is: it has its own colors;
+/// - a brand logo shows its PNG tile;
+/// - a legacy `ic_*` icon paints its white symbol on [color] (dark on light
+///   colors, so it stays readable).
 class CategoryIcon extends StatelessWidget {
   const CategoryIcon({super.key, required this.icon, required this.color, this.size = 40.0});
 
@@ -12,7 +17,7 @@ class CategoryIcon extends StatelessWidget {
   final Color color;
   final double size;
 
-  static String assetPath(String icon) => 'assets/icons/$icon.svg';
+  static String assetPath(String icon) => AppIcons.assetPath(icon);
 
   /// The glyph color that reads well on [background].
   static Color foregroundOn(Color background) =>
@@ -25,31 +30,49 @@ class CategoryIcon extends StatelessWidget {
       child: Icon(Symbols.category_rounded, size: size * 0.5, color: foregroundOn(color)),
     );
 
+    final entry = AppIcons.of(icon);
+    final Widget picture = switch (entry) {
+      AppIcon(isBrand: true) => Image.asset(
+        entry.assetPath,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (context, error, stackTrace) => fallback(context),
+      ),
+      AppIcon() => SvgPicture.asset(
+        entry.assetPath,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        placeholderBuilder: (context) => ColoredBox(color: entry.color),
+        errorBuilder: (context, error, stackTrace) => fallback(context),
+      ),
+      null => SvgPicture.asset(
+        assetPath(icon),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        colorMapper: _LegacyIconColors(color),
+        placeholderBuilder: (context) => ColoredBox(color: color),
+        errorBuilder: (context, error, stackTrace) => fallback(context),
+      ),
+    };
+
     return ClipRRect(
       // 10px at the standard 40px card icon size, scaled for other sizes.
       borderRadius: BorderRadius.circular(size / 4),
-      child: SizedBox.square(
-        dimension: size,
-        child: SvgPicture.asset(
-          assetPath(icon),
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          colorMapper: _CategoryIconColors(color),
-          placeholderBuilder: (context) => ColoredBox(color: color),
-          errorBuilder: (context, error, stackTrace) => fallback(context),
-        ),
-      ),
+      child: SizedBox.square(dimension: size, child: picture),
     );
   }
 }
 
-/// Every icon is a black 48×48 `rect` background under a light glyph. This
-/// swaps the background for the category color and, on light backgrounds,
-/// the glyph for a dark one.
+/// Every legacy icon is a black 48×48 `rect` background under a light glyph.
+/// This swaps the background for the record's color and, on light
+/// backgrounds, the glyph for a dark one.
 @immutable
-class _CategoryIconColors extends ColorMapper {
-  const _CategoryIconColors(this.background);
+class _LegacyIconColors extends ColorMapper {
+  const _LegacyIconColors(this.background);
 
   final Color background;
 
@@ -63,7 +86,7 @@ class _CategoryIconColors extends ColorMapper {
   // flutter_svg caches parsed pictures by mapper, so equal colors must compare
   // equal to hit the cache.
   @override
-  bool operator ==(Object other) => other is _CategoryIconColors && other.background == background;
+  bool operator ==(Object other) => other is _LegacyIconColors && other.background == background;
 
   @override
   int get hashCode => background.hashCode;

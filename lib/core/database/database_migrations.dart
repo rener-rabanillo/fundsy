@@ -9,7 +9,7 @@ import 'database_schema.dart';
 /// SQL must run on Android 8's SQLite 3.18: no `DROP COLUMN`/`RENAME COLUMN`,
 /// so a changed CHECK constraint means rebuilding the table.
 abstract final class DatabaseMigrations {
-  static const int latestVersion = 5;
+  static const int latestVersion = 6;
 
   static Future<void> upgrade(Database db, int oldVersion, int newVersion) async {
     for (var version = oldVersion + 1; version <= newVersion; version++) {
@@ -22,6 +22,7 @@ abstract final class DatabaseMigrations {
     3: _toVersion3,
     4: _toVersion4,
     5: _toVersion5,
+    6: _toVersion6,
   };
 
   /// Version 2: the `profile` table (moved out of SharedPreferences) and the
@@ -55,6 +56,23 @@ abstract final class DatabaseMigrations {
   static Future<void> _toVersion5(Transaction txn) async {
     await txn.execute('DROP VIEW IF EXISTS all_accounts;');
     await txn.execute('DROP VIEW IF EXISTS category_monthly_spending;');
+    for (final view in DatabaseSchema.views) {
+      await txn.execute(view);
+    }
+  }
+
+  /// Version 6: a budget can be removed from a month on, keeping earlier
+  /// months. `monthly_budget_allocations` gets `ends_budget` and
+  /// `amount_released` (added last, as on fresh installs), and `money_bag`
+  /// adds released amounts back.
+  static Future<void> _toVersion6(Transaction txn) async {
+    await txn.execute(
+      'ALTER TABLE monthly_budget_allocations ADD COLUMN ${DatabaseSchema.budgetAllocationsEndsBudgetColumn};',
+    );
+    await txn.execute(
+      'ALTER TABLE monthly_budget_allocations ADD COLUMN ${DatabaseSchema.budgetAllocationsAmountReleasedColumn};',
+    );
+    await txn.execute('DROP VIEW IF EXISTS money_bag;');
     for (final view in DatabaseSchema.views) {
       await txn.execute(view);
     }

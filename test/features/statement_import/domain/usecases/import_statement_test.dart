@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
+import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/features/statement_import/data/datasources/statement_file_reader.dart';
 import 'package:fundsy/features/statement_import/domain/entities/statement_preview.dart';
 import 'package:fundsy/features/statement_import/domain/services/statement_fingerprint.dart';
@@ -26,7 +27,9 @@ void main() {
     accounts = FakeAccountRepository()..accounts[walletId] = wallet();
     categories = FakeCategoryRepository()
       ..categories[foodId] = food()
-      ..categories[salaryId] = salary();
+      ..categories[salaryId] = salary()
+      ..categories[DefaultCategory.miscellaneousId] = DefaultCategory.miscellaneous.toCategory('Miscellaneous')
+      ..categories[DefaultCategory.otherIncomeId] = DefaultCategory.otherIncome.toCategory('Other Income');
     transactions = FakeTransactionRepository();
     importStatement = ImportStatement(transactions, categories, TransactionValidator(accounts, categories));
     previewStatement = PreviewStatement(const StatementFileReader(), categories, transactions, currency);
@@ -68,15 +71,15 @@ void main() {
         '2026-12-01 09:30,Lunch,250.00,,\n'
         '2026-12-02 08:00,Pay,,1000,Salary\n';
 
-    test('saves every record with its own category or the default for its side', () async {
+    test('saves every record with its own category, or Miscellaneous / Other Income without one', () async {
       final statement = await preview(csv);
 
-      final count = await importStatement(walletId, statement, expenseCategoryId: foodId);
+      final count = await importStatement(walletId, statement);
 
       expect(count, 2);
       final [lunch, pay] = transactions.transactions;
       expect(lunch.accountId, walletId);
-      expect(lunch.categoryId, foodId);
+      expect(lunch.categoryId, DefaultCategory.miscellaneousId);
       expect(lunch.side, EntrySide.debit);
       expect(lunch.amount, php(25000));
       expect(lunch.occurredAt, DateTime(2026, 12, 1, 9, 30));
@@ -90,7 +93,7 @@ void main() {
     });
 
     test('rows already imported are skipped and only the new ones are saved', () async {
-      await importStatement(walletId, await preview(csv), expenseCategoryId: foodId);
+      await importStatement(walletId, await preview(csv));
 
       final again = await preview('${csv}2026-12-03 10:00,Coffee,50,,\n');
 
@@ -101,26 +104,26 @@ void main() {
       expect(again.nothingNew, isFalse);
       expect(again.needingDefault(EntrySide.credit), 0);
 
-      expect(await importStatement(walletId, again, expenseCategoryId: foodId), 1);
+      expect(await importStatement(walletId, again), 1);
       expect(transactions.transactions.map((t) => t.description), ['Lunch', 'Pay', 'Coffee']);
     });
 
     test('a statement whose rows are all imported has nothing new', () async {
-      await importStatement(walletId, await preview(csv), expenseCategoryId: foodId);
+      await importStatement(walletId, await preview(csv));
 
       final again = await preview(csv);
 
       expect(again.nothingNew, isTrue);
       expect(again.allPassed, isFalse);
       await expectLater(
-        importStatement(walletId, again, expenseCategoryId: foodId),
+        importStatement(walletId, again),
         throwsA(isA<RuleViolationException>().having((e) => e.code, 'code', AppErrorCode.statementNotReady)),
       );
       expect(transactions.transactions, hasLength(2));
     });
 
     test('a failing row that was already imported is skipped, not failed', () async {
-      await importStatement(walletId, await preview(csv), expenseCategoryId: foodId);
+      await importStatement(walletId, await preview(csv));
 
       // The category isn't part of the fingerprint: an unknown name now fails
       // the check, but the row is already in the account, so it's skipped.
@@ -141,11 +144,11 @@ void main() {
 
       expect(statement.allPassed, isTrue);
       expect(statement.records[0].fingerprint, isNot(statement.records[1].fingerprint));
-      expect(await importStatement(walletId, statement, expenseCategoryId: foodId), 2);
+      expect(await importStatement(walletId, statement), 2);
     });
 
     test('the same row in another account is not a duplicate', () async {
-      await importStatement(walletId, await preview(csv), expenseCategoryId: foodId);
+      await importStatement(walletId, await preview(csv));
 
       final other = await previewStatement(
         Uint8List.fromList(utf8.encode(csv)),
@@ -161,17 +164,24 @@ void main() {
       final statement = await preview('Date and time,Description,Debit,Credit\n2026-12-01,,10,\n');
 
       await expectLater(
-        importStatement(walletId, statement, expenseCategoryId: foodId),
+        importStatement(walletId, statement),
         throwsA(isA<RuleViolationException>().having((e) => e.code, 'code', AppErrorCode.statementNotReady)),
       );
       expect(transactions.transactions, isEmpty);
     });
 
-    test('needs a default category of the right type when a record has none', () async {
+    test('money in without a category goes to Other Income', () async {
+      final statement = await preview('Date and time,Description,Debit,Credit\n2026-12-02 08:00,Refund,,120\n');
+
+      expect(await importStatement(walletId, statement), 1);
+      expect(transactions.transactions.single.categoryId, DefaultCategory.otherIncomeId);
+    });
+
+    test('fails and saves nothing when Miscellaneous is missing', () async {
+      categories.categories.remove(DefaultCategory.miscellaneousId);
       final statement = await preview(csv);
 
-      await expectLater(importStatement(walletId, statement), throwsArgumentError);
-      await expectLater(importStatement(walletId, statement, expenseCategoryId: salaryId), throwsArgumentError);
+      await expectLater(importStatement(walletId, statement), throwsStateError);
       expect(transactions.transactions, isEmpty);
     });
 
@@ -179,10 +189,7 @@ void main() {
       accounts.accounts[walletId] = wallet(isClosed: true);
       final statement = await preview(csv);
 
-      await expectLater(
-        importStatement(walletId, statement, expenseCategoryId: foodId),
-        throwsA(isA<RuleViolationException>()),
-      );
+      await expectLater(importStatement(walletId, statement), throwsA(isA<RuleViolationException>()));
       expect(transactions.transactions, isEmpty);
     });
   });

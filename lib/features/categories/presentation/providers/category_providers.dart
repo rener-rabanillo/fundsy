@@ -1,7 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:fundsy/core/providers/core_providers.dart';
+import 'package:fundsy/core/sync/sync_store.dart';
 import 'package:fundsy/features/categories/data/datasources/category_local_datasource.dart';
 import 'package:fundsy/features/categories/data/repositories/category_repository_impl.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
@@ -37,11 +37,18 @@ final categoriesProvider = FutureProvider<List<Category>>((ref) async {
 });
 
 /// Creates the default categories for a first-time user, named in the app's
-/// language, and makes sure Earned Interest exists. Started at launch
-/// (`app.dart`); runs once per app session.
-final defaultCategoriesProvider = FutureProvider<void>((ref) async {
+/// language, and makes sure the required ones (Earned Interest, Other Income,
+/// Miscellaneous) exist. Started at launch (`app.dart`); runs once per app
+/// session. True while the full set waits for this device's first download
+/// (`SeedDefaultCategories`): the automation controller runs it again after
+/// the next sync.
+final defaultCategoriesProvider = FutureProvider<bool>((ref) async {
   final l10n = lookupAppLocalizations(Locale(ref.read(preferencesProvider).language.code));
-  await SeedDefaultCategories(ref.watch(categoryRepositoryProvider))((category) => category.l10nName(l10n));
+  final hasDownloaded = await SyncStore(ref.watch(appDatabaseProvider)).hasPulled();
+  return SeedDefaultCategories(ref.watch(categoryRepositoryProvider))(
+    (category) => category.l10nName(l10n),
+    hasDownloaded: hasDownloaded,
+  );
 });
 
 /// One category by id, or null when it doesn't exist.
@@ -61,18 +68,3 @@ final countCategoryTransactionsProvider = Provider<CountCategoryTransactions>(
 );
 
 final deleteCategoryProvider = Provider<DeleteCategory>((ref) => DeleteCategory(ref.watch(categoryRepositoryProvider)));
-
-/// The icon keys a category can use: the `assets/icons/*.svg` file names
-/// without the extension (e.g. `ic_food`), read from the asset manifest so new
-/// icons show up without code changes.
-final categoryIconsProvider = FutureProvider<List<String>>((ref) async {
-  const folder = 'assets/icons/';
-  const extension = '.svg';
-  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  return manifest
-      .listAssets()
-      .where((path) => path.startsWith(folder) && path.endsWith(extension))
-      .map((path) => path.substring(folder.length, path.length - extension.length))
-      .toList(growable: false)
-    ..sort();
-});

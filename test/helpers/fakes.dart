@@ -56,11 +56,38 @@ class FakeCategoryRepository implements CategoryRepository {
     categories[category.id] = category;
   }
 
+  /// The default list version this "device" has seeded.
+  int seededDefaultsVersion = 0;
+
+  /// The ids of categories the user has edited (never restyled).
+  final Set<String> edited = {};
+
   @override
-  Future<void> addMissing(List<Category> seeds) async {
+  Future<void> addMissing(List<Category> seeds, {int? defaultsVersion}) async {
     calls.add('addMissing');
     for (final category in seeds) {
       categories.putIfAbsent(category.id, () => category);
+    }
+    if (defaultsVersion != null) seededDefaultsVersion = defaultsVersion;
+  }
+
+  @override
+  Future<int> defaultsVersion() async => seededDefaultsVersion;
+
+  @override
+  Future<void> restyleUntouched(List<Category> restyled) async {
+    calls.add('restyleUntouched');
+    for (final category in restyled) {
+      final stored = categories[category.id];
+      if (stored == null || edited.contains(category.id)) continue;
+      categories[category.id] = Category(
+        id: stored.id,
+        type: stored.type,
+        name: stored.name,
+        icon: category.icon,
+        color: category.color,
+        isHidden: stored.isHidden,
+      );
     }
   }
 
@@ -79,13 +106,9 @@ class FakeCategoryRepository implements CategoryRepository {
   @override
   Future<int> countTransactions(String id) async => transactionCount;
 
-  /// The last `replacementId` passed to [delete].
-  String? lastReplacementId;
-
   @override
-  Future<void> delete(String id, {String? replacementId}) async {
+  Future<void> delete(String id) async {
     calls.add('delete');
-    lastReplacementId = replacementId;
   }
 }
 

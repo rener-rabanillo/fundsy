@@ -317,6 +317,66 @@ abstract class AppLocalizations {
   /// **'Deleting your account…'**
   String get deleteAccountInProgress;
 
+  /// No description provided for @resetData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset data'**
+  String get resetData;
+
+  /// No description provided for @resetDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all your data?'**
+  String get resetDataTitle;
+
+  /// No description provided for @resetDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This erases every account, transaction, budget, goal, scheduled transaction, reminder and category, on this phone and on every other phone where you use Fundsy. You start again with the default categories. You stay logged in, and your name and preferences stay.'**
+  String get resetDataBody;
+
+  /// No description provided for @resetDataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone.'**
+  String get resetDataWarning;
+
+  /// No description provided for @resetDataConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get resetDataConfirmWord;
+
+  /// No description provided for @resetDataTypeToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String resetDataTypeToConfirm(String word);
+
+  /// No description provided for @resetDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetDataConfirm;
+
+  /// No description provided for @resetDataInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Resetting your data…'**
+  String get resetDataInProgress;
+
+  /// No description provided for @resetDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was reset.'**
+  String get resetDataDone;
+
+  /// No description provided for @resetDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reset your data. Please try again.'**
+  String get resetDataFailed;
+
   /// No description provided for @logOutUploading.
   ///
   /// In en, this message translates to:
@@ -982,12 +1042,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A category’s type can’t be changed.'**
   String get errorCategoryTypeLocked;
-
-  /// No description provided for @errorReplacementTypeMismatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a category of the same type.'**
-  String get errorReplacementTypeMismatch;
 
   /// No description provided for @errorCategoryInTransactions.
   ///
@@ -1816,12 +1870,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Icon'**
   String get commonIcon;
-
-  /// No description provided for @commonColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Color'**
-  String get commonColor;
 
   /// No description provided for @commonCustom.
   ///
@@ -3979,7 +4027,7 @@ abstract class AppLocalizations {
   /// No description provided for @noBudgetsYetBody.
   ///
   /// In en, this message translates to:
-  /// **'Each expense category gets a budget. Tap “Add category” to create one.'**
+  /// **'Tap “Add budget” to set aside money for an expense category. A budget carries over to the months after.'**
   String get noBudgetsYetBody;
 
   /// No description provided for @addGoal.
@@ -4168,52 +4216,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
   String transactionCount(int count);
 
-  /// No description provided for @cannotDeleteNeedsReplacement.
-  ///
-  /// In en, this message translates to:
-  /// **'“{name}” has {transactions}. Add another {type} category first so they can be moved there.'**
-  String cannotDeleteNeedsReplacement(
-    String name,
-    String transactions,
-    String type,
-  );
-
-  /// No description provided for @moveDataBeforeDeleting.
-  ///
-  /// In en, this message translates to:
-  /// **'Move data before deleting'**
-  String get moveDataBeforeDeleting;
-
-  /// No description provided for @moveDataBody.
-  ///
-  /// In en, this message translates to:
-  /// **'“{name}” has {transactions}. Choose a category to move them to.'**
-  String moveDataBody(String name, String transactions);
-
-  /// No description provided for @moveDataBodyExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'“{name}” has {transactions}. Choose a category to move them and its budget funds to.'**
-  String moveDataBodyExpense(String name, String transactions);
-
-  /// No description provided for @chooseCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a category.'**
-  String get chooseCategory;
-
-  /// No description provided for @moveToEllipsis.
-  ///
-  /// In en, this message translates to:
-  /// **'Move to…'**
-  String get moveToEllipsis;
-
-  /// No description provided for @moveAndDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Move & delete'**
-  String get moveAndDelete;
-
   /// No description provided for @newCategory.
   ///
   /// In en, this message translates to:
@@ -4274,12 +4276,6 @@ abstract class AppLocalizations {
   /// **'Can’t delete category'**
   String get cannotDeleteCategory;
 
-  /// No description provided for @pickAColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a color'**
-  String get pickAColor;
-
   /// No description provided for @select.
   ///
   /// In en, this message translates to:
@@ -4291,12 +4287,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose icon'**
   String get chooseIcon;
-
-  /// No description provided for @iconsLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t load the icons.'**
-  String get iconsLoadFailed;
 
   /// No description provided for @voiceUnavailable.
   ///
@@ -4556,6 +4546,24 @@ abstract class AppLocalizations {
   /// **'Reading your receipt…'**
   String get readingReceipt;
 
+  /// No description provided for @receiptTextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text found on the receipt'**
+  String get receiptTextTitle;
+
+  /// No description provided for @receiptTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what Fundsy read from your photo. Tap Confirm to fill in the transaction with it.'**
+  String get receiptTextHint;
+
+  /// No description provided for @receiptTextConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get receiptTextConfirm;
+
   /// No description provided for @receiptScanned.
   ///
   /// In en, this message translates to:
@@ -4742,65 +4750,17 @@ abstract class AppLocalizations {
   /// **'Found: {columns}'**
   String statementHeadingsFound(String columns);
 
-  /// No description provided for @statementDefaultCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'Default categories'**
-  String get statementDefaultCategories;
-
-  /// No description provided for @statementDefaultExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Money out (debit)'**
-  String get statementDefaultExpense;
-
-  /// No description provided for @statementDefaultIncome.
-  ///
-  /// In en, this message translates to:
-  /// **'Money in (credit)'**
-  String get statementDefaultIncome;
-
-  /// No description provided for @statementPickExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick an expense category'**
-  String get statementPickExpense;
-
-  /// No description provided for @statementPickIncome.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick an income category'**
-  String get statementPickIncome;
-
-  /// No description provided for @statementDefaultUsage.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Used for 1 transaction without a category} other{Used for {count} transactions without a category}}'**
-  String statementDefaultUsage(int count);
-
   /// No description provided for @statementRecords.
   ///
   /// In en, this message translates to:
   /// **'Transactions'**
   String get statementRecords;
 
-  /// No description provided for @statementUsesDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Default category'**
-  String get statementUsesDefault;
-
   /// No description provided for @statementFixHint.
   ///
   /// In en, this message translates to:
   /// **'Fix the rows that failed in your file, then choose it again.'**
   String get statementFixHint;
-
-  /// No description provided for @statementPickDefaultsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick the default categories to continue.'**
-  String get statementPickDefaultsHint;
 
   /// No description provided for @statementConfirm.
   ///
@@ -4928,18 +4888,6 @@ abstract class AppLocalizations {
   /// **'Fix the rows that failed before importing.'**
   String get errorStatementNotReady;
 
-  /// No description provided for @statementNoExpenseCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no expense categories yet. Add one to continue.'**
-  String get statementNoExpenseCategories;
-
-  /// No description provided for @statementNoIncomeCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no income categories yet. Add one to continue.'**
-  String get statementNoIncomeCategories;
-
   /// No description provided for @statementPasswordTitle.
   ///
   /// In en, this message translates to:
@@ -5018,6 +4966,12 @@ abstract class AppLocalizations {
   /// **'Freelance Work'**
   String get defaultCategoryFreelanceWork;
 
+  /// No description provided for @defaultCategoryOtherIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Income'**
+  String get defaultCategoryOtherIncome;
+
   /// No description provided for @defaultCategoryBills.
   ///
   /// In en, this message translates to:
@@ -5060,16 +5014,22 @@ abstract class AppLocalizations {
   /// **'Transportation'**
   String get defaultCategoryTransportation;
 
+  /// No description provided for @defaultCategoryMiscellaneous.
+  ///
+  /// In en, this message translates to:
+  /// **'Miscellaneous'**
+  String get defaultCategoryMiscellaneous;
+
   /// No description provided for @errorCategoryProtectedDelete.
   ///
   /// In en, this message translates to:
-  /// **'Earned Interest can’t be deleted: every account’s interest is posted there.'**
+  /// **'Fundsy needs this category for earned interest or imported statements, so it can’t be deleted.'**
   String get errorCategoryProtectedDelete;
 
   /// No description provided for @errorCategoryProtectedRename.
   ///
   /// In en, this message translates to:
-  /// **'Earned Interest can’t be renamed. You can still change its icon and color.'**
+  /// **'Fundsy needs this category, so it can’t be renamed. You can still change its icon and color.'**
   String get errorCategoryProtectedRename;
 
   /// No description provided for @categoryNameLocked.
@@ -6253,6 +6213,359 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This reset has expired. Request a new code and try again.'**
   String get errorResetExpired;
+
+  /// No description provided for @iconPickerCustomIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Icons'**
+  String get iconPickerCustomIcons;
+
+  /// No description provided for @iconPickerBanksAndWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks and e-wallets'**
+  String get iconPickerBanksAndWallets;
+
+  /// No description provided for @brandInterestDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll use {bank}’s usual savings interest: {rate}% a year, paid {cycle}.'**
+  String brandInterestDescription(String bank, String rate, String cycle);
+
+  /// No description provided for @brandInterestWithMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll use {bank}’s usual savings interest: {rate}% a year, paid {cycle}, on balances of {amount} or more.'**
+  String brandInterestWithMinimum(
+    String bank,
+    String rate,
+    String cycle,
+    String amount,
+  );
+
+  /// No description provided for @brandNoInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'{bank} wallets don’t earn interest, so none is recorded.'**
+  String brandNoInterest(String bank);
+
+  /// No description provided for @brandInterestUseOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my own interest details'**
+  String get brandInterestUseOwn;
+
+  /// No description provided for @brandInterestUsePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {bank}’s usual interest'**
+  String brandInterestUsePreset(String bank);
+
+  /// No description provided for @defaultCategoryBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus & 13th Month'**
+  String get defaultCategoryBonus;
+
+  /// No description provided for @defaultCategoryBusinessIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Income'**
+  String get defaultCategoryBusinessIncome;
+
+  /// No description provided for @defaultCategoryInvestmentReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Returns'**
+  String get defaultCategoryInvestmentReturns;
+
+  /// No description provided for @defaultCategoryRentalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Income'**
+  String get defaultCategoryRentalIncome;
+
+  /// No description provided for @defaultCategoryAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance'**
+  String get defaultCategoryAllowance;
+
+  /// No description provided for @defaultCategoryRemittancesReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Remittances Received'**
+  String get defaultCategoryRemittancesReceived;
+
+  /// No description provided for @defaultCategoryPension.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get defaultCategoryPension;
+
+  /// No description provided for @defaultCategoryGiftsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts Received'**
+  String get defaultCategoryGiftsReceived;
+
+  /// No description provided for @defaultCategoryRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds & Reimbursements'**
+  String get defaultCategoryRefunds;
+
+  /// No description provided for @defaultCategoryFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get defaultCategoryFuel;
+
+  /// No description provided for @defaultCategoryRentHousing.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent & Housing'**
+  String get defaultCategoryRentHousing;
+
+  /// No description provided for @defaultCategoryElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get defaultCategoryElectricity;
+
+  /// No description provided for @defaultCategoryWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get defaultCategoryWater;
+
+  /// No description provided for @defaultCategoryInternetPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet & Phone'**
+  String get defaultCategoryInternetPhone;
+
+  /// No description provided for @defaultCategoryMobileLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Load'**
+  String get defaultCategoryMobileLoad;
+
+  /// No description provided for @defaultCategoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & Medical'**
+  String get defaultCategoryHealth;
+
+  /// No description provided for @defaultCategoryInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get defaultCategoryInsurance;
+
+  /// No description provided for @defaultCategoryKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids & Childcare'**
+  String get defaultCategoryKids;
+
+  /// No description provided for @defaultCategoryFamilySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Support'**
+  String get defaultCategoryFamilySupport;
+
+  /// No description provided for @defaultCategoryPersonalCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Care'**
+  String get defaultCategoryPersonalCare;
+
+  /// No description provided for @defaultCategorySubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get defaultCategorySubscriptions;
+
+  /// No description provided for @defaultCategoryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get defaultCategoryShopping;
+
+  /// No description provided for @defaultCategoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get defaultCategoryTravel;
+
+  /// No description provided for @defaultCategoryGiftsDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts & Donations'**
+  String get defaultCategoryGiftsDonations;
+
+  /// No description provided for @defaultCategoryPets.
+  ///
+  /// In en, this message translates to:
+  /// **'Pets'**
+  String get defaultCategoryPets;
+
+  /// No description provided for @defaultCategoryHomeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Maintenance'**
+  String get defaultCategoryHomeMaintenance;
+
+  /// No description provided for @defaultCategoryGovernmentContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Government Contributions'**
+  String get defaultCategoryGovernmentContributions;
+
+  /// No description provided for @defaultCategoryTaxesFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes & Fees'**
+  String get defaultCategoryTaxesFees;
+
+  /// No description provided for @defaultCategoryCreditCardPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Card Payments'**
+  String get defaultCategoryCreditCardPayments;
+
+  /// No description provided for @defaultCategoryLoanPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan Payments'**
+  String get defaultCategoryLoanPayments;
+
+  /// No description provided for @defaultCategorySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings & Investments'**
+  String get defaultCategorySavings;
+
+  /// No description provided for @cannotDeleteHasTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” has {transactions}, so it can’t be deleted.'**
+  String cannotDeleteHasTransactions(String name, String transactions);
+
+  /// No description provided for @cannotDeleteHideInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'You can hide it instead: its transactions are kept, and it’s left out of your lists. Bring it back anytime from the Categories page.'**
+  String get cannotDeleteHideInstead;
+
+  /// No description provided for @addBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get addBudget;
+
+  /// No description provided for @newBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get newBudget;
+
+  /// No description provided for @budgetStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget starts in {month} and carries over to the months after.'**
+  String budgetStartsIn(String month);
+
+  /// No description provided for @budgetCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense category'**
+  String get budgetCategoryLabel;
+
+  /// No description provided for @budgetChooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get budgetChooseCategory;
+
+  /// No description provided for @budgetCategoryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an expense category.'**
+  String get budgetCategoryRequired;
+
+  /// No description provided for @budgetNoCategoriesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense category already has a budget.'**
+  String get budgetNoCategoriesLeft;
+
+  /// No description provided for @allocateFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate funds'**
+  String get allocateFunds;
+
+  /// No description provided for @leftInMoneyBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Left in Money bag'**
+  String get leftInMoneyBag;
+
+  /// No description provided for @errorBudgetExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget.'**
+  String get errorBudgetExists;
+
+  /// No description provided for @removeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove budget'**
+  String get removeBudget;
+
+  /// No description provided for @removeBudgetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeBudgetShort;
+
+  /// No description provided for @removeBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove budget?'**
+  String get removeBudgetTitle;
+
+  /// No description provided for @removeBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The “{name}” budget leaves your budgets from {month} on. Its funds for {month} and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.'**
+  String removeBudgetBody(String name, String month);
+
+  /// No description provided for @budgetRemovedPlainSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget removed.'**
+  String get budgetRemovedPlainSnack;
+
+  /// No description provided for @budgetRemovedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget removed. {amount} went back to the Money bag.'**
+  String budgetRemovedSnack(String amount);
+
+  /// No description provided for @errorBudgetHasTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This budget has 1 transaction in {month}, so it can’t be removed.} other{This budget has {count} transactions in {month}, so it can’t be removed.}}'**
+  String errorBudgetHasTransactions(int count, String month);
+
+  /// No description provided for @cannotRemoveBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t remove budget'**
+  String get cannotRemoveBudget;
 }
 
 class _AppLocalizationsDelegate

@@ -213,6 +213,8 @@ abstract final class DatabaseSchema {
       version INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT $_utcNow,
       updated_at TEXT NOT NULL DEFAULT $_utcNow,
+      $budgetAllocationsEndsBudgetColumn,
+      $budgetAllocationsAmountReleasedColumn,
       UNIQUE (category_id, month),
       FOREIGN KEY (category_id, category_type) REFERENCES categories (id, type) ON UPDATE CASCADE ON DELETE CASCADE,
       CONSTRAINT check_monthly_budget_allocations_id CHECK (length(id) = 16),
@@ -560,6 +562,40 @@ abstract final class DatabaseSchema {
       'import_fingerprint TEXT CONSTRAINT check_transactions_import_fingerprint '
       "CHECK (import_fingerprint IS NULL OR (kind = 'standard' AND automation_type IS NULL))";
 
+  /// `monthly_budget_allocations.ends_budget` (schema version 6): the row
+  /// marks a budget removed from its month on (funded 0). Earlier months keep
+  /// their rows; the budget is listed in a month only while its latest row up
+  /// to that month doesn't end it.
+  static const String budgetAllocationsEndsBudgetColumn =
+      'ends_budget INTEGER NOT NULL DEFAULT 0 CONSTRAINT check_monthly_budget_allocations_ends_budget '
+      'CHECK (ends_budget IN (0, 1))';
+
+  /// `monthly_budget_allocations.amount_released` (schema version 6): the
+  /// unspent carry-over a removal gave back to the money bag (`money_bag`
+  /// adds it back), so earlier months keep their own funding.
+  static const String budgetAllocationsAmountReleasedColumn =
+      'amount_released INTEGER NOT NULL DEFAULT 0 CONSTRAINT check_monthly_budget_allocations_amount_released '
+      'CHECK (amount_released >= 0)';
+
+  /// SQL for the first month of a budget's current period as seen from
+  /// [month]: `''` (every earlier month counts) until the budget was removed,
+  /// else the first funded month after its latest removal up to [month]
+  /// (`'9999-99'` when there is none). [categoryId] and [month] are SQL
+  /// expressions (a column or a parameter). The carry-over into [month] sums
+  /// funding and spending from this month on.
+  static String budgetPeriodStart(String categoryId, String month) =>
+      '''
+      (CASE WHEN EXISTS (
+        SELECT 1 FROM monthly_budget_allocations e1
+        WHERE e1.category_id = $categoryId AND e1.ends_budget = 1 AND e1.month <= $month
+      ) THEN COALESCE((
+        SELECT MIN(s.month) FROM monthly_budget_allocations s
+        WHERE s.category_id = $categoryId AND s.ends_budget = 0 AND s.month > (
+          SELECT MAX(e2.month) FROM monthly_budget_allocations e2
+          WHERE e2.category_id = $categoryId AND e2.ends_budget = 1 AND e2.month <= $month
+        )
+      ), '9999-99') ELSE '' END)''';
+
   static const String transactionsImportFingerprintIndex =
       'CREATE UNIQUE INDEX IF NOT EXISTS uq_transactions_import_fingerprint ON transactions (import_fingerprint) '
       'WHERE import_fingerprint IS NOT NULL;';
@@ -639,7 +675,7 @@ abstract final class DatabaseSchema {
           AND t.credit IS NOT NULL
           AND (c.type = 'income' OR t.kind = 'opening_balance')
       )
-      - (SELECT COALESCE(SUM(amount_funded), 0) FROM monthly_budget_allocations)
+      - (SELECT COALESCE(SUM(amount_funded - amount_released), 0) FROM monthly_budget_allocations)
       - (SELECT COALESCE(SUM(amount_funded), 0) FROM goals)
       AS amount;
   ''';

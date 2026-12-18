@@ -17,13 +17,15 @@ import 'package:fundsy/features/categories/presentation/providers/category_provi
 import 'package:fundsy/features/preferences/presentation/providers/preferences_providers.dart';
 import 'package:fundsy/features/receipts/domain/entities/receipt_interpretation.dart';
 import 'package:fundsy/features/receipts/presentation/providers/receipt_providers.dart';
+import 'package:fundsy/features/receipts/presentation/widgets/receipt_text_dialog.dart';
 import 'package:fundsy/features/transactions/presentation/routing/transaction_prefill.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
-/// Takes a photo of a receipt (or picks one from the gallery) and reads it
-/// (`ScanReceipt`: on the device, the server's AI only for what that missed).
-/// Pops with a [TransactionPrefill] for the new transaction form, or with
+/// Takes a photo of a receipt (or picks one from the gallery), reads its text
+/// on the device and shows it ([confirmReceiptText]). On Confirm the text is
+/// turned into transaction details (`ScanReceipt`: on the device, the
+/// server's AI only for what that missed). Pops with a [TransactionPrefill] for the new transaction form, or with
 /// nothing when the user closes it. Works offline.
 class ReceiptCameraScreen extends ConsumerStatefulWidget {
   const ReceiptCameraScreen({super.key});
@@ -143,10 +145,17 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
   Future<void> _scan(String path, {required bool deleteAfter}) async {
     try {
       final scan = await ref.read(scanReceiptProvider.future);
+      final text = await scan.readText(path);
+      if (!mounted) return;
+      // Shows what the phone's text recognition read; nothing is filled in
+      // until the user confirms it. Cancel goes back to the camera.
+      setState(() => _busy = false);
+      if (!await confirmReceiptText(context, text) || !mounted) return;
+      setState(() => _busy = true);
       final accounts = await ref.read(accountsProvider.future);
       final categories = await ref.read(categoriesProvider.future);
-      final result = await scan(
-        path,
+      final result = await scan.interpret(
+        text,
         accounts: accounts,
         categories: categories,
         languageCode: ref.read(preferencesProvider).language.code,

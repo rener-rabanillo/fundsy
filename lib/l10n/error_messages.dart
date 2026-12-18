@@ -29,7 +29,6 @@ String _codeMessage(AppLocalizations l10n, AppErrorCode code, Map<String, Object
     AppErrorCode.accountHasTransactions => l10n.errorAccountHasTransactions(count()),
     AppErrorCode.accountHasSchedules => l10n.errorAccountHasSchedules(count()),
     AppErrorCode.categoryTypeLocked => l10n.errorCategoryTypeLocked,
-    AppErrorCode.replacementTypeMismatch => l10n.errorReplacementTypeMismatch,
     AppErrorCode.categoryInUse => switch (args['usage']) {
       'scheduledTransactions' => l10n.errorCategoryInSchedules(count()),
       'earnedInterest' => l10n.errorCategoryInEarnedInterest(count()),
@@ -39,6 +38,11 @@ String _codeMessage(AppLocalizations l10n, AppErrorCode code, Map<String, Object
     AppErrorCode.budgetShort => l10n.errorBudgetShort,
     AppErrorCode.goalShort => l10n.errorGoalShort,
     AppErrorCode.onlyExpenseBudgets => l10n.errorOnlyExpenseBudgets,
+    AppErrorCode.budgetExists => l10n.errorBudgetExists,
+    AppErrorCode.budgetHasTransactions => l10n.errorBudgetHasTransactions(
+      count(),
+      DateFormat.yMMM().format(DateTime.parse('${args['month']}-01')),
+    ),
     AppErrorCode.accountClosedForSchedules => l10n.errorAccountClosedForSchedules(account()),
     AppErrorCode.scheduleNeedsIncomeCategory => l10n.errorScheduleNeedsIncomeCategory,
     AppErrorCode.scheduleNeedsExpenseCategory => l10n.errorScheduleNeedsExpenseCategory,

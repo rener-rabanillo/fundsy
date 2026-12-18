@@ -44,7 +44,7 @@ paths:
 
 ## Category form type lock
 
-- `CategoryForm` disables the other type only when `lockType` is true. Only the **Plan tab's Budgets list** sets it (`/categories/new?type=expense&lockType=true`). The Categories screen's add button passes just `type` (to preselect the tab's type) and **never blocks** the other type.
+- `CategoryForm` disables the other type only when `lockType` is true (`/categories/new?type=expense&lockType=true`). Nothing sets it since the Plan tab's Budgets list got "Add budget" (2026-12-18). The Categories screen's add button passes just `type` (to preselect the tab's type) and **never blocks** the other type.
 
 ## Detail screens (`:id` routes)
 
@@ -111,7 +111,7 @@ Apply these to every new or changed screen, not only the ones named. They're imp
 - Reuse the shared widgets in `core/widgets/` before writing new ones: `AppButton` (full-width primary, with a loading state), `AppTextField` (label + leading icon, `isPassword` adds the eye toggle), `AppCard` (24px-radius surface, soft 10% shadow, optional gradient and `onTap`), `PlaceholderView`/`PlaceholderScaffold`, `AsyncEntityScaffold`. Auth-only: `AuthPrompt` ("Already have an account? Log in").
 - Poppins is bundled in weights 300/400/500/700 only. Don't use `FontWeight.w600`.
 - Every screen must work in both light and dark themes (`themeMode: ThemeMode.system`).
-- Icons: `material_symbols_icons` (`Symbols.xxx_rounded`, `fill: 1.0` for selected states) for UI chrome. Category and account icons come from `assets/icons/ic_*.svg` and are stored as a string `icon` key on the entity.
+- Icons: `material_symbols_icons` (`Symbols.xxx_rounded`, `fill: 1.0` for selected states) for UI chrome. Category, account and goal icons come from the `AppIcons` catalog (`assets/icons/cat_*|acc_*|goal_*.svg`, bank logos `assets/brands/*.png`) and are stored as a string `icon` key on the entity; the record's color is the icon's (`AppIcons.colorOf`). **No color pickers in forms.** Pick with `showIconPicker(context, group:)`; draw with `CategoryIcon`. Legacy `ic_*.svg` keys still render but aren't offered.
 - Import `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
 
 ## Money & dates in UI

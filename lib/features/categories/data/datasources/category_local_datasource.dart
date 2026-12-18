@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:sqflite/sqflite.dart';
 import 'package:fundsy/core/database/app_database.dart';
 import 'package:fundsy/core/database/db_codecs.dart';
-import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
 import 'package:fundsy/core/sync/sync_outbox.dart';
 import 'package:fundsy/features/categories/data/models/category_model.dart';
@@ -11,15 +10,11 @@ import 'package:fundsy/features/categories/data/models/category_model.dart';
 class CategoryLocalDatasource {
   CategoryLocalDatasource(this._appDatabase, {SyncOutbox outbox = const SyncOutbox()})
     : _categories = SyncedTable('categories', SyncEntityType.category, outbox: outbox),
-      _allocations = SyncedTable('monthly_budget_allocations', SyncEntityType.budgetAllocation, outbox: outbox),
-      _transactions = SyncedTable('transactions', SyncEntityType.transaction, outbox: outbox),
-      _scheduled = SyncedTable('scheduled_transactions', SyncEntityType.scheduledTransaction, outbox: outbox);
+      _allocations = SyncedTable('monthly_budget_allocations', SyncEntityType.budgetAllocation, outbox: outbox);
 
   final AppDatabase _appDatabase;
   final SyncedTable _categories;
   final SyncedTable _allocations;
-  final SyncedTable _transactions;
-  final SyncedTable _scheduled;
 
   Future<Database> get _database => _appDatabase.database;
 
@@ -40,14 +35,81 @@ class CategoryLocalDatasource {
     await database.transaction((txn) => _categories.insert(txn, model.toMap()));
   }
 
-  /// Inserts each model whose id isn't stored yet, in one transaction (an
-  /// outbox row for each insert only).
-  Future<void> insertMissing(List<CategoryModel> models) async {
+  /// When a default category was last edited, as far as sync is concerned:
+  /// never. Every device creates the defaults with the same ids, so the server
+  /// may already hold one the user edited on another phone. Newest edit wins
+  /// a sync conflict, so a default stamped with the current time would undo
+  /// that edit; stamped with the epoch, any real edit wins.
+  static final String neverEdited = DbCodecs.encodeUtc(DateTime.utc(1970));
+
+  /// The device-local `sync_state` key holding the version of the default
+  /// category list this device has seeded.
+  static const String defaultsVersionKey = 'default_categories_version';
+
+  /// The default category list version this device has seeded, 0 if none.
+  Future<int> defaultsVersion() async {
+    final database = await _database;
+    final rows = await database.query(
+      'sync_state',
+      columns: ['value'],
+      where: 'key = ?',
+      whereArgs: [defaultsVersionKey],
+    );
+    return rows.isEmpty ? 0 : rows.first['value'] as int;
+  }
+
+  /// Inserts each default category whose id isn't stored yet, in one
+  /// transaction (an outbox row for each insert only), stamped [neverEdited].
+  /// With [defaultsVersion], also records that this device seeded that list.
+  Future<void> insertMissing(List<CategoryModel> models, {int? defaultsVersion}) async {
     final database = await _database;
     await database.transaction((txn) async {
       for (final model in models) {
         final found = await txn.query('categories', columns: ['id'], where: 'id = ?', whereArgs: [model.id], limit: 1);
-        if (found.isEmpty) await _categories.insert(txn, model.toMap());
+        if (found.isEmpty) await _categories.insert(txn, {...model.toMap(), 'updated_at': neverEdited});
+      }
+      if (defaultsVersion != null) {
+        await txn.insert('sync_state', {
+          'key': defaultsVersionKey,
+          'value': defaultsVersion,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+      }
+    });
+  }
+
+  /// Gives each stored default category the icon and color in [models], as
+  /// long as nobody has edited it (its `updated_at` is still [neverEdited]).
+  /// The row keeps that stamp, so an edit made on another phone still wins a
+  /// sync conflict; the version is bumped and the change queued for upload.
+  Future<void> restyleUntouched(List<CategoryModel> models) async {
+    final database = await _database;
+    await database.transaction((txn) async {
+      for (final model in models) {
+        final rows = await txn.query(
+          'categories',
+          columns: ['version', 'updated_at', 'icon', 'color'],
+          where: 'id = ?',
+          whereArgs: [model.id],
+        );
+        if (rows.isEmpty) continue;
+        final row = rows.first;
+        if (row['updated_at'] != neverEdited) continue;
+        if (row['icon'] == model.icon && row['color'] == model.color) continue;
+
+        final version = row['version'] as int;
+        await txn.update(
+          'categories',
+          {'icon': model.icon, 'color': model.color, 'version': version + 1},
+          where: 'id = ?',
+          whereArgs: [model.id],
+        );
+        await _categories.outbox.recordUpdate(
+          txn,
+          SyncEntityType.category,
+          model.id,
+          await _categories.selectRow(txn, model.id),
+          baseVersion: version,
+        );
       }
     });
   }
@@ -83,27 +145,17 @@ class CategoryLocalDatasource {
     )!;
   }
 
-  /// Hard delete.
-  ///
-  /// Without [replacementId] it is blocked by transactions, scheduled
-  /// transactions and earned-interest settings that use the category, and its
-  /// budget allocations are deleted, which returns their funding to the money
-  /// bag.
-  ///
-  /// With [replacementId] (a category of the same type) its transactions and
-  /// scheduled transactions move to the replacement first, and each month's
-  /// budget funding is added to the replacement's funding for that month.
-  /// Earned-interest settings still block the delete.
-  Future<bool> delete(Uint8List id, {Uint8List? replacementId}) async {
+  /// Hard delete. Blocked ([DependencyException]) while transactions,
+  /// scheduled transactions or an account's earned-interest setting use the
+  /// category: those keep their history, so the category is hidden instead.
+  /// Its budget allocations are deleted with it, which returns their funding
+  /// to the money bag.
+  Future<bool> delete(Uint8List id) async {
     final database = await _database;
 
     return database.transaction((txn) async {
-      final rows = await txn.query('categories', columns: ['type'], where: 'id = ?', whereArgs: [id]);
+      final rows = await txn.query('categories', columns: ['id'], where: 'id = ?', whereArgs: [id]);
       if (rows.isEmpty) return false;
-
-      if (replacementId != null) {
-        await _moveDataTo(txn, id, rows.first['type'] as String, replacementId);
-      }
 
       await _ensureUnused(txn, id, 'transactions', 'category_id', 'transaction record', 'transactions');
       await _ensureUnused(
@@ -135,53 +187,6 @@ class CategoryLocalDatasource {
 
       return _categories.delete(txn, id);
     });
-  }
-
-  Future<void> _moveDataTo(Transaction txn, Uint8List id, String type, Uint8List replacementId) async {
-    final replacement = await txn.query('categories', columns: ['type'], where: 'id = ?', whereArgs: [replacementId]);
-    if (replacement.isEmpty) throw StateError('Replacement category not found.');
-    if (replacement.first['type'] != type) {
-      throw const RuleViolationException(
-        'Pick a category of the same type.',
-        code: AppErrorCode.replacementTypeMismatch,
-      );
-    }
-
-    for (final (table, synced) in [('transactions', _transactions), ('scheduled_transactions', _scheduled)]) {
-      final using = await txn.query(table, columns: ['id'], where: 'category_id = ?', whereArgs: [id]);
-      for (final row in using) {
-        await synced.update(txn, row['id'] as Uint8List, {'category_id': replacementId});
-      }
-    }
-
-    final allocations = await txn.query(
-      'monthly_budget_allocations',
-      columns: ['month', 'amount_funded'],
-      where: 'category_id = ? AND amount_funded > 0',
-      whereArgs: [id],
-    );
-    for (final row in allocations) {
-      final month = row['month'] as String;
-      final amount = row['amount_funded'] as int;
-      final existing = await txn.query(
-        'monthly_budget_allocations',
-        columns: ['id', 'amount_funded'],
-        where: 'category_id = ? AND month = ?',
-        whereArgs: [replacementId, month],
-      );
-      if (existing.isEmpty) {
-        await _allocations.insert(txn, {
-          'id': DbCodecs.encodeId(IdGenerator.newId()),
-          'category_id': replacementId,
-          'month': month,
-          'amount_funded': amount,
-        });
-      } else {
-        await _allocations.update(txn, existing.first['id'] as Uint8List, {
-          'amount_funded': (existing.first['amount_funded'] as int) + amount,
-        });
-      }
-    }
   }
 
   /// [usage] names what uses the category in the error (`transactions`,

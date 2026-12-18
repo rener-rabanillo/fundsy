@@ -14,8 +14,8 @@ import 'package:fundsy/features/profile/presentation/widgets/account_actions.dar
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/core/widgets/responsive_layout.dart';
 
-/// `/profile`: the user's name (editable) and email (read-only), plus Delete
-/// account at the bottom left. Log out is in the drawer.
+/// `/profile`: the user's name (editable) and email (read-only), plus Reset
+/// data and Delete account at the bottom left. Log out is in the drawer.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -132,29 +132,55 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
             ),
           ),
         ),
-        // Deleting erases everything, so it sits apart at the bottom left and
-        // looks dangerous.
+        // Resetting and deleting erase everything, so they sit apart at the
+        // bottom left, in red with warning icons.
         SafeArea(
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0.0, AppSpacing.page, AppSpacing.page),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton.icon(
-                onPressed: () => confirmDeleteAccount(context, ref),
-                icon: const Icon(Symbols.person_remove_rounded, size: 20.0),
-                label: Text(l10n.deleteAccount),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: context.colors.error,
-                  side: BorderSide(color: context.colors.error),
-                  textStyle: context.textButtonStyle,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+            child: Wrap(
+              spacing: 12.0,
+              runSpacing: 12.0,
+              children: [
+                _DangerButton(
+                  icon: Symbols.restart_alt_rounded,
+                  label: l10n.resetData,
+                  onPressed: () => confirmResetData(context, ref),
                 ),
-              ),
+                _DangerButton(
+                  icon: Symbols.person_remove_rounded,
+                  label: l10n.deleteAccount,
+                  onPressed: () => confirmDeleteAccount(context, ref),
+                ),
+              ],
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A red outlined button for an action that erases data.
+class _DangerButton extends StatelessWidget {
+  const _DangerButton({required this.icon, required this.label, required this.onPressed});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 20.0),
+      label: Text(label),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: context.colors.error,
+        side: BorderSide(color: context.colors.error),
+        textStyle: context.textButtonStyle,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+      ),
     );
   }
 }

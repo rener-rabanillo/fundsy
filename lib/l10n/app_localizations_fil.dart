@@ -129,6 +129,39 @@ class AppLocalizationsFil extends AppLocalizations {
   String get deleteAccountInProgress => 'Binubura ang iyong account…';
 
   @override
+  String get resetData => 'I-reset ang data';
+
+  @override
+  String get resetDataTitle => 'I-reset ang lahat ng data mo?';
+
+  @override
+  String get resetDataBody =>
+      'Buburahin nito ang bawat account, transaksyon, budget, goal, naka-iskedyul na transaksyon, paalala at kategorya, sa phone na ito at sa bawat iba pang phone kung saan mo ginagamit ang Fundsy. Magsisimula ka ulit sa mga default na kategorya. Mananatili kang naka-log in, at mananatili ang pangalan at mga preference mo.';
+
+  @override
+  String get resetDataWarning => 'Hindi na ito maibabalik.';
+
+  @override
+  String get resetDataConfirmWord => 'RESET';
+
+  @override
+  String resetDataTypeToConfirm(String word) {
+    return 'I-type ang $word para kumpirmahin';
+  }
+
+  @override
+  String get resetDataConfirm => 'I-reset';
+
+  @override
+  String get resetDataInProgress => 'Nire-reset ang data mo…';
+
+  @override
+  String get resetDataDone => 'Na-reset na ang data mo.';
+
+  @override
+  String get resetDataFailed => 'Hindi ma-reset ang data mo. Pakisubukan ulit.';
+
+  @override
   String get logOutUploading => 'Sine-save ang iyong mga huling pagbabago…';
 
   @override
@@ -528,10 +561,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get errorCategoryTypeLocked =>
       'Hindi mapapalitan ang uri ng kategorya.';
-
-  @override
-  String get errorReplacementTypeMismatch =>
-      'Pumili ng kategoryang kapareho ang uri.';
 
   @override
   String errorCategoryInTransactions(int count) {
@@ -1010,9 +1039,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get commonIcon => 'Icon';
-
-  @override
-  String get commonColor => 'Kulay';
 
   @override
   String get commonCustom => 'Custom';
@@ -2278,7 +2304,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noBudgetsYetBody =>
-      'May badyet ang bawat kategorya ng gastos. I-tap ang “Magdagdag ng kategorya” para gumawa nito.';
+      'I-tap ang “Magdagdag ng badyet” para maglaan ng pera sa isang kategorya ng gastos. Madadala ang badyet sa mga susunod na buwan.';
 
   @override
   String get addGoal => 'Magdagdag ng layunin';
@@ -2398,37 +2424,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String cannotDeleteNeedsReplacement(
-    String name,
-    String transactions,
-    String type,
-  ) {
-    return 'May $transactions ang “$name”. Magdagdag muna ng isa pang kategoryang $type para mailipat doon ang mga ito.';
-  }
-
-  @override
-  String get moveDataBeforeDeleting => 'Ilipat muna ang data bago burahin';
-
-  @override
-  String moveDataBody(String name, String transactions) {
-    return 'May $transactions ang “$name”. Pumili ng kategoryang paglilipatan ng mga ito.';
-  }
-
-  @override
-  String moveDataBodyExpense(String name, String transactions) {
-    return 'May $transactions ang “$name”. Pumili ng kategoryang paglilipatan ng mga ito at ng pondo ng badyet nito.';
-  }
-
-  @override
-  String get chooseCategory => 'Pumili ng kategorya.';
-
-  @override
-  String get moveToEllipsis => 'Ilipat sa…';
-
-  @override
-  String get moveAndDelete => 'Ilipat at burahin';
-
-  @override
   String get newCategory => 'Bagong kategorya';
 
   @override
@@ -2462,16 +2457,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cannotDeleteCategory => 'Hindi mabura ang kategorya';
 
   @override
-  String get pickAColor => 'Pumili ng kulay';
-
-  @override
   String get select => 'Piliin';
 
   @override
   String get chooseIcon => 'Pumili ng icon';
-
-  @override
-  String get iconsLoadFailed => 'Hindi ma-load ang mga icon.';
 
   @override
   String get voiceUnavailable =>
@@ -2634,6 +2623,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get readingReceipt => 'Binabasa ang iyong resibo…';
 
   @override
+  String get receiptTextTitle => 'Tekstong nakita sa resibo';
+
+  @override
+  String get receiptTextHint =>
+      'Ito ang nabasa ng Fundsy mula sa iyong litrato. I-tap ang Kumpirmahin para punan ang transaksyon gamit ito.';
+
+  @override
+  String get receiptTextConfirm => 'Kumpirmahin';
+
+  @override
   String get receiptScanned =>
       'Suriin ang mga detalye mula sa iyong resibo bago i-save.';
 
@@ -2746,43 +2745,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get statementDefaultCategories => 'Mga default na kategorya';
-
-  @override
-  String get statementDefaultExpense => 'Perang lumabas (debit)';
-
-  @override
-  String get statementDefaultIncome => 'Perang pumasok (credit)';
-
-  @override
-  String get statementPickExpense => 'Pumili ng kategorya ng gastos';
-
-  @override
-  String get statementPickIncome => 'Pumili ng kategorya ng kita';
-
-  @override
-  String statementDefaultUsage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Gagamitin sa $count transaksyong walang kategorya',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get statementRecords => 'Mga transaksyon';
-
-  @override
-  String get statementUsesDefault => 'Default na kategorya';
 
   @override
   String get statementFixHint =>
       'Ayusin sa iyong file ang mga hilerang hindi pumasa, saka piliin itong muli.';
-
-  @override
-  String get statementPickDefaultsHint =>
-      'Pumili ng mga default na kategorya para magpatuloy.';
 
   @override
   String statementConfirm(int count) {
@@ -2887,14 +2854,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ayusin muna ang mga row na hindi pumasa bago mag-import.';
 
   @override
-  String get statementNoExpenseCategories =>
-      'Wala ka pang kategorya ng gastos. Magdagdag ng isa para magpatuloy.';
-
-  @override
-  String get statementNoIncomeCategories =>
-      'Wala ka pang kategorya ng kita. Magdagdag ng isa para magpatuloy.';
-
-  @override
   String get statementPasswordTitle => 'Kailangan ng password';
 
   @override
@@ -2940,6 +2899,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get defaultCategoryFreelanceWork => 'Freelance na Trabaho';
 
   @override
+  String get defaultCategoryOtherIncome => 'Iba Pang Kita';
+
+  @override
   String get defaultCategoryBills => 'Bayarin';
 
   @override
@@ -2961,12 +2923,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get defaultCategoryTransportation => 'Transportasyon';
 
   @override
+  String get defaultCategoryMiscellaneous => 'Iba’t Ibang Gastos';
+
+  @override
   String get errorCategoryProtectedDelete =>
-      'Hindi mabubura ang Kinitang Interes: dito pumapasok ang interes ng bawat account.';
+      'Kailangan ng Fundsy ang kategoryang ito para sa kinitang interes o sa mga na-import na statement, kaya hindi ito mabubura.';
 
   @override
   String get errorCategoryProtectedRename =>
-      'Hindi mapapalitan ang pangalan ng Kinitang Interes. Puwede mo pa ring palitan ang icon at kulay nito.';
+      'Kailangan ng Fundsy ang kategoryang ito, kaya hindi mapapalitan ang pangalan nito. Puwede mo pa ring palitan ang icon at kulay nito.';
 
   @override
   String get categoryNameLocked =>
@@ -3680,4 +3645,211 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get errorResetExpired =>
       'Nag-expire na ang pag-reset na ito. Humingi ng bagong code at subukan ulit.';
+
+  @override
+  String get iconPickerCustomIcons => 'Mga icon';
+
+  @override
+  String get iconPickerBanksAndWallets => 'Mga bangko at e-wallet';
+
+  @override
+  String brandInterestDescription(String bank, String rate, String cycle) {
+    return 'Gagamitin namin ang karaniwang interes ng $bank sa savings: $rate% kada taon, ibinibigay $cycle.';
+  }
+
+  @override
+  String brandInterestWithMinimum(
+    String bank,
+    String rate,
+    String cycle,
+    String amount,
+  ) {
+    return 'Gagamitin namin ang karaniwang interes ng $bank sa savings: $rate% kada taon, ibinibigay $cycle, kapag $amount o higit pa ang balanse.';
+  }
+
+  @override
+  String brandNoInterest(String bank) {
+    return 'Walang interes ang mga wallet ng $bank, kaya walang itatala.';
+  }
+
+  @override
+  String get brandInterestUseOwn =>
+      'Gamitin ang sarili kong detalye ng interes';
+
+  @override
+  String brandInterestUsePreset(String bank) {
+    return 'Gamitin ang karaniwang interes ng $bank';
+  }
+
+  @override
+  String get defaultCategoryBonus => 'Bonus at 13th Month';
+
+  @override
+  String get defaultCategoryBusinessIncome => 'Kita sa Negosyo';
+
+  @override
+  String get defaultCategoryInvestmentReturns => 'Kita sa Pamumuhunan';
+
+  @override
+  String get defaultCategoryRentalIncome => 'Kita sa Paupahan';
+
+  @override
+  String get defaultCategoryAllowance => 'Allowance';
+
+  @override
+  String get defaultCategoryRemittancesReceived => 'Natanggap na Padala';
+
+  @override
+  String get defaultCategoryPension => 'Pensiyon';
+
+  @override
+  String get defaultCategoryGiftsReceived => 'Natanggap na Regalo';
+
+  @override
+  String get defaultCategoryRefunds => 'Refund at Reimbursement';
+
+  @override
+  String get defaultCategoryFuel => 'Gasolina';
+
+  @override
+  String get defaultCategoryRentHousing => 'Upa at Pabahay';
+
+  @override
+  String get defaultCategoryElectricity => 'Kuryente';
+
+  @override
+  String get defaultCategoryWater => 'Tubig';
+
+  @override
+  String get defaultCategoryInternetPhone => 'Internet at Telepono';
+
+  @override
+  String get defaultCategoryMobileLoad => 'Load';
+
+  @override
+  String get defaultCategoryHealth => 'Kalusugan at Gamot';
+
+  @override
+  String get defaultCategoryInsurance => 'Insurance';
+
+  @override
+  String get defaultCategoryKids => 'Mga Anak at Pag-aalaga';
+
+  @override
+  String get defaultCategoryFamilySupport => 'Suporta sa Pamilya';
+
+  @override
+  String get defaultCategoryPersonalCare => 'Pansariling Pangangalaga';
+
+  @override
+  String get defaultCategorySubscriptions => 'Mga Subscription';
+
+  @override
+  String get defaultCategoryShopping => 'Pamimili';
+
+  @override
+  String get defaultCategoryTravel => 'Paglalakbay';
+
+  @override
+  String get defaultCategoryGiftsDonations => 'Regalo at Donasyon';
+
+  @override
+  String get defaultCategoryPets => 'Mga Alaga';
+
+  @override
+  String get defaultCategoryHomeMaintenance => 'Pagpapaayos ng Bahay';
+
+  @override
+  String get defaultCategoryGovernmentContributions =>
+      'Kontribusyon sa Gobyerno';
+
+  @override
+  String get defaultCategoryTaxesFees => 'Buwis at Bayarin';
+
+  @override
+  String get defaultCategoryCreditCardPayments => 'Bayad sa Credit Card';
+
+  @override
+  String get defaultCategoryLoanPayments => 'Bayad sa Utang';
+
+  @override
+  String get defaultCategorySavings => 'Ipon at Pamumuhunan';
+
+  @override
+  String cannotDeleteHasTransactions(String name, String transactions) {
+    return 'May $transactions ang “$name”, kaya hindi ito mabubura.';
+  }
+
+  @override
+  String get cannotDeleteHideInstead =>
+      'Puwede mo itong itago: mananatili ang mga transaksyon nito, at hindi na ito lalabas sa mga listahan mo. Maibabalik mo ito anumang oras sa pahina ng Mga Kategorya.';
+
+  @override
+  String get addBudget => 'Magdagdag ng badyet';
+
+  @override
+  String get newBudget => 'Bagong badyet';
+
+  @override
+  String budgetStartsIn(String month) {
+    return 'Magsisimula ang badyet na ito sa $month at madadala sa mga susunod na buwan.';
+  }
+
+  @override
+  String get budgetCategoryLabel => 'Kategorya ng gastos';
+
+  @override
+  String get budgetChooseCategory => 'Pumili ng kategorya';
+
+  @override
+  String get budgetCategoryRequired => 'Pumili ng kategorya ng gastos.';
+
+  @override
+  String get budgetNoCategoriesLeft =>
+      'May badyet na ang bawat kategorya ng gastos.';
+
+  @override
+  String get allocateFunds => 'Maglaan ng pondo';
+
+  @override
+  String get leftInMoneyBag => 'Matitira sa Money bag';
+
+  @override
+  String get errorBudgetExists => 'May badyet na ang kategoryang ito.';
+
+  @override
+  String get removeBudget => 'Alisin ang badyet';
+
+  @override
+  String get removeBudgetShort => 'Alisin';
+
+  @override
+  String get removeBudgetTitle => 'Alisin ang badyet?';
+
+  @override
+  String removeBudgetBody(String name, String month) {
+    return 'Aalis sa mga badyet mo ang badyet ng “$name” simula $month. Babalik sa Money bag ang mga pondo nito para sa $month at sa mga susunod na buwan, pati ang hindi nagastos na naipasa mula sa mga nakaraang buwan. Mananatili ang mga nakaraang buwan. Mananatili rin ang kategorya at ang mga transaksyon nito, at puwede mong idagdag ulit ang badyet anumang oras.';
+  }
+
+  @override
+  String get budgetRemovedPlainSnack => 'Inalis ang badyet.';
+
+  @override
+  String budgetRemovedSnack(String amount) {
+    return 'Inalis ang badyet. Bumalik sa Money bag ang $amount.';
+  }
+
+  @override
+  String errorBudgetHasTransactions(int count, String month) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'May $count transaksyon ang badyet na ito sa $month, kaya hindi ito maaalis.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cannotRemoveBudget => 'Hindi maalis ang badyet';
 }

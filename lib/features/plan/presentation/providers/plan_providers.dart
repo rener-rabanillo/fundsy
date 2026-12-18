@@ -5,8 +5,10 @@ import 'package:fundsy/core/providers/core_providers.dart';
 import 'package:fundsy/features/plan/data/datasources/plan_local_datasource.dart';
 import 'package:fundsy/features/plan/data/repositories/plan_repository_impl.dart';
 import 'package:fundsy/features/plan/domain/repositories/plan_repository.dart';
+import 'package:fundsy/features/plan/domain/usecases/add_budget.dart';
 import 'package:fundsy/features/plan/domain/usecases/get_money_bag.dart';
 import 'package:fundsy/features/plan/domain/usecases/move_funds.dart';
+import 'package:fundsy/features/plan/domain/usecases/remove_budget.dart';
 import 'package:fundsy/core/providers/local_data.dart';
 
 final planRepositoryProvider = FutureProvider<PlanRepository>((ref) async {
@@ -35,4 +37,12 @@ final moneyBagProvider = FutureProvider<Money>((ref) async {
 
 final moveFundsProvider = FutureProvider<MoveFunds>(
   (ref) async => MoveFunds(await ref.watch(planRepositoryProvider.future)),
+);
+
+final addBudgetProvider = FutureProvider<AddBudget>(
+  (ref) async => AddBudget(await ref.watch(planRepositoryProvider.future)),
+);
+
+final removeBudgetProvider = FutureProvider<RemoveBudget>(
+  (ref) async => RemoveBudget(await ref.watch(planRepositoryProvider.future)),
 );

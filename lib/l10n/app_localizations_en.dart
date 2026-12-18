@@ -129,6 +129,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountInProgress => 'Deleting your account…';
 
   @override
+  String get resetData => 'Reset data';
+
+  @override
+  String get resetDataTitle => 'Reset all your data?';
+
+  @override
+  String get resetDataBody =>
+      'This erases every account, transaction, budget, goal, scheduled transaction, reminder and category, on this phone and on every other phone where you use Fundsy. You start again with the default categories. You stay logged in, and your name and preferences stay.';
+
+  @override
+  String get resetDataWarning => 'This can’t be undone.';
+
+  @override
+  String get resetDataConfirmWord => 'RESET';
+
+  @override
+  String resetDataTypeToConfirm(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get resetDataConfirm => 'Reset';
+
+  @override
+  String get resetDataInProgress => 'Resetting your data…';
+
+  @override
+  String get resetDataDone => 'Your data was reset.';
+
+  @override
+  String get resetDataFailed => 'Couldn’t reset your data. Please try again.';
+
+  @override
   String get logOutUploading => 'Saving your latest changes…';
 
   @override
@@ -539,10 +572,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorCategoryTypeLocked => 'A category’s type can’t be changed.';
-
-  @override
-  String get errorReplacementTypeMismatch =>
-      'Pick a category of the same type.';
 
   @override
   String errorCategoryInTransactions(int count) {
@@ -1016,9 +1045,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonIcon => 'Icon';
-
-  @override
-  String get commonColor => 'Color';
 
   @override
   String get commonCustom => 'Custom';
@@ -2277,7 +2303,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBudgetsYetBody =>
-      'Each expense category gets a budget. Tap “Add category” to create one.';
+      'Tap “Add budget” to set aside money for an expense category. A budget carries over to the months after.';
 
   @override
   String get addGoal => 'Add goal';
@@ -2396,37 +2422,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cannotDeleteNeedsReplacement(
-    String name,
-    String transactions,
-    String type,
-  ) {
-    return '“$name” has $transactions. Add another $type category first so they can be moved there.';
-  }
-
-  @override
-  String get moveDataBeforeDeleting => 'Move data before deleting';
-
-  @override
-  String moveDataBody(String name, String transactions) {
-    return '“$name” has $transactions. Choose a category to move them to.';
-  }
-
-  @override
-  String moveDataBodyExpense(String name, String transactions) {
-    return '“$name” has $transactions. Choose a category to move them and its budget funds to.';
-  }
-
-  @override
-  String get chooseCategory => 'Choose a category.';
-
-  @override
-  String get moveToEllipsis => 'Move to…';
-
-  @override
-  String get moveAndDelete => 'Move & delete';
-
-  @override
   String get newCategory => 'New category';
 
   @override
@@ -2460,16 +2455,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cannotDeleteCategory => 'Can’t delete category';
 
   @override
-  String get pickAColor => 'Pick a color';
-
-  @override
   String get select => 'Select';
 
   @override
   String get chooseIcon => 'Choose icon';
-
-  @override
-  String get iconsLoadFailed => 'Couldn’t load the icons.';
 
   @override
   String get voiceUnavailable =>
@@ -2630,6 +2619,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingReceipt => 'Reading your receipt…';
 
   @override
+  String get receiptTextTitle => 'Text found on the receipt';
+
+  @override
+  String get receiptTextHint =>
+      'This is what Fundsy read from your photo. Tap Confirm to fill in the transaction with it.';
+
+  @override
+  String get receiptTextConfirm => 'Confirm';
+
+  @override
   String get receiptScanned =>
       'Check the details from your receipt before saving.';
 
@@ -2742,44 +2741,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get statementDefaultCategories => 'Default categories';
-
-  @override
-  String get statementDefaultExpense => 'Money out (debit)';
-
-  @override
-  String get statementDefaultIncome => 'Money in (credit)';
-
-  @override
-  String get statementPickExpense => 'Pick an expense category';
-
-  @override
-  String get statementPickIncome => 'Pick an income category';
-
-  @override
-  String statementDefaultUsage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Used for $count transactions without a category',
-      one: 'Used for 1 transaction without a category',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get statementRecords => 'Transactions';
-
-  @override
-  String get statementUsesDefault => 'Default category';
 
   @override
   String get statementFixHint =>
       'Fix the rows that failed in your file, then choose it again.';
-
-  @override
-  String get statementPickDefaultsHint =>
-      'Pick the default categories to continue.';
 
   @override
   String statementConfirm(int count) {
@@ -2885,14 +2851,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fix the rows that failed before importing.';
 
   @override
-  String get statementNoExpenseCategories =>
-      'You have no expense categories yet. Add one to continue.';
-
-  @override
-  String get statementNoIncomeCategories =>
-      'You have no income categories yet. Add one to continue.';
-
-  @override
   String get statementPasswordTitle => 'Password required';
 
   @override
@@ -2938,6 +2896,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultCategoryFreelanceWork => 'Freelance Work';
 
   @override
+  String get defaultCategoryOtherIncome => 'Other Income';
+
+  @override
   String get defaultCategoryBills => 'Bills';
 
   @override
@@ -2959,12 +2920,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultCategoryTransportation => 'Transportation';
 
   @override
+  String get defaultCategoryMiscellaneous => 'Miscellaneous';
+
+  @override
   String get errorCategoryProtectedDelete =>
-      'Earned Interest can’t be deleted: every account’s interest is posted there.';
+      'Fundsy needs this category for earned interest or imported statements, so it can’t be deleted.';
 
   @override
   String get errorCategoryProtectedRename =>
-      'Earned Interest can’t be renamed. You can still change its icon and color.';
+      'Fundsy needs this category, so it can’t be renamed. You can still change its icon and color.';
 
   @override
   String get categoryNameLocked =>
@@ -3652,4 +3616,211 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorResetExpired =>
       'This reset has expired. Request a new code and try again.';
+
+  @override
+  String get iconPickerCustomIcons => 'Icons';
+
+  @override
+  String get iconPickerBanksAndWallets => 'Banks and e-wallets';
+
+  @override
+  String brandInterestDescription(String bank, String rate, String cycle) {
+    return 'We’ll use $bank’s usual savings interest: $rate% a year, paid $cycle.';
+  }
+
+  @override
+  String brandInterestWithMinimum(
+    String bank,
+    String rate,
+    String cycle,
+    String amount,
+  ) {
+    return 'We’ll use $bank’s usual savings interest: $rate% a year, paid $cycle, on balances of $amount or more.';
+  }
+
+  @override
+  String brandNoInterest(String bank) {
+    return '$bank wallets don’t earn interest, so none is recorded.';
+  }
+
+  @override
+  String get brandInterestUseOwn => 'Use my own interest details';
+
+  @override
+  String brandInterestUsePreset(String bank) {
+    return 'Use $bank’s usual interest';
+  }
+
+  @override
+  String get defaultCategoryBonus => 'Bonus & 13th Month';
+
+  @override
+  String get defaultCategoryBusinessIncome => 'Business Income';
+
+  @override
+  String get defaultCategoryInvestmentReturns => 'Investment Returns';
+
+  @override
+  String get defaultCategoryRentalIncome => 'Rental Income';
+
+  @override
+  String get defaultCategoryAllowance => 'Allowance';
+
+  @override
+  String get defaultCategoryRemittancesReceived => 'Remittances Received';
+
+  @override
+  String get defaultCategoryPension => 'Pension';
+
+  @override
+  String get defaultCategoryGiftsReceived => 'Gifts Received';
+
+  @override
+  String get defaultCategoryRefunds => 'Refunds & Reimbursements';
+
+  @override
+  String get defaultCategoryFuel => 'Fuel';
+
+  @override
+  String get defaultCategoryRentHousing => 'Rent & Housing';
+
+  @override
+  String get defaultCategoryElectricity => 'Electricity';
+
+  @override
+  String get defaultCategoryWater => 'Water';
+
+  @override
+  String get defaultCategoryInternetPhone => 'Internet & Phone';
+
+  @override
+  String get defaultCategoryMobileLoad => 'Mobile Load';
+
+  @override
+  String get defaultCategoryHealth => 'Health & Medical';
+
+  @override
+  String get defaultCategoryInsurance => 'Insurance';
+
+  @override
+  String get defaultCategoryKids => 'Kids & Childcare';
+
+  @override
+  String get defaultCategoryFamilySupport => 'Family Support';
+
+  @override
+  String get defaultCategoryPersonalCare => 'Personal Care';
+
+  @override
+  String get defaultCategorySubscriptions => 'Subscriptions';
+
+  @override
+  String get defaultCategoryShopping => 'Shopping';
+
+  @override
+  String get defaultCategoryTravel => 'Travel';
+
+  @override
+  String get defaultCategoryGiftsDonations => 'Gifts & Donations';
+
+  @override
+  String get defaultCategoryPets => 'Pets';
+
+  @override
+  String get defaultCategoryHomeMaintenance => 'Home Maintenance';
+
+  @override
+  String get defaultCategoryGovernmentContributions =>
+      'Government Contributions';
+
+  @override
+  String get defaultCategoryTaxesFees => 'Taxes & Fees';
+
+  @override
+  String get defaultCategoryCreditCardPayments => 'Credit Card Payments';
+
+  @override
+  String get defaultCategoryLoanPayments => 'Loan Payments';
+
+  @override
+  String get defaultCategorySavings => 'Savings & Investments';
+
+  @override
+  String cannotDeleteHasTransactions(String name, String transactions) {
+    return '“$name” has $transactions, so it can’t be deleted.';
+  }
+
+  @override
+  String get cannotDeleteHideInstead =>
+      'You can hide it instead: its transactions are kept, and it’s left out of your lists. Bring it back anytime from the Categories page.';
+
+  @override
+  String get addBudget => 'Add budget';
+
+  @override
+  String get newBudget => 'New budget';
+
+  @override
+  String budgetStartsIn(String month) {
+    return 'This budget starts in $month and carries over to the months after.';
+  }
+
+  @override
+  String get budgetCategoryLabel => 'Expense category';
+
+  @override
+  String get budgetChooseCategory => 'Choose a category';
+
+  @override
+  String get budgetCategoryRequired => 'Choose an expense category.';
+
+  @override
+  String get budgetNoCategoriesLeft =>
+      'Every expense category already has a budget.';
+
+  @override
+  String get allocateFunds => 'Allocate funds';
+
+  @override
+  String get leftInMoneyBag => 'Left in Money bag';
+
+  @override
+  String get errorBudgetExists => 'This category already has a budget.';
+
+  @override
+  String get removeBudget => 'Remove budget';
+
+  @override
+  String get removeBudgetShort => 'Remove';
+
+  @override
+  String get removeBudgetTitle => 'Remove budget?';
+
+  @override
+  String removeBudgetBody(String name, String month) {
+    return 'The “$name” budget leaves your budgets from $month on. Its funds for $month and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.';
+  }
+
+  @override
+  String get budgetRemovedPlainSnack => 'Budget removed.';
+
+  @override
+  String budgetRemovedSnack(String amount) {
+    return 'Budget removed. $amount went back to the Money bag.';
+  }
+
+  @override
+  String errorBudgetHasTransactions(int count, String month) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This budget has $count transactions in $month, so it can’t be removed.',
+      one: 'This budget has 1 transaction in $month, so it can’t be removed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cannotRemoveBudget => 'Can’t remove budget';
 }

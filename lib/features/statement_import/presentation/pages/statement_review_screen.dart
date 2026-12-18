@@ -9,7 +9,7 @@ import 'package:fundsy/core/widgets/app_design.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/placeholder_view.dart';
 import 'package:fundsy/core/widgets/track_bar.dart';
-import 'package:fundsy/features/accounts/presentation/widgets/account_form_fields.dart';
+import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
@@ -19,6 +19,7 @@ import 'package:fundsy/features/statement_import/presentation/widgets/statement_
 import 'package:fundsy/features/statement_import/presentation/widgets/statement_upload_sheet.dart';
 import 'package:fundsy/features/transactions/domain/entities/transaction.dart';
 import 'package:fundsy/features/transactions/presentation/widgets/transaction_widgets.dart';
+import 'package:fundsy/l10n/enum_labels.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
 import 'package:fundsy/core/widgets/responsive_layout.dart';
@@ -36,8 +37,6 @@ class StatementReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
-  Category? _expense;
-  Category? _income;
   bool _saving = false;
 
   Future<void> _chooseAnother() async {
@@ -50,12 +49,7 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
     final pending = ref.read(pendingStatementProvider.notifier);
     try {
       final import = await ref.read(importStatementProvider.future);
-      final count = await import(
-        widget.accountId,
-        preview,
-        expenseCategoryId: _expense?.id,
-        incomeCategoryId: _income?.id,
-      );
+      final count = await import(widget.accountId, preview);
       requestAutomationRun(ref);
       if (!mounted) return;
       showCategorySnackBar(context, context.l10n.statementImported(count));
@@ -98,13 +92,15 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
       );
     }
 
+    // Rows without a category of their own go to Miscellaneous (money out)
+    // or Other Income (money in).
     final categories = ref.watch(categoriesProvider).value ?? const <Category>[];
-    List<Category> visible(CategoryType type) =>
-        categories.where((category) => category.type == type && !category.isHidden).toList(growable: false);
-    final expenseNeeded = preview.needingDefault(EntrySide.debit);
-    final incomeNeeded = preview.needingDefault(EntrySide.credit);
-    final defaultsChosen = (expenseNeeded == 0 || _expense != null) && (incomeNeeded == 0 || _income != null);
-    final canConfirm = preview.allPassed && defaultsChosen && !_saving;
+    String? nameOf(String id) => categories.where((category) => category.id == id).firstOrNull?.name;
+    final fallbackNames = (
+      debit: nameOf(DefaultCategory.miscellaneousId) ?? DefaultCategory.miscellaneous.l10nName(l10n),
+      credit: nameOf(DefaultCategory.otherIncomeId) ?? DefaultCategory.otherIncome.l10nName(l10n),
+    );
+    final canConfirm = preview.allPassed && !_saving;
 
     final summary = AppSection(
       title: l10n.statementSheetTitle,
@@ -131,37 +127,6 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
       ],
     );
 
-    // Asked for only once every record passed, so the failures come first.
-    final defaults = !preview.allPassed || (expenseNeeded == 0 && incomeNeeded == 0)
-        ? null
-        : AppSection(
-            title: l10n.statementDefaultCategories,
-            children: [
-              if (expenseNeeded > 0)
-                _DefaultCategoryField(
-                  label: l10n.statementDefaultExpense,
-                  hint: l10n.statementPickExpense,
-                  usage: l10n.statementDefaultUsage(expenseNeeded),
-                  empty: l10n.statementNoExpenseCategories,
-                  type: CategoryType.expense,
-                  value: _expense,
-                  items: visible(CategoryType.expense),
-                  onChanged: _saving ? null : (category) => setState(() => _expense = category),
-                ),
-              if (incomeNeeded > 0)
-                _DefaultCategoryField(
-                  label: l10n.statementDefaultIncome,
-                  hint: l10n.statementPickIncome,
-                  usage: l10n.statementDefaultUsage(incomeNeeded),
-                  empty: l10n.statementNoIncomeCategories,
-                  type: CategoryType.income,
-                  value: _income,
-                  items: visible(CategoryType.income),
-                  onChanged: _saving ? null : (category) => setState(() => _income = category),
-                ),
-            ],
-          );
-
     return Scaffold(
       appBar: appBar,
       body: ResponsiveCenter(
@@ -174,7 +139,6 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     summary,
-                    if (defaults != null) ...[const SizedBox(height: AppSpacing.section), defaults],
                     const SizedBox(height: AppSpacing.section),
                     SectionTitle(l10n.statementRecords),
                     const SizedBox(height: AppSpacing.sectionTitleGap),
@@ -187,8 +151,9 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
               sliver: SliverList.separated(
                 itemCount: preview.records.length + 1,
                 separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.listItem),
-                itemBuilder: (context, index) =>
-                    index == 0 ? _HeadingTile(preview: preview) : _RecordTile(record: preview.records[index - 1]),
+                itemBuilder: (context, index) => index == 0
+                    ? _HeadingTile(preview: preview)
+                    : _RecordTile(record: preview.records[index - 1], fallbackNames: fallbackNames),
               ),
             ),
           ],
@@ -202,13 +167,9 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!preview.allPassed || !defaultsChosen) ...[
+                if (!preview.allPassed) ...[
                   Text(
-                    preview.allPassed
-                        ? l10n.statementPickDefaultsHint
-                        : preview.nothingNew
-                        ? l10n.statementNothingNew
-                        : l10n.statementFixHint,
+                    preview.nothingNew ? l10n.statementNothingNew : l10n.statementFixHint,
                     textAlign: TextAlign.center,
                     style: context.bodyText.copyWith(color: context.muted),
                   ),
@@ -224,65 +185,6 @@ class _StatementReviewScreenState extends ConsumerState<StatementReviewScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _DefaultCategoryField extends StatelessWidget {
-  const _DefaultCategoryField({
-    required this.label,
-    required this.hint,
-    required this.usage,
-    required this.empty,
-    required this.type,
-    required this.value,
-    required this.items,
-    required this.onChanged,
-  });
-
-  final String label;
-  final String hint;
-  final String usage;
-
-  /// Shown instead of the dropdown when there are no categories of [type].
-  final String empty;
-  final CategoryType type;
-  final Category? value;
-  final List<Category> items;
-  final ValueChanged<Category?>? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (items.isEmpty) ...[
-          FieldLabel(label),
-          CardLabel(empty, maxLines: 3),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: AppTextButton(
-              icon: Symbols.add_circle_rounded,
-              label: context.l10n.addCategory,
-              onPressed: onChanged == null
-                  ? null
-                  : () => context.pushNamed('new-category', queryParameters: {'type': type.name}),
-            ),
-          ),
-        ] else ...[
-          LabeledDropdown<Category>(
-            label: label,
-            icon: Symbols.category_rounded,
-            hint: hint,
-            value: value,
-            items: items,
-            labelOf: (category) => category.name,
-            onChanged: onChanged,
-          ),
-          const SizedBox(height: 4.0),
-          CardLabel(usage, maxLines: 2),
-        ],
-      ],
     );
   }
 }
@@ -350,9 +252,12 @@ class _HeadingTile extends StatelessWidget {
 }
 
 class _RecordTile extends StatelessWidget {
-  const _RecordTile({required this.record});
+  const _RecordTile({required this.record, required this.fallbackNames});
 
   final StatementRecord record;
+
+  /// The category names used for rows without a category of their own.
+  final ({String debit, String credit}) fallbackNames;
 
   @override
   Widget build(BuildContext context) {
@@ -372,7 +277,10 @@ class _RecordTile extends StatelessWidget {
           : skipped
           ? l10n.statementRowSkipped(row)
           : record.passed
-          ? l10n.statementRowWith(row, record.category?.name ?? l10n.statementUsesDefault)
+          ? l10n.statementRowWith(
+              row,
+              record.category?.name ?? (side == EntrySide.debit ? fallbackNames.debit : fallbackNames.credit),
+            )
           : l10n.statementRow(row),
       trailing: amount == null && occurredAt == null
           ? null

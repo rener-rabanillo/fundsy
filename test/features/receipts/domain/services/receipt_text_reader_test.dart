@@ -13,6 +13,7 @@ void main() {
   final now = DateTime(2026, 12, 16, 20, 0);
   final groceries = DefaultCategory.groceries.toCategory('Groceries');
   final transportation = DefaultCategory.transportation.toCategory('Transportation');
+  final fuelCategory = DefaultCategory.fuel.toCategory('Fuel');
   const refunds = Category(
     id: '01936f4e-0000-7000-8000-0000000000a3',
     type: CategoryType.income,
@@ -21,7 +22,7 @@ void main() {
     color: color,
     isHidden: false,
   );
-  final categories = [food(), groceries, transportation, salary(), refunds];
+  final categories = [food(), groceries, transportation, fuelCategory, salary(), refunds];
 
   test('reads a typical receipt: store, date and time, total, category', () {
     const text = '''
@@ -135,7 +136,7 @@ THANK YOU!''';
       categories: categories,
       now: now,
     );
-    expect(fuel.categoryId, transportation.id);
+    expect(fuel.categoryId, fuelCategory.id);
     final tie = reader.read('SHOP\nRice  50.00\nTaxi  20.00', accounts: const [], categories: categories, now: now);
     expect(tie.categoryId, isNull);
   });

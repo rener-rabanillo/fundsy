@@ -17,6 +17,7 @@ import 'package:fundsy/features/auth/presentation/pages/onboarding_screen.dart';
 import 'package:fundsy/features/auth/presentation/pages/sign_up_form.dart';
 import 'package:fundsy/features/auth/presentation/providers/auth_providers.dart';
 import 'package:fundsy/features/budgets/presentation/pages/budget_details.dart';
+import 'package:fundsy/features/plan/presentation/pages/budget_form.dart';
 import 'package:fundsy/features/calendar/presentation/pages/calendar_screen.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/pages/categories_screen.dart';
@@ -253,6 +254,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                 name: 'plan',
                 builder: (context, state) => const PlanScreen(),
                 routes: [
+                  // Before `budgets/:id`, so `new` isn't read as an id.
+                  GoRoute(
+                    parentNavigatorKey: _rootNavigatorKey,
+                    path: 'budgets/new',
+                    name: 'new-budget',
+                    builder: (context, state) => BudgetForm(
+                      month: _parseMonth(state.uri.queryParameters['month']) ?? YearMonth.fromDateTime(DateTime.now()),
+                    ),
+                  ),
                   GoRoute(
                     parentNavigatorKey: _rootNavigatorKey,
                     path: 'budgets/:id',

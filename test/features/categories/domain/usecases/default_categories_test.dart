@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
 import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
@@ -17,38 +18,108 @@ void main() {
   setUp(() => repository = FakeCategoryRepository());
 
   group('SeedDefaultCategories', () {
-    test('gives a first-time user every default category, named in their language', () async {
-      await SeedDefaultCategories(repository)(_name);
+    Iterable<String> idsOf(Iterable<DefaultCategory> categories) => categories.map((category) => category.id);
 
-      expect(repository.categories.keys, unorderedEquals(DefaultCategory.values.map((category) => category.id)));
+    test('gives a first-time user every default category, named in their language', () async {
+      final waiting = await SeedDefaultCategories(repository)(_name, hasDownloaded: true);
+
+      expect(waiting, isFalse);
+      expect(repository.categories.keys, unorderedEquals(idsOf(DefaultCategory.values)));
+      expect(repository.seededDefaultsVersion, DefaultCategory.listVersion);
       final earned = repository.categories[DefaultCategory.earnedInterestId]!;
       expect(earned.name, 'name:earnedInterest');
       expect(earned.type, CategoryType.income);
-      expect(DefaultCategory.values.where((category) => category.type == CategoryType.income), [
-        DefaultCategory.earnedInterest,
-        DefaultCategory.commission,
-        DefaultCategory.salary,
-        DefaultCategory.freelanceWork,
-      ]);
-      expect(DefaultCategory.values.where((category) => category.type == CategoryType.expense), hasLength(7));
+      expect(DefaultCategory.values.where((category) => category.type == CategoryType.income), hasLength(14));
+      expect(DefaultCategory.values.where((category) => category.type == CategoryType.expense), hasLength(30));
+      expect(repository.categories[DefaultCategory.miscellaneousId]!.type, CategoryType.expense);
     });
 
-    test('adds only Earned Interest when the user already has categories', () async {
-      await repository.add(food());
-
-      await SeedDefaultCategories(repository)(_name);
-
-      expect(repository.categories.keys, unorderedEquals([foodId, DefaultCategory.earnedInterestId]));
+    test('every default uses a catalog category icon in its color, with a unique id', () {
+      for (final category in DefaultCategory.values) {
+        final icon = AppIcons.of(category.icon);
+        expect(icon?.group, AppIconGroup.category, reason: category.name);
+        expect(category.color, icon!.color, reason: category.name);
+      }
+      expect(DefaultCategory.values.map((category) => category.id).toSet(), hasLength(DefaultCategory.values.length));
     });
 
-    test('does nothing once Earned Interest exists', () async {
-      await SeedDefaultCategories(repository)(_name);
+    test('before the first download adds only the required ones and says it is waiting', () async {
+      final waiting = await SeedDefaultCategories(repository)(_name, hasDownloaded: false);
+
+      expect(waiting, isTrue);
+      expect(repository.categories.keys, unorderedEquals(idsOf(DefaultCategory.required)));
+      expect(repository.seededDefaultsVersion, 0);
+
+      // Once the download brought nothing (a new user), the rest are added.
+      expect(await SeedDefaultCategories(repository)(_name, hasDownloaded: true), isFalse);
+      expect(repository.categories.keys, unorderedEquals(idsOf(DefaultCategory.values)));
+    });
+
+    test('an existing user gets the newer defaults once, except names they already use', () async {
+      await repository.add(food()); // their own "Food", not the default
+      final oldSalary = DefaultCategory.salary.toCategory('Salary');
+      await repository.add(
+        Category(
+          id: oldSalary.id,
+          type: oldSalary.type,
+          name: 'Salary',
+          icon: 'ic_income',
+          color: color,
+          isHidden: false,
+        ),
+      );
+      final oldBills = DefaultCategory.bills.toCategory('Bills');
+      await repository.add(
+        Category(
+          id: oldBills.id,
+          type: oldBills.type,
+          name: 'Bills',
+          icon: 'ic_receipt',
+          color: color,
+          isHidden: false,
+        ),
+      );
+      repository.edited.add(oldBills.id);
+      String nameOf(DefaultCategory category) => category == DefaultCategory.food ? 'food' : _name(category);
+
+      await SeedDefaultCategories(repository)(nameOf, hasDownloaded: true);
+
+      expect(repository.categories.containsKey(DefaultCategory.food.id), isFalse);
+      expect(repository.categories.containsKey(DefaultCategory.fuel.id), isTrue);
+      expect(repository.categories, hasLength(DefaultCategory.values.length)); // their Food replaces the default
+      // The untouched old default takes the new icon and color; the edited one keeps its own.
+      expect(repository.categories[oldSalary.id]!.icon, DefaultCategory.salary.icon);
+      expect(repository.categories[oldSalary.id]!.color, DefaultCategory.salary.color);
+      expect(repository.categories[oldSalary.id]!.name, 'Salary');
+      expect(repository.categories[oldBills.id]!.icon, 'ic_receipt');
+      expect(repository.seededDefaultsVersion, DefaultCategory.listVersion);
+    });
+
+    test("defaults the user deleted don't come back", () async {
+      await SeedDefaultCategories(repository)(_name, hasDownloaded: true);
+      repository.categories.remove(DefaultCategory.fuel.id);
       repository.calls.clear();
 
-      await SeedDefaultCategories(repository)(_name);
+      await SeedDefaultCategories(repository)(_name, hasDownloaded: true);
 
+      expect(repository.categories.containsKey(DefaultCategory.fuel.id), isFalse);
       expect(repository.calls, isEmpty);
     });
+
+    test('brings back a required one even when the list is current', () async {
+      await SeedDefaultCategories(repository)(_name, hasDownloaded: true);
+      repository.categories.remove(DefaultCategory.otherIncomeId);
+
+      await SeedDefaultCategories(repository)(_name, hasDownloaded: true);
+
+      expect(repository.categories.containsKey(DefaultCategory.otherIncomeId), isTrue);
+    });
+  });
+
+  test('Other Income and Miscellaneous are protected like Earned Interest', () {
+    expect(DefaultCategory.isProtected(DefaultCategory.otherIncomeId), isTrue);
+    expect(DefaultCategory.isProtected(DefaultCategory.miscellaneousId), isTrue);
+    expect(DefaultCategory.isProtected(DefaultCategory.salary.id), isFalse);
   });
 
   group('Earned Interest is protected', () {

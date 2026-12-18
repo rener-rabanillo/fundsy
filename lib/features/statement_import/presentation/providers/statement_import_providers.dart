@@ -19,6 +19,8 @@ final previewStatementProvider = FutureProvider<PreviewStatement>(
 );
 
 final importStatementProvider = FutureProvider<ImportStatement>((ref) async {
+  // Rows without a category go to Miscellaneous or Other Income, added here.
+  await ref.watch(defaultCategoriesProvider.future);
   final categories = ref.watch(categoryRepositoryProvider);
   return ImportStatement(
     await ref.watch(transactionRepositoryProvider.future),

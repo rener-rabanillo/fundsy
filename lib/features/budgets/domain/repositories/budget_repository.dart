@@ -2,7 +2,8 @@ import 'package:fundsy/core/domain/year_month.dart';
 import 'package:fundsy/features/budgets/domain/entities/budget.dart';
 
 abstract interface class BudgetRepository {
-  /// One budget per visible expense category for [month], sorted by name.
+  /// The budgets the user has added by [month] (a budget carries over to
+  /// later months), sorted by name. Categories without one aren't budgets.
   /// Hidden categories are left out; their transactions and funding are kept.
   Future<List<Budget>> getForMonth(YearMonth month);
 

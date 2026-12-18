@@ -320,10 +320,18 @@ class SquareRadioCard extends StatelessWidget {
 
 /// A card-styled row with a label, an optional description and a switch.
 class SwitchField extends StatelessWidget {
-  const SwitchField({super.key, required this.title, required this.value, required this.onChanged, this.description});
+  const SwitchField({
+    super.key,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    this.description,
+    this.descriptionMaxLines = 3,
+  });
 
   final String title;
   final String? description;
+  final int descriptionMaxLines;
   final bool value;
   final ValueChanged<bool>? onChanged;
 
@@ -340,7 +348,7 @@ class SwitchField extends StatelessWidget {
         activeThumbColor: context.onAccent,
         activeTrackColor: context.accent,
         title: CardTitle(title),
-        subtitle: description == null ? null : CardLabel(description!, maxLines: 3),
+        subtitle: description == null ? null : CardLabel(description!, maxLines: descriptionMaxLines),
       ),
     );
   }

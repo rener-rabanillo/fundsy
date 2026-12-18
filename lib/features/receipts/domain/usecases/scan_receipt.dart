@@ -28,18 +28,41 @@ class ScanReceipt {
   /// How far back earlier purchases are looked up for the store's category.
   static const historyLength = Duration(days: 365);
 
+  /// Reads the photo and interprets it: [readText] then [interpret].
   Future<ReceiptInterpretation> call(
     String imagePath, {
     required List<Account> accounts,
     required List<Category> categories,
     required String languageCode,
     DateTime? now,
-  }) async {
-    final at = now ?? DateTime.now();
+  }) async => interpret(
+    await readText(imagePath),
+    accounts: accounts,
+    categories: categories,
+    languageCode: languageCode,
+    now: now,
+  );
+
+  /// The text printed on the receipt photo at [imagePath], read on the
+  /// device. Throws `receiptNoText` when there is none.
+  Future<String> readText(String imagePath) async {
     final text = (await _repository.recognizeText(imagePath)).trim();
     if (text.isEmpty) {
       throw const RuleViolationException('No text was found on the receipt.', code: AppErrorCode.receiptNoText);
     }
+    return text;
+  }
+
+  /// Turns the receipt's [text] into transaction details: read on the device
+  /// first, the server's AI only for what that missed.
+  Future<ReceiptInterpretation> interpret(
+    String text, {
+    required List<Account> accounts,
+    required List<Category> categories,
+    required String languageCode,
+    DateTime? now,
+  }) async {
+    final at = now ?? DateTime.now();
     final choices = accounts.where((account) => !account.isClosed).toList(growable: false);
     final visible = categories.where((category) => !category.isHidden).toList(growable: false);
 

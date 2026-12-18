@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/widgets/app_button.dart';
 import 'package:fundsy/core/widgets/app_design.dart';
@@ -45,14 +46,16 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
   late final _nameController = TextEditingController(text: widget.category?.name);
   late CategoryType _type = widget.category?.type ?? widget.initialType;
   late String? _icon = widget.category?.icon;
-  late Color _color = widget.category?.color ?? AppColors.primary;
   bool _showIconError = false;
   bool _saving = false;
 
   bool get _isEditing => widget.category != null;
 
-  /// Earned Interest keeps its name; its icon and color can change.
+  /// The categories Fundsy needs keep their name; their icon can change.
   bool get _nameLocked => _isEditing && DefaultCategory.isProtected(widget.category!.id);
+
+  /// The icon's own color; a legacy icon keeps the category's color.
+  Color get _color => AppIcons.colorOf(_icon ?? '', fallback: widget.category?.color ?? AppColors.primary);
 
   @override
   void dispose() {
@@ -61,18 +64,13 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
   }
 
   Future<void> _pickIcon() async {
-    final icon = await showIconPicker(context, selected: _icon, color: _color);
+    final icon = await showIconPicker(context, group: AppIconGroup.category, selected: _icon);
     if (icon != null) {
       setState(() {
         _icon = icon;
         _showIconError = false;
       });
     }
-  }
-
-  Future<void> _pickColor() async {
-    final color = await showColorPickerDialog(context, _color);
-    if (color != null) setState(() => _color = color);
   }
 
   Future<void> _submit() async {
@@ -199,10 +197,6 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
                   style: context.textStyles.bodySmall!.copyWith(color: context.colors.error),
                 ),
               ],
-              const SizedBox(height: 24.0),
-              Text(context.l10n.commonColor, style: labelStyle),
-              const SizedBox(height: 8.0),
-              ColorPickerField(color: _color, onPressed: _saving ? null : _pickColor),
             ],
           ),
         ),

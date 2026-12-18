@@ -1,4 +1,5 @@
 import 'package:fundsy/core/exceptions/app_exception.dart';
+import 'package:fundsy/features/categories/domain/default_categories.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/domain/repositories/category_repository.dart';
 import 'package:fundsy/features/statement_import/domain/entities/statement_preview.dart';
@@ -9,7 +10,8 @@ import 'package:fundsy/features/transactions/domain/validators/transaction_valid
 
 /// Saves every new record of a validated statement to [accountId] as
 /// standard transactions, all or nothing. Rows already imported are skipped. Debits become expenses and credits income:
-/// a record's own category wins, otherwise the default for its side. Each
+/// a record's own category wins, otherwise Miscellaneous (debits) or Other
+/// Income (credits), the protected [DefaultCategory.required] ones. Each
 /// row keeps its fingerprint (its ID is derived from it), so the next
 /// preview of the same rows marks them as already imported.
 class ImportStatement {
@@ -21,14 +23,9 @@ class ImportStatement {
 
   /// Returns the number of transactions saved (skipped rows not counted). Throws
   /// [RuleViolationException] when a record failed validation, and
-  /// [ArgumentError] when a needed default category is missing or of the
-  /// wrong type.
-  Future<int> call(
-    String accountId,
-    StatementPreview preview, {
-    String? expenseCategoryId,
-    String? incomeCategoryId,
-  }) async {
+  /// [StateError] when Miscellaneous or Other Income is missing (they're
+  /// added at launch, so this means the default categories haven't run).
+  Future<int> call(String accountId, StatementPreview preview) async {
     if (!preview.allPassed || preview.newRecords.any((record) => record.fingerprint == null)) {
       throw const RuleViolationException(
         'Fix the records that failed before importing.',
@@ -37,10 +34,10 @@ class ImportStatement {
     }
     final expense = preview.needingDefault(EntrySide.debit) == 0
         ? null
-        : await _requireDefault(expenseCategoryId, CategoryType.expense, 'expenseCategoryId');
+        : await _requireDefault(DefaultCategory.miscellaneous);
     final income = preview.needingDefault(EntrySide.credit) == 0
         ? null
-        : await _requireDefault(incomeCategoryId, CategoryType.income, 'incomeCategoryId');
+        : await _requireDefault(DefaultCategory.otherIncome);
 
     final transactions = <Transaction>[
       for (final record in preview.newRecords)
@@ -62,15 +59,9 @@ class ImportStatement {
     return transactions.length;
   }
 
-  Future<Category> _requireDefault(String? id, CategoryType type, String name) async {
-    if (id == null || id.trim().isEmpty) {
-      throw ArgumentError('Pick a default ${type.name} category.', name);
-    }
-    final category = await _categories.getById(id);
-    if (category == null) throw StateError('Category not found: $id');
-    if (category.type != type) {
-      throw ArgumentError.value(id, name, 'The default category must be an ${type.name} category.');
-    }
+  Future<Category> _requireDefault(DefaultCategory fallback) async {
+    final category = await _categories.getById(fallback.id);
+    if (category == null) throw StateError('Category not found: ${fallback.id}');
     return category;
   }
 }

@@ -117,6 +117,14 @@ class SyncStore {
     return rows.isEmpty ? 0 : rows.first['value'] as int;
   }
 
+  /// Whether this device has applied a pull since its data was erased (or
+  /// since [restartPull]): every pull stores a cursor, even an empty one.
+  Future<bool> hasPulled() async {
+    final database = await _database;
+    final rows = await database.query('sync_state', columns: ['key'], where: 'key = ?', whereArgs: [_cursorKey]);
+    return rows.isNotEmpty;
+  }
+
   /// The next pull starts from 0 (everything), e.g. to restore records whose
   /// local delete was dropped.
   Future<void> restartPull() async {

@@ -10,6 +10,7 @@ import 'package:fundsy/core/network/connection_monitor.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
 import 'package:fundsy/core/sync/outbox_queue.dart';
 import 'package:fundsy/core/sync/sync_service.dart';
+import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/preferences/data/datasources/preferences_local_datasource.dart';
 import 'package:fundsy/features/preferences/presentation/providers/preferences_providers.dart';
 import 'package:fundsy/features/reminders/presentation/providers/reminder_providers.dart';
@@ -179,6 +180,7 @@ class AutomationController extends Notifier<AutomationState> {
       if (!ref.mounted) return;
       state = state.copyWith(lastSync: report.status);
       _refreshSynced(report.entityTypes);
+      _seedAfterFirstDownload(report.status);
       if (report.status == SyncPushResult.offline) {
         // Let WorkManager push as soon as there is a connection, even if the
         // app is closed by then.
@@ -196,6 +198,15 @@ class AutomationController extends Notifier<AutomationState> {
   /// their screens by themselves (`reloadOnChanges`).
   void _refreshSynced(Set<String> types) {
     if (types.contains('preferences')) unawaited(ref.read(preferencesProvider.notifier).reload());
+  }
+
+  /// On a phone that hadn't downloaded the user's data yet, the default
+  /// categories wait for it (`SeedDefaultCategories`): run them again once a
+  /// sync reached the server (also when an earlier background sync did the
+  /// download).
+  void _seedAfterFirstDownload(SyncPushResult status) {
+    if (status != SyncPushResult.pushed && status != SyncPushResult.upToDate) return;
+    if (ref.read(defaultCategoriesProvider).value ?? false) ref.invalidate(defaultCategoriesProvider);
   }
 
   /// The upcoming list depends on the clock as well as the data (what's due

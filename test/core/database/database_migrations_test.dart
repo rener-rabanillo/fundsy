@@ -20,9 +20,19 @@ void main() {
   });
   tearDown(() => directory.delete(recursive: true));
 
-  /// The latest schema without version 3's `transactions.import_fingerprint`.
+  /// [statement] as it was before version 6: no `ends_budget` or
+  /// `amount_released` on budget allocations, and a money bag without them.
+  String toVersion5(String statement) => statement
+      .replaceAll('${DatabaseSchema.budgetAllocationsEndsBudgetColumn},', '')
+      .replaceAll('${DatabaseSchema.budgetAllocationsAmountReleasedColumn},', '')
+      .replaceAll('SUM(amount_funded - amount_released)', 'SUM(amount_funded)');
+
+  /// The version 5 schema.
+  List<String> version5Statements() => [for (final statement in DatabaseSchema.statements) toVersion5(statement)];
+
+  /// The version 5 schema without version 3's `transactions.import_fingerprint`.
   List<String> version2Statements() => [
-    for (final statement in DatabaseSchema.statements)
+    for (final statement in version5Statements())
       if (statement != DatabaseSchema.transactionsImportFingerprintIndex)
         statement.replaceAll('${DatabaseSchema.transactionsImportFingerprintColumn},', ''),
   ];
@@ -139,7 +149,7 @@ void main() {
       options: OpenDatabaseOptions(
         version: 4,
         onCreate: (db, version) async {
-          for (final statement in DatabaseSchema.statements) {
+          for (final statement in version5Statements()) {
             await db.execute(toVersion4(statement));
           }
         },
@@ -161,6 +171,58 @@ void main() {
       "SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name",
     );
     await fresh.close();
+    expect(views, freshViews);
+  });
+
+  test('version 5 → 6 adds the budget end columns like a fresh install and keeps the money bag', () async {
+    final v5 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 5,
+        onCreate: (db, version) async {
+          for (final statement in version5Statements()) {
+            await db.execute(statement);
+          }
+        },
+      ),
+    );
+    final categoryId = DbCodecs.encodeId(IdGenerator.newId());
+    await v5.insert('categories', {
+      'id': categoryId,
+      'type': 'expense',
+      'name': 'Food',
+      'icon': 'cat_food',
+      'color': 0,
+    });
+    await v5.insert('monthly_budget_allocations', {
+      'id': DbCodecs.encodeId(IdGenerator.newId()),
+      'category_id': categoryId,
+      'category_type': 'expense',
+      'month': '2026-12',
+      'amount_funded': 1500,
+    });
+    expect((await v5.query('money_bag')).single['amount'], -1500);
+    await v5.close();
+
+    final migrated = AppDatabase(databaseFactory: databaseFactoryFfi, path: path);
+    final db = await migrated.database;
+    final row = (await db.query('monthly_budget_allocations')).single;
+    expect(row, containsPair('ends_budget', 0));
+    expect(row, containsPair('amount_released', 0));
+    expect((await db.query('money_bag')).single['amount'], -1500);
+    final columns = (await db.rawQuery('PRAGMA table_info(monthly_budget_allocations)')).map((c) => c['name']).toList();
+    final views = await db.rawQuery("SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name");
+    await migrated.close();
+
+    final fresh = AppDatabase(databaseFactory: databaseFactoryFfi, path: inMemoryDatabasePath);
+    final freshDb = await fresh.database;
+    final freshColumns = (await freshDb.rawQuery('PRAGMA table_info(monthly_budget_allocations)'))
+        .map((c) => c['name'])
+        .toList();
+    final freshViews = await freshDb.rawQuery("SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name");
+    await fresh.close();
+    expect(columns, freshColumns);
+    expect(columns.sublist(columns.length - 2), ['ends_budget', 'amount_released']);
     expect(views, freshViews);
   });
 

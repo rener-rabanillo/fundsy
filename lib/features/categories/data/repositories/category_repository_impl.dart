@@ -27,8 +27,17 @@ class CategoryRepositoryImpl implements CategoryRepository {
   }
 
   @override
-  Future<void> addMissing(List<Category> categories) =>
-      _localDataSource.insertMissing(categories.map(CategoryModel.fromEntity).toList(growable: false));
+  Future<void> addMissing(List<Category> categories, {int? defaultsVersion}) => _localDataSource.insertMissing(
+    categories.map(CategoryModel.fromEntity).toList(growable: false),
+    defaultsVersion: defaultsVersion,
+  );
+
+  @override
+  Future<int> defaultsVersion() => _localDataSource.defaultsVersion();
+
+  @override
+  Future<void> restyleUntouched(List<Category> categories) =>
+      _localDataSource.restyleUntouched(categories.map(CategoryModel.fromEntity).toList(growable: false));
 
   @override
   Future<void> update(Category category) async {
@@ -46,11 +55,8 @@ class CategoryRepositoryImpl implements CategoryRepository {
   Future<int> countTransactions(String id) => _localDataSource.countTransactions(DbCodecs.encodeId(id));
 
   @override
-  Future<void> delete(String id, {String? replacementId}) async {
-    final success = await _localDataSource.delete(
-      DbCodecs.encodeId(id),
-      replacementId: DbCodecs.encodeIdOrNull(replacementId),
-    );
+  Future<void> delete(String id) async {
+    final success = await _localDataSource.delete(DbCodecs.encodeId(id));
     if (!success) throw StateError('Category not found: $id');
   }
 }

@@ -44,6 +44,23 @@
     }
   },
   "deleteAccountInProgress": "Deleting your account…",
+  "resetData": "Reset data",
+  "resetDataTitle": "Reset all your data?",
+  "resetDataBody": "This erases every account, transaction, budget, goal, scheduled transaction, reminder and category, on this phone and on every other phone where you use Fundsy. You start again with the default categories. You stay logged in, and your name and preferences stay.",
+  "resetDataWarning": "This can’t be undone.",
+  "resetDataConfirmWord": "RESET",
+  "resetDataTypeToConfirm": "Type {word} to confirm",
+  "@resetDataTypeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "resetDataConfirm": "Reset",
+  "resetDataInProgress": "Resetting your data…",
+  "resetDataDone": "Your data was reset.",
+  "resetDataFailed": "Couldn’t reset your data. Please try again.",
   "logOutUploading": "Saving your latest changes…",
   "logOutInProgress": "Logging out…",
   "waitAMomentHint": "This may take a moment.",
@@ -238,7 +255,6 @@
     }
   },
   "errorCategoryTypeLocked": "A category’s type can’t be changed.",
-  "errorReplacementTypeMismatch": "Pick a category of the same type.",
   "errorCategoryInTransactions": "{count, plural, =1{This category is used in 1 transaction.} other{This category is used in {count} transactions.}}",
   "@errorCategoryInTransactions": {
     "placeholders": {
@@ -472,7 +488,6 @@
   "commonBack": "Back",
   "commonName": "Name",
   "commonIcon": "Icon",
-  "commonColor": "Color",
   "commonCustom": "Custom",
   "chooseAnIcon": "Choose an icon",
   "validationEnterAmount": "Enter an amount.",
@@ -1207,7 +1222,7 @@
   "goals": "Goals",
   "budgetsLoadFailed": "Couldn’t load your budgets.",
   "noBudgetsYet": "No budgets yet",
-  "noBudgetsYetBody": "Each expense category gets a budget. Tap “Add category” to create one.",
+  "noBudgetsYetBody": "Tap “Add budget” to set aside money for an expense category. A budget carries over to the months after.",
   "addGoal": "Add goal",
   "goalsLoadFailed": "Couldn’t load your goals.",
   "noGoalsYet": "No goals yet",
@@ -1288,46 +1303,6 @@
       }
     }
   },
-  "cannotDeleteNeedsReplacement": "“{name}” has {transactions}. Add another {type} category first so they can be moved there.",
-  "@cannotDeleteNeedsReplacement": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "transactions": {
-        "type": "String"
-      },
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "moveDataBeforeDeleting": "Move data before deleting",
-  "moveDataBody": "“{name}” has {transactions}. Choose a category to move them to.",
-  "@moveDataBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "transactions": {
-        "type": "String"
-      }
-    }
-  },
-  "moveDataBodyExpense": "“{name}” has {transactions}. Choose a category to move them and its budget funds to.",
-  "@moveDataBodyExpense": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "transactions": {
-        "type": "String"
-      }
-    }
-  },
-  "chooseCategory": "Choose a category.",
-  "moveToEllipsis": "Move to…",
-  "moveAndDelete": "Move & delete",
   "newCategory": "New category",
   "categoryNameHint": "e.g. Groceries",
   "enterCategoryName": "Enter a category name.",
@@ -1345,10 +1320,8 @@
   "showCategory": "Show category",
   "deleteCategoryConfirm": "Are you sure you want to delete this category?",
   "cannotDeleteCategory": "Can’t delete category",
-  "pickAColor": "Pick a color",
   "select": "Select",
   "chooseIcon": "Choose icon",
-  "iconsLoadFailed": "Couldn’t load the icons.",
   "voiceUnavailable": "Voice search isn’t available. Allow Fundsy to use the microphone and try again.",
   "voiceStopped": "Voice search stopped. Try again.",
   "voiceNoMatch": "Didn’t catch that. Tap the microphone and try again.",
@@ -1444,6 +1417,9 @@
   "capturePhoto": "Take photo",
   "openGallery": "Choose from gallery",
   "readingReceipt": "Reading your receipt…",
+  "receiptTextTitle": "Text found on the receipt",
+  "receiptTextHint": "This is what Fundsy read from your photo. Tap Confirm to fill in the transaction with it.",
+  "receiptTextConfirm": "Confirm",
   "receiptScanned": "Check the details from your receipt before saving.",
   "errorReceiptNoText": "No text was found. Try again with the whole receipt in view and good lighting.",
   "errorReceiptUnreadable": "Couldn’t read the receipt’s details. Try a clearer photo.",
@@ -1509,23 +1485,8 @@
       }
     }
   },
-  "statementDefaultCategories": "Default categories",
-  "statementDefaultExpense": "Money out (debit)",
-  "statementDefaultIncome": "Money in (credit)",
-  "statementPickExpense": "Pick an expense category",
-  "statementPickIncome": "Pick an income category",
-  "statementDefaultUsage": "{count, plural, =1{Used for 1 transaction without a category} other{Used for {count} transactions without a category}}",
-  "@statementDefaultUsage": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "statementRecords": "Transactions",
-  "statementUsesDefault": "Default category",
   "statementFixHint": "Fix the rows that failed in your file, then choose it again.",
-  "statementPickDefaultsHint": "Pick the default categories to continue.",
   "statementConfirm": "{count, plural, =1{Import 1 transaction} other{Import {count} transactions}}",
   "@statementConfirm": {
     "placeholders": {
@@ -1627,8 +1588,6 @@
   "errorStatementTooLarge": "The file is larger than 5 MB.",
   "errorStatementUnreadable": "This file can’t be read. Make sure it’s a CSV file.",
   "errorStatementNotReady": "Fix the rows that failed before importing.",
-  "statementNoExpenseCategories": "You have no expense categories yet. Add one to continue.",
-  "statementNoIncomeCategories": "You have no income categories yet. Add one to continue.",
   "statementPasswordTitle": "Password required",
   "statementPasswordBody": "This PDF is protected. Enter the password your bank gave you.",
   "statementPasswordLabel": "PDF password",
@@ -1642,6 +1601,7 @@
   "defaultCategoryCommission": "Commission",
   "defaultCategorySalary": "Salary",
   "defaultCategoryFreelanceWork": "Freelance Work",
+  "defaultCategoryOtherIncome": "Other Income",
   "defaultCategoryBills": "Bills",
   "defaultCategoryClothing": "Clothing",
   "defaultCategoryEducation": "Education",
@@ -1649,8 +1609,9 @@
   "defaultCategoryFood": "Food",
   "defaultCategoryGroceries": "Groceries",
   "defaultCategoryTransportation": "Transportation",
-  "errorCategoryProtectedDelete": "Earned Interest can’t be deleted: every account’s interest is posted there.",
-  "errorCategoryProtectedRename": "Earned Interest can’t be renamed. You can still change its icon and color.",
+  "defaultCategoryMiscellaneous": "Miscellaneous",
+  "errorCategoryProtectedDelete": "Fundsy needs this category for earned interest or imported statements, so it can’t be deleted.",
+  "errorCategoryProtectedRename": "Fundsy needs this category, so it can’t be renamed. You can still change its icon and color.",
   "categoryNameLocked": "Every account’s interest is posted here, so its name can’t change. You can still change its icon and color.",
   "errorBiometricNotEnrolled": "Set up a fingerprint or face unlock in your phone’s settings first.",
   "errorBiometricUnsupported": "This phone doesn’t support fingerprint or face unlock.",
@@ -2341,5 +2302,150 @@
   "resetPasswordAction": "Reset password",
   "passwordResetDone": "Password updated. Log in with your new password.",
   "errorSamePassword": "The new password can’t be the same as your old password.",
-  "errorResetExpired": "This reset has expired. Request a new code and try again."
+  "errorResetExpired": "This reset has expired. Request a new code and try again.",
+  "iconPickerCustomIcons": "Icons",
+  "iconPickerBanksAndWallets": "Banks and e-wallets",
+  "brandInterestDescription": "We’ll use {bank}’s usual savings interest: {rate}% a year, paid {cycle}.",
+  "@brandInterestDescription": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "brandInterestWithMinimum": "We’ll use {bank}’s usual savings interest: {rate}% a year, paid {cycle}, on balances of {amount} or more.",
+  "@brandInterestWithMinimum": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "brandNoInterest": "{bank} wallets don’t earn interest, so none is recorded.",
+  "@brandNoInterest": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      }
+    }
+  },
+  "brandInterestUseOwn": "Use my own interest details",
+  "brandInterestUsePreset": "Use {bank}’s usual interest",
+  "@brandInterestUsePreset": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultCategoryBonus": "Bonus & 13th Month",
+  "defaultCategoryBusinessIncome": "Business Income",
+  "defaultCategoryInvestmentReturns": "Investment Returns",
+  "defaultCategoryRentalIncome": "Rental Income",
+  "defaultCategoryAllowance": "Allowance",
+  "defaultCategoryRemittancesReceived": "Remittances Received",
+  "defaultCategoryPension": "Pension",
+  "defaultCategoryGiftsReceived": "Gifts Received",
+  "defaultCategoryRefunds": "Refunds & Reimbursements",
+  "defaultCategoryFuel": "Fuel",
+  "defaultCategoryRentHousing": "Rent & Housing",
+  "defaultCategoryElectricity": "Electricity",
+  "defaultCategoryWater": "Water",
+  "defaultCategoryInternetPhone": "Internet & Phone",
+  "defaultCategoryMobileLoad": "Mobile Load",
+  "defaultCategoryHealth": "Health & Medical",
+  "defaultCategoryInsurance": "Insurance",
+  "defaultCategoryKids": "Kids & Childcare",
+  "defaultCategoryFamilySupport": "Family Support",
+  "defaultCategoryPersonalCare": "Personal Care",
+  "defaultCategorySubscriptions": "Subscriptions",
+  "defaultCategoryShopping": "Shopping",
+  "defaultCategoryTravel": "Travel",
+  "defaultCategoryGiftsDonations": "Gifts & Donations",
+  "defaultCategoryPets": "Pets",
+  "defaultCategoryHomeMaintenance": "Home Maintenance",
+  "defaultCategoryGovernmentContributions": "Government Contributions",
+  "defaultCategoryTaxesFees": "Taxes & Fees",
+  "defaultCategoryCreditCardPayments": "Credit Card Payments",
+  "defaultCategoryLoanPayments": "Loan Payments",
+  "defaultCategorySavings": "Savings & Investments",
+  "cannotDeleteHasTransactions": "“{name}” has {transactions}, so it can’t be deleted.",
+  "@cannotDeleteHasTransactions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "transactions": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotDeleteHideInstead": "You can hide it instead: its transactions are kept, and it’s left out of your lists. Bring it back anytime from the Categories page.",
+  "addBudget": "Add budget",
+  "newBudget": "New budget",
+  "budgetStartsIn": "This budget starts in {month} and carries over to the months after.",
+  "@budgetStartsIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCategoryLabel": "Expense category",
+  "budgetChooseCategory": "Choose a category",
+  "budgetCategoryRequired": "Choose an expense category.",
+  "budgetNoCategoriesLeft": "Every expense category already has a budget.",
+  "allocateFunds": "Allocate funds",
+  "leftInMoneyBag": "Left in Money bag",
+  "errorBudgetExists": "This category already has a budget.",
+  "removeBudget": "Remove budget",
+  "removeBudgetShort": "Remove",
+  "removeBudgetTitle": "Remove budget?",
+  "removeBudgetBody": "The “{name}” budget leaves your budgets from {month} on. Its funds for {month} and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.",
+  "@removeBudgetBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRemovedPlainSnack": "Budget removed.",
+  "budgetRemovedSnack": "Budget removed. {amount} went back to the Money bag.",
+  "@budgetRemovedSnack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errorBudgetHasTransactions": "{count, plural, =1{This budget has 1 transaction in {month}, so it can’t be removed.} other{This budget has {count} transactions in {month}, so it can’t be removed.}}",
+  "@errorBudgetHasTransactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotRemoveBudget": "Can’t remove budget"
 }

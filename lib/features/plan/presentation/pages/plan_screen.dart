@@ -114,8 +114,8 @@ class _BudgetsTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final addButton = AddItemButton(
-      label: context.l10n.addCategory,
-      onPressed: () => context.pushNamed('new-category', queryParameters: {'type': 'expense', 'lockType': 'true'}),
+      label: context.l10n.addBudget,
+      onPressed: () => context.pushNamed('new-budget', queryParameters: {'month': '$month'}),
     );
 
     return RefreshIndicator(

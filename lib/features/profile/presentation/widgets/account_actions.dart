@@ -1,12 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/core/exceptions/app_exception.dart';
+import 'package:fundsy/core/widgets/app_design.dart';
+import 'package:fundsy/core/widgets/app_text_field.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/features/auth/presentation/providers/auth_providers.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
+import 'package:fundsy/features/profile/presentation/providers/profile_providers.dart';
+import 'package:fundsy/l10n/enum_labels.dart';
 import 'package:fundsy/l10n/error_messages.dart';
 import 'package:fundsy/l10n/l10n.dart';
 
@@ -95,6 +100,93 @@ Future<void> confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
       error is AppException
           ? l10n.deleteAccountFailedReason(appErrorMessage(context, error))
           : l10n.deleteAccountFailed,
+    );
+  }
+}
+
+/// Asks (the user types the confirmation word, since this can't be undone
+/// and reaches every device), then erases every financial record and creates
+/// the default categories again, behind a progress dialog. The deletes are
+/// uploaded in the background like any other change.
+Future<void> confirmResetData(BuildContext context, WidgetRef ref) async {
+  final l10n = context.l10n;
+  final confirmed = await showDialog<bool>(context: context, builder: (context) => const _ResetDataDialog());
+  if (confirmed != true || !context.mounted) return;
+
+  final reset = ref.read(resetAppDataProvider);
+  try {
+    await _whileBusy(
+      context,
+      title: l10n.resetDataInProgress,
+      work: () => reset((category) => category.l10nName(l10n)),
+      rethrowErrors: true,
+    );
+    requestAutomationRun(ref);
+    if (context.mounted) showCategorySnackBar(context, l10n.resetDataDone);
+  } catch (_) {
+    if (context.mounted) showCategorySnackBar(context, l10n.resetDataFailed);
+  }
+}
+
+/// Explains what is erased, and enables Reset only once the confirmation word
+/// is typed.
+class _ResetDataDialog extends StatefulWidget {
+  const _ResetDataDialog();
+
+  @override
+  State<_ResetDataDialog> createState() => _ResetDataDialogState();
+}
+
+class _ResetDataDialogState extends State<_ResetDataDialog> {
+  final _word = TextEditingController();
+
+  @override
+  void dispose() {
+    _word.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final matches = _word.text.trim().toUpperCase() == l10n.resetDataConfirmWord.toUpperCase();
+    return CategoryDialog(
+      title: l10n.resetDataTitle,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.resetDataBody, style: context.textStyles.bodyMedium!.copyWith(color: context.muted)),
+            const SizedBox(height: 16.0),
+            Text(
+              l10n.resetDataWarning,
+              style: context.textStyles.bodyMedium!.copyWith(color: context.colors.error, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 16.0),
+            AppTextField(
+              controller: _word,
+              label: l10n.resetDataTypeToConfirm(l10n.resetDataConfirmWord),
+              leadingIcon: Symbols.warning_rounded,
+              textCapitalization: TextCapitalization.characters,
+              autofocus: true,
+              onChanged: (_) => setState(() {}),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        CategoryDialogAction(label: l10n.commonCancel, onPressed: () => Navigator.of(context).pop(false)),
+        TextButton(
+          onPressed: matches ? () => Navigator.of(context).pop(true) : null,
+          style: TextButton.styleFrom(
+            foregroundColor: context.colors.error,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
+            textStyle: context.textButtonStyle,
+          ),
+          child: Text(l10n.resetDataConfirm),
+        ),
+      ],
     );
   }
 }

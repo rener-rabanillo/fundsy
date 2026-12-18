@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money2/money2.dart';
 import 'package:fundsy/app/background/automation_controller.dart';
 import 'package:fundsy/app/themes/app_colors.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 import 'package:fundsy/core/domain/frequency.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
@@ -74,7 +75,6 @@ class _GoalFormState extends ConsumerState<GoalForm> {
 
   late final _name = TextEditingController(text: _existing?.name);
   late String? _icon = _existing?.icon;
-  late Color _color = _existing?.color ?? AppColors.primary;
   bool _showIconError = false;
   late final _target = TextEditingController(text: _existing == null ? null : _moneyText(_existing.targetAmount));
 
@@ -143,19 +143,17 @@ class _GoalFormState extends ConsumerState<GoalForm> {
     }
   }
 
+  /// The icon's own color; a legacy icon keeps the goal's color.
+  Color get _color => AppIcons.colorOf(_icon ?? '', fallback: _existing?.color ?? AppColors.primary);
+
   Future<void> _pickIcon() async {
-    final icon = await showIconPicker(context, selected: _icon, color: _color);
+    final icon = await showIconPicker(context, group: AppIconGroup.goal, selected: _icon);
     if (icon != null) {
       setState(() {
         _icon = icon;
         _showIconError = false;
       });
     }
-  }
-
-  Future<void> _pickColor() async {
-    final color = await showColorPickerDialog(context, _color);
-    if (color != null) setState(() => _color = color);
   }
 
   Future<void> _submit(Currency currency) async {
@@ -344,9 +342,6 @@ class _GoalFormState extends ConsumerState<GoalForm> {
           const SizedBox(height: 8.0),
           Text(context.l10n.chooseAnIcon, style: context.textStyles.bodySmall!.copyWith(color: context.colors.error)),
         ],
-        gap,
-        FieldLabel(context.l10n.commonColor),
-        ColorPickerField(color: _color, onPressed: _saving ? null : _pickColor),
         gap,
         AppTextField(
           controller: _target,
