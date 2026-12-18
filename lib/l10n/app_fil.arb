@@ -45,7 +45,7 @@
   "deleteAccountInProgress": "Binubura ang iyong account…",
   "resetData": "I-reset ang data",
   "resetDataTitle": "I-reset ang lahat ng data mo?",
-  "resetDataBody": "Buburahin nito ang bawat account, transaksyon, budget, goal, naka-iskedyul na transaksyon, paalala at kategorya, sa phone na ito at sa bawat iba pang phone kung saan mo ginagamit ang Fundsy. Magsisimula ka ulit sa mga default na kategorya. Mananatili kang naka-log in, at mananatili ang pangalan at mga preference mo.",
+  "resetDataBody": "Babalik ang Fundsy sa dati, gaya noong nagsimula ka. Mananatili kang naka-log in.",
   "resetDataWarning": "Hindi na ito maibabalik.",
   "resetDataConfirmWord": "RESET",
   "resetDataTypeToConfirm": "I-type ang {word} para kumpirmahin",

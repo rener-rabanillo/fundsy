@@ -283,7 +283,7 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
         ),
       ),
       actions: [
-        CategoryDialogAction(label: l10n.commonCancel, onPressed: () => Navigator.of(context).pop(false)),
+        CategoryDialogAction(label: l10n.commonCancel, onPressed: () => Navigator.of(context).pop()),
         TextButton(
           onPressed: ready ? () => Navigator.of(context).pop((word: _word.text, password: _password.text)) : null,
           style: TextButton.styleFrom(

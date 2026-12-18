@@ -156,7 +156,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'Buburahin nito ang bawat account, transaksyon, budget, goal, naka-iskedyul na transaksyon, paalala at kategorya, sa phone na ito at sa bawat iba pang phone kung saan mo ginagamit ang Fundsy. Magsisimula ka ulit sa mga default na kategorya. Mananatili kang naka-log in, at mananatili ang pangalan at mga preference mo.';
+      'Babalik ang Fundsy sa dati, gaya noong nagsimula ka. Mananatili kang naka-log in.';
 
   @override
   String get resetDataWarning => 'Hindi na ito maibabalik.';

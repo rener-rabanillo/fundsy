@@ -52,7 +52,7 @@
   "deleteAccountInProgress": "Deleting your account…",
   "resetData": "Reset data",
   "resetDataTitle": "Reset all your data?",
-  "resetDataBody": "This erases every account, transaction, budget, goal, scheduled transaction, reminder and category, on this phone and on every other phone where you use Fundsy. You start again with the default categories. You stay logged in, and your name and preferences stay.",
+  "resetDataBody": "Fundsy goes back to how it was when you started. You stay logged in.",
   "resetDataWarning": "This can’t be undone.",
   "resetDataConfirmWord": "RESET",
   "resetDataTypeToConfirm": "Type {word} to confirm",

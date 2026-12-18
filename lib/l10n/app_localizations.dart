@@ -368,7 +368,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetDataBody.
   ///
   /// In en, this message translates to:
-  /// **'This erases every account, transaction, budget, goal, scheduled transaction, reminder and category, on this phone and on every other phone where you use Fundsy. You start again with the default categories. You stay logged in, and your name and preferences stay.'**
+  /// **'Fundsy goes back to how it was when you started. You stay logged in.'**
   String get resetDataBody;
 
   /// No description provided for @resetDataWarning.
