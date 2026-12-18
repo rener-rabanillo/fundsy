@@ -114,7 +114,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'This permanently deletes your account and everything in it: your accounts, transactions, budgets, goals and settings. This can’t be undone.';
+      'Everything you saved in Fundsy is erased, on every phone.';
+
+  @override
+  String get deleteAccountWarning => 'This can’t be undone.';
+
+  @override
+  String get deleteAccountConfirmWord => 'DELETE';
+
+  @override
+  String get deleteAccountOfflineTitle => 'You’re offline';
+
+  @override
+  String get deleteAccountOfflineBody =>
+      'Connect to the internet to delete your account.';
+
+  @override
+  String get deleteAccountLogInTitle => 'Log in again first';
+
+  @override
+  String get deleteAccountLogInBody => 'To delete your account, log in again.';
 
   @override
   String get deleteAccountFailed =>
@@ -1508,10 +1527,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kindAsset => 'Asset';
 
   @override
-  String get kindDemandDeposit => 'Demand deposit';
+  String get kindBankAccount => 'Bank Account';
 
   @override
-  String get kindCash => 'Cash';
+  String get kindCashOnHand => 'Cash on hand';
+
+  @override
+  String get kindEWallet => 'E-Wallet';
 
   @override
   String get kindCreditCard => 'Credit card';
@@ -3788,25 +3810,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorBudgetExists => 'This category already has a budget.';
 
   @override
-  String get removeBudget => 'Remove budget';
+  String get deleteBudget => 'Delete budget';
 
   @override
-  String get removeBudgetShort => 'Remove';
+  String get deleteBudgetTitle => 'Delete budget?';
 
   @override
-  String get removeBudgetTitle => 'Remove budget?';
-
-  @override
-  String removeBudgetBody(String name, String month) {
-    return 'The “$name” budget leaves your budgets from $month on. Its funds for $month and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.';
+  String deleteBudgetBody(String name, String month) {
+    return 'This deletes the “$name” budget from $month on. Its money goes back to the Money bag.';
   }
 
   @override
-  String get budgetRemovedPlainSnack => 'Budget removed.';
+  String get budgetDeletedPlainSnack => 'Budget deleted.';
 
   @override
-  String budgetRemovedSnack(String amount) {
-    return 'Budget removed. $amount went back to the Money bag.';
+  String budgetDeletedSnack(String amount) {
+    return 'Budget deleted. $amount went back to the Money bag.';
   }
 
   @override
@@ -3814,13 +3833,12 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'This budget has $count transactions in $month, so it can’t be removed.',
-      one: 'This budget has 1 transaction in $month, so it can’t be removed.',
+      other: 'It has $count transactions in $month. Move or delete them first.',
+      one: 'It has 1 transaction in $month. Move or delete it first.',
     );
     return '$_temp0';
   }
 
   @override
-  String get cannotRemoveBudget => 'Can’t remove budget';
+  String get cannotDeleteBudget => 'Can’t delete budget';
 }

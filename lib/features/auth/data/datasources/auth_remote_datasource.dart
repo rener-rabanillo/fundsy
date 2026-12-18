@@ -72,6 +72,8 @@ class AuthRemoteDatasource {
   Future<AuthUserModel> getUser() async =>
       AuthUserModel.fromJson((await _client.get('/user'))['user'] as Map<String, Object?>);
 
-  /// `DELETE /user`: the account and all its synced data.
-  Future<void> deleteUser() => _client.delete('/user');
+  /// `DELETE /user`: the account and all its synced data. A wrong password
+  /// is 403 `INCORRECT_PASSWORD`.
+  Future<void> deleteUser(String currentPassword) =>
+      _client.delete('/user', body: {'current_password': currentPassword});
 }

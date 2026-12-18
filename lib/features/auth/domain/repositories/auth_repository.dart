@@ -44,8 +44,9 @@ abstract interface class AuthRepository {
   Future<void> logOut();
 
   /// Deletes the account on the server, then erases everything stored on
-  /// this device. Needs a connection.
-  Future<void> deleteAccount();
+  /// this device. Needs a connection and the account's current [password]
+  /// (a wrong one throws `AuthException` `incorrectPassword`).
+  Future<void> deleteAccount({required String password});
 
   /// Erases this device's data (database and settings) without touching the
   /// server, e.g. before another user signs in.

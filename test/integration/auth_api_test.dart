@@ -295,7 +295,12 @@ void main() {
     test('delete account removes it on the server and signs out', () async {
       final email = ApiTestServer.uniqueEmail('delete');
       await _registerAndVerify(device, email);
-      await device.auth.deleteAccount();
+      await expectLater(
+        device.auth.deleteAccount(password: 'Wrong-password-1'),
+        throwsA(_authError(AppErrorCode.incorrectPassword)),
+      );
+      expect(await device.auth.isSignedIn(), isTrue);
+      await device.auth.deleteAccount(password: _password);
       expect(await device.auth.isSignedIn(), isFalse);
 
       await expectLater(

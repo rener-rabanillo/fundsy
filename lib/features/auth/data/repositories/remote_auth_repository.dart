@@ -135,10 +135,10 @@ class RemoteAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> deleteAccount() async {
+  Future<void> deleteAccount({required String password}) async {
     // The server first: erasing the device while the account survives on the
     // server would look like a deletion that never happened.
-    await _call(_remote.deleteUser);
+    await _call(() => _remote.deleteUser(password));
     await _tokens.clear();
     await eraseLocalData();
   }

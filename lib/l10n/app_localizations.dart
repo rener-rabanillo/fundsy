@@ -296,8 +296,44 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'This permanently deletes your account and everything in it: your accounts, transactions, budgets, goals and settings. This can’t be undone.'**
+  /// **'Everything you saved in Fundsy is erased, on every phone.'**
   String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteAccountConfirmWord;
+
+  /// No description provided for @deleteAccountOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline'**
+  String get deleteAccountOfflineTitle;
+
+  /// No description provided for @deleteAccountOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to delete your account.'**
+  String get deleteAccountOfflineBody;
+
+  /// No description provided for @deleteAccountLogInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in again first'**
+  String get deleteAccountLogInTitle;
+
+  /// No description provided for @deleteAccountLogInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To delete your account, log in again.'**
+  String get deleteAccountLogInBody;
 
   /// No description provided for @deleteAccountFailed.
   ///
@@ -2711,17 +2747,23 @@ abstract class AppLocalizations {
   /// **'Asset'**
   String get kindAsset;
 
-  /// No description provided for @kindDemandDeposit.
+  /// No description provided for @kindBankAccount.
   ///
   /// In en, this message translates to:
-  /// **'Demand deposit'**
-  String get kindDemandDeposit;
+  /// **'Bank Account'**
+  String get kindBankAccount;
 
-  /// No description provided for @kindCash.
+  /// No description provided for @kindCashOnHand.
   ///
   /// In en, this message translates to:
-  /// **'Cash'**
-  String get kindCash;
+  /// **'Cash on hand'**
+  String get kindCashOnHand;
+
+  /// No description provided for @kindEWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Wallet'**
+  String get kindEWallet;
 
   /// No description provided for @kindCreditCard.
   ///
@@ -6519,53 +6561,47 @@ abstract class AppLocalizations {
   /// **'This category already has a budget.'**
   String get errorBudgetExists;
 
-  /// No description provided for @removeBudget.
+  /// No description provided for @deleteBudget.
   ///
   /// In en, this message translates to:
-  /// **'Remove budget'**
-  String get removeBudget;
+  /// **'Delete budget'**
+  String get deleteBudget;
 
-  /// No description provided for @removeBudgetShort.
+  /// No description provided for @deleteBudgetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Remove'**
-  String get removeBudgetShort;
+  /// **'Delete budget?'**
+  String get deleteBudgetTitle;
 
-  /// No description provided for @removeBudgetTitle.
+  /// No description provided for @deleteBudgetBody.
   ///
   /// In en, this message translates to:
-  /// **'Remove budget?'**
-  String get removeBudgetTitle;
+  /// **'This deletes the “{name}” budget from {month} on. Its money goes back to the Money bag.'**
+  String deleteBudgetBody(String name, String month);
 
-  /// No description provided for @removeBudgetBody.
+  /// No description provided for @budgetDeletedPlainSnack.
   ///
   /// In en, this message translates to:
-  /// **'The “{name}” budget leaves your budgets from {month} on. Its funds for {month} and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.'**
-  String removeBudgetBody(String name, String month);
+  /// **'Budget deleted.'**
+  String get budgetDeletedPlainSnack;
 
-  /// No description provided for @budgetRemovedPlainSnack.
+  /// No description provided for @budgetDeletedSnack.
   ///
   /// In en, this message translates to:
-  /// **'Budget removed.'**
-  String get budgetRemovedPlainSnack;
-
-  /// No description provided for @budgetRemovedSnack.
-  ///
-  /// In en, this message translates to:
-  /// **'Budget removed. {amount} went back to the Money bag.'**
-  String budgetRemovedSnack(String amount);
+  /// **'Budget deleted. {amount} went back to the Money bag.'**
+  String budgetDeletedSnack(String amount);
 
   /// No description provided for @errorBudgetHasTransactions.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{This budget has 1 transaction in {month}, so it can’t be removed.} other{This budget has {count} transactions in {month}, so it can’t be removed.}}'**
+  /// **'{count, plural, =1{It has 1 transaction in {month}. Move or delete it first.} other{It has {count} transactions in {month}. Move or delete them first.}}'**
   String errorBudgetHasTransactions(int count, String month);
 
-  /// No description provided for @cannotRemoveBudget.
+  /// No description provided for @cannotDeleteBudget.
   ///
   /// In en, this message translates to:
-  /// **'Can’t remove budget'**
-  String get cannotRemoveBudget;
+  /// **'Can’t delete budget'**
+  String get cannotDeleteBudget;
 }
 
 class _AppLocalizationsDelegate

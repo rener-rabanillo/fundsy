@@ -125,10 +125,10 @@ class AuthController extends Notifier<bool> {
     await _leave();
   }
 
-  /// Deletes the account on the server and erases this device's data, then
-  /// signs out.
-  Future<void> deleteAccount() async {
-    await DeleteAccount(_repository)();
+  /// Deletes the account on the server (it needs the current [password])
+  /// and erases this device's data, then signs out.
+  Future<void> deleteAccount(String password) async {
+    await DeleteAccount(_repository)(password: password);
     await _leave();
   }
 

@@ -92,8 +92,12 @@ class ApiClient {
   Future<Map<String, Object?>> patch(String path, {Object? body, bool authenticated = true}) =>
       _send('PATCH', path, body: body, authenticated: authenticated);
 
-  Future<Map<String, Object?>> delete(String path, {Map<String, Object?>? query, bool authenticated = true}) =>
-      _send('DELETE', path, query: query, authenticated: authenticated);
+  Future<Map<String, Object?>> delete(
+    String path, {
+    Map<String, Object?>? query,
+    Object? body,
+    bool authenticated = true,
+  }) => _send('DELETE', path, body: body, query: query, authenticated: authenticated);
 
   Future<Map<String, Object?>> _send(
     String method,

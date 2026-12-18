@@ -114,7 +114,27 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Permanenteng buburahin nito ang iyong account at lahat ng laman nito: mga account, transaksyon, budget, layunin at setting. Hindi na ito maibabalik.';
+      'Mabubura ang lahat ng na-save mo sa Fundsy, sa bawat phone.';
+
+  @override
+  String get deleteAccountWarning => 'Hindi na ito maibabalik.';
+
+  @override
+  String get deleteAccountConfirmWord => 'DELETE';
+
+  @override
+  String get deleteAccountOfflineTitle => 'Offline ka';
+
+  @override
+  String get deleteAccountOfflineBody =>
+      'Kumonekta sa internet para mabura ang account mo.';
+
+  @override
+  String get deleteAccountLogInTitle => 'Mag-log in ulit muna';
+
+  @override
+  String get deleteAccountLogInBody =>
+      'Mag-log in ulit para mabura ang account mo.';
 
   @override
   String get deleteAccountFailed =>
@@ -1512,10 +1532,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get kindAsset => 'Ari-arian';
 
   @override
-  String get kindDemandDeposit => 'Demand deposit';
+  String get kindBankAccount => 'Bank Account';
 
   @override
-  String get kindCash => 'Cash';
+  String get kindCashOnHand => 'Cash na hawak';
+
+  @override
+  String get kindEWallet => 'E-Wallet';
 
   @override
   String get kindCreditCard => 'Credit card';
@@ -3818,25 +3841,22 @@ class AppLocalizationsFil extends AppLocalizations {
   String get errorBudgetExists => 'May badyet na ang kategoryang ito.';
 
   @override
-  String get removeBudget => 'Alisin ang badyet';
+  String get deleteBudget => 'Burahin ang badyet';
 
   @override
-  String get removeBudgetShort => 'Alisin';
+  String get deleteBudgetTitle => 'Burahin ang badyet?';
 
   @override
-  String get removeBudgetTitle => 'Alisin ang badyet?';
-
-  @override
-  String removeBudgetBody(String name, String month) {
-    return 'Aalis sa mga badyet mo ang badyet ng “$name” simula $month. Babalik sa Money bag ang mga pondo nito para sa $month at sa mga susunod na buwan, pati ang hindi nagastos na naipasa mula sa mga nakaraang buwan. Mananatili ang mga nakaraang buwan. Mananatili rin ang kategorya at ang mga transaksyon nito, at puwede mong idagdag ulit ang badyet anumang oras.';
+  String deleteBudgetBody(String name, String month) {
+    return 'Buburahin nito ang badyet na “$name” simula $month. Babalik sa Money bag ang pera nito.';
   }
 
   @override
-  String get budgetRemovedPlainSnack => 'Inalis ang badyet.';
+  String get budgetDeletedPlainSnack => 'Nabura ang badyet.';
 
   @override
-  String budgetRemovedSnack(String amount) {
-    return 'Inalis ang badyet. Bumalik sa Money bag ang $amount.';
+  String budgetDeletedSnack(String amount) {
+    return 'Nabura ang badyet. Bumalik sa Money bag ang $amount.';
   }
 
   @override
@@ -3845,11 +3865,11 @@ class AppLocalizationsFil extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'May $count transaksyon ang badyet na ito sa $month, kaya hindi ito maaalis.',
+          'May $count transaksyon ito sa $month. Ilipat o burahin muna ang mga ito.',
     );
     return '$_temp0';
   }
 
   @override
-  String get cannotRemoveBudget => 'Hindi maalis ang badyet';
+  String get cannotDeleteBudget => 'Hindi mabura ang badyet';
 }

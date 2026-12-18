@@ -18,7 +18,6 @@ import 'package:fundsy/features/budgets/domain/entities/budget.dart';
 import 'package:fundsy/features/budgets/presentation/providers/budget_providers.dart';
 import 'package:fundsy/features/categories/domain/entities/category.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
-import 'package:fundsy/features/categories/presentation/widgets/category_delete_flow.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_dialogs.dart';
 import 'package:fundsy/features/categories/presentation/widgets/category_icon.dart';
 import 'package:fundsy/features/plan/domain/entities/fund_location.dart';
@@ -68,11 +67,6 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
   Budget get _budget => widget.budget;
   BudgetKey get _key => (categoryId: _budget.categoryId, month: _budget.month);
 
-  Future<Category?> _category() async {
-    final categories = await ref.read(categoriesProvider.future);
-    return categories.where((category) => category.id == _budget.categoryId).firstOrNull;
-  }
-
   Future<void> _moveFunds() async {
     if (!_budget.amountFunded.isPositive) {
       showCategorySnackBar(context, context.l10n.budgetNoFundsToMove);
@@ -115,16 +109,17 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
     }
   }
 
-  /// Returns every month's funding to the money bag; the category stays.
+  /// Deletes the budget from this month on (earlier months stay) and returns
+  /// its funds to the money bag; the category and its transactions stay.
   /// Only possible while the budget has no transactions in this month.
-  Future<void> _remove() async {
+  Future<void> _delete() async {
     final transactions = await ref.read(categoryMonthTransactionsProvider(_key).future);
     if (!mounted) return;
     if (transactions.isNotEmpty) {
       await showDialog<void>(
         context: context,
         builder: (context) => CategoryDialog(
-          title: context.l10n.cannotRemoveBudget,
+          title: context.l10n.cannotDeleteBudget,
           message: context.l10n.errorBudgetHasTransactions(transactions.length, monthLabel(_budget.month)),
           actions: [CategoryDialogAction(label: context.l10n.commonOk, onPressed: () => Navigator.of(context).pop())],
         ),
@@ -135,12 +130,12 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => CategoryDialog(
-        title: context.l10n.removeBudgetTitle,
-        message: context.l10n.removeBudgetBody(_budget.categoryName, monthLabel(_budget.month)),
+        title: context.l10n.deleteBudgetTitle,
+        message: context.l10n.deleteBudgetBody(_budget.categoryName, monthLabel(_budget.month)),
         actions: [
           CategoryDialogAction(label: context.l10n.commonCancel, onPressed: () => Navigator.of(context).pop(false)),
           CategoryDialogAction(
-            label: context.l10n.removeBudgetShort,
+            label: context.l10n.commonDelete,
             isDestructive: true,
             onPressed: () => Navigator.of(context).pop(true),
           ),
@@ -158,26 +153,12 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
       context.pop();
       showCategorySnackBar(
         context,
-        returned.isZero ? context.l10n.budgetRemovedPlainSnack : context.l10n.budgetRemovedSnack('$returned'),
+        returned.isZero ? context.l10n.budgetDeletedPlainSnack : context.l10n.budgetDeletedSnack('$returned'),
       );
     } catch (error) {
       if (!mounted) return;
       setState(() => _busy = false);
       showCategorySnackBar(context, categoryErrorMessage(context, error));
-    }
-  }
-
-  Future<void> _delete() async {
-    final category = await _category();
-    if (!mounted || category == null) return;
-    setState(() => _busy = true);
-    final deleted = await deleteCategoryWithPrompt(context, ref, category);
-    if (!mounted) return;
-    if (deleted) {
-      context.pop();
-      showCategorySnackBar(context, context.l10n.categoryDeleted);
-    } else {
-      setState(() => _busy = false);
     }
   }
 
@@ -187,7 +168,8 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
     final (carryLabel, carry) = budgetCarryOver(context, budget);
     final (remainingLabel, remaining) = budgetRemaining(context, budget);
     // The page also opens for a category without a budget (e.g. from the
-    // spending ranking); only a budget can be removed.
+    // spending ranking); only a budget can be deleted. Categories are deleted
+    // in /categories.
     final isBudget =
         ref.watch(budgetsProvider(budget.month)).value?.any((other) => other.categoryId == budget.categoryId) ?? false;
 
@@ -260,19 +242,12 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
                       ),
                       if (isBudget)
                         SquareActionButton(
-                          icon: Symbols.playlist_remove_rounded,
-                          label: context.l10n.removeBudgetShort,
-                          tooltip: context.l10n.removeBudget,
+                          icon: Symbols.delete_rounded,
+                          label: context.l10n.commonDelete,
+                          tooltip: context.l10n.deleteBudget,
                           isDestructive: true,
-                          onPressed: _busy ? null : _remove,
+                          onPressed: _busy ? null : _delete,
                         ),
-                      SquareActionButton(
-                        icon: Symbols.delete_rounded,
-                        label: context.l10n.commonDelete,
-                        tooltip: context.l10n.deleteCategory,
-                        isDestructive: true,
-                        onPressed: _busy ? null : _delete,
-                      ),
                     ],
                   ),
                 ],

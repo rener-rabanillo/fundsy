@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:fundsy/core/domain/app_icons.dart';
 import 'package:fundsy/core/widgets/app_style.dart';
 import 'package:fundsy/core/widgets/track_bar.dart';
 import 'package:fundsy/features/accounts/domain/entities/entities.dart';
@@ -10,10 +11,18 @@ import 'package:fundsy/l10n/l10n.dart';
 /// it's overspent, and a credit, liability or loan balance is negative while
 /// money is owed and positive once it's overpaid.
 extension AccountDisplay on Account {
-  /// The subheading under the account name.
+  /// The subheading under the account name. A cash or asset account (the
+  /// "Cash or Bank Account" card) reads as what its icon shows: a bank
+  /// account, an e-wallet or cash on hand. Other icons fall back on the
+  /// details: earning interest means a bank account.
   String kindLabel(BuildContext context) => switch (this) {
-    CashAccount(type: AccountType.asset) => context.l10n.kindAsset,
-    CashAccount(:final isDemandDeposit) => isDemandDeposit ? context.l10n.kindDemandDeposit : context.l10n.kindCash,
+    CashAccount(:final icon, :final type, :final isDemandDeposit) => switch (_CashKind.of(icon)) {
+      _CashKind.bank => context.l10n.kindBankAccount,
+      _CashKind.eWallet => context.l10n.kindEWallet,
+      _CashKind.cash => context.l10n.kindCashOnHand,
+      null when isDemandDeposit => context.l10n.kindBankAccount,
+      null => type == AccountType.asset ? context.l10n.kindAsset : context.l10n.kindCashOnHand,
+    },
     CreditAccount() => context.l10n.kindCreditCard,
     LiabilityAccount() => context.l10n.kindLiability,
     LoanAccount() => context.l10n.kindLoan,
@@ -48,4 +57,23 @@ extension CreditAccountDisplay on CreditAccount {
   /// the used share of the limit, each payment drains it, and it's full once
   /// the balance reaches the limit.
   ({double fraction, Color color}) get creditTrack => (fraction: usedFraction, color: TrackColors.overspent);
+}
+
+/// What a cash or asset account's icon says it is.
+enum _CashKind {
+  bank,
+  eWallet,
+  cash;
+
+  static const _eWallets = {'acc_ewallet', 'brand_gcash', 'brand_maya'};
+  static const _banks = {'acc_bank', 'acc_debit_card', 'acc_payroll', 'acc_time_deposit'};
+  static const _cash = {'acc_wallet', 'acc_cash', 'acc_coins', 'acc_piggy_bank', 'acc_jar', 'acc_safe'};
+
+  /// Null when the icon doesn't say (investments, gold, legacy icons…).
+  static _CashKind? of(String icon) {
+    if (_eWallets.contains(icon)) return eWallet;
+    if (_banks.contains(icon) || icon.startsWith(AppIcons.brandPrefix)) return bank;
+    if (_cash.contains(icon)) return cash;
+    return null;
+  }
 }

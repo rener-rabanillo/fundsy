@@ -33,7 +33,13 @@
   "profileManage": "Manage",
   "deleteAccount": "Delete account",
   "deleteAccountTitle": "Delete your account?",
-  "deleteAccountBody": "This permanently deletes your account and everything in it: your accounts, transactions, budgets, goals and settings. This can’t be undone.",
+  "deleteAccountBody": "Everything you saved in Fundsy is erased, on every phone.",
+  "deleteAccountWarning": "This can’t be undone.",
+  "deleteAccountConfirmWord": "DELETE",
+  "deleteAccountOfflineTitle": "You’re offline",
+  "deleteAccountOfflineBody": "Connect to the internet to delete your account.",
+  "deleteAccountLogInTitle": "Log in again first",
+  "deleteAccountLogInBody": "To delete your account, log in again.",
   "deleteAccountFailed": "Couldn’t delete your account. Please try again.",
   "deleteAccountFailedReason": "Couldn’t delete your account. {reason}",
   "@deleteAccountFailedReason": {
@@ -697,8 +703,9 @@
   "pickIncomeCategory": "Pick an income category.",
   "pickExpenseCategory": "Pick an expense category.",
   "kindAsset": "Asset",
-  "kindDemandDeposit": "Demand deposit",
-  "kindCash": "Cash",
+  "kindBankAccount": "Bank Account",
+  "kindCashOnHand": "Cash on hand",
+  "kindEWallet": "E-Wallet",
   "kindCreditCard": "Credit card",
   "kindLiability": "Liability",
   "kindLoan": "Loan",
@@ -2413,11 +2420,10 @@
   "allocateFunds": "Allocate funds",
   "leftInMoneyBag": "Left in Money bag",
   "errorBudgetExists": "This category already has a budget.",
-  "removeBudget": "Remove budget",
-  "removeBudgetShort": "Remove",
-  "removeBudgetTitle": "Remove budget?",
-  "removeBudgetBody": "The “{name}” budget leaves your budgets from {month} on. Its funds for {month} and later months, and any unspent amount carried over, go back to the Money bag. Earlier months stay as they are. The category and its transactions stay, and you can add the budget again anytime.",
-  "@removeBudgetBody": {
+  "deleteBudget": "Delete budget",
+  "deleteBudgetTitle": "Delete budget?",
+  "deleteBudgetBody": "This deletes the “{name}” budget from {month} on. Its money goes back to the Money bag.",
+  "@deleteBudgetBody": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -2427,16 +2433,16 @@
       }
     }
   },
-  "budgetRemovedPlainSnack": "Budget removed.",
-  "budgetRemovedSnack": "Budget removed. {amount} went back to the Money bag.",
-  "@budgetRemovedSnack": {
+  "budgetDeletedPlainSnack": "Budget deleted.",
+  "budgetDeletedSnack": "Budget deleted. {amount} went back to the Money bag.",
+  "@budgetDeletedSnack": {
     "placeholders": {
       "amount": {
         "type": "String"
       }
     }
   },
-  "errorBudgetHasTransactions": "{count, plural, =1{This budget has 1 transaction in {month}, so it can’t be removed.} other{This budget has {count} transactions in {month}, so it can’t be removed.}}",
+  "errorBudgetHasTransactions": "{count, plural, =1{It has 1 transaction in {month}. Move or delete it first.} other{It has {count} transactions in {month}. Move or delete them first.}}",
   "@errorBudgetHasTransactions": {
     "placeholders": {
       "count": {
@@ -2447,5 +2453,5 @@
       }
     }
   },
-  "cannotRemoveBudget": "Can’t remove budget"
+  "cannotDeleteBudget": "Can’t delete budget"
 }
