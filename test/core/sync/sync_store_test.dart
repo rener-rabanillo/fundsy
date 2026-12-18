@@ -155,6 +155,44 @@ void main() {
       expect(await sync.cursor(), 5);
     });
 
+    test('a refresh mark replaces rows that aren’t newer, once, but not local edits waiting to upload', () async {
+      await sync.applyPull(everything(), cursor: 3);
+      // Salary was added here and waits to be uploaded.
+      await phone.categories.add(salary());
+      final db = await phone.db;
+      await db.insert('sync_state', {'key': SyncStore.refreshKey('category'), 'value': 1});
+
+      final version =
+          (await phone.rows('categories', where: 'id = ?', whereArgs: [DbCodecs.encodeId(foodId)])).single['version']!
+              as int;
+      await sync.applyPull([
+        server.upsert('category', foodId, version: version, changes: {'name': 'Dining'}),
+        SyncChange(
+          seq: 99,
+          entityType: 'category',
+          entityId: salaryId,
+          operation: 'upsert',
+          version: 9,
+          record: {
+            ...server.record('category', foodId),
+            'id': salaryId,
+            'type': 'income',
+            'name': 'Wages',
+            'version': 9,
+          },
+        ),
+      ], cursor: 4);
+      expect((await phone.categories.getById(foodId))?.name, 'Dining');
+      expect((await phone.categories.getById(salaryId))?.name, salary().name);
+      expect(await phone.count('sync_state', where: "key LIKE 'refresh%'"), 0);
+
+      // The mark is gone: the same version is skipped again.
+      await sync.applyPull([
+        server.upsert('category', foodId, version: version, changes: {'name': 'Stale'}),
+      ], cursor: 5);
+      expect((await phone.categories.getById(foodId))?.name, 'Dining');
+    });
+
     test('keeps a local edit that is waiting to be uploaded', () async {
       await sync.applyPull(everything(), cursor: 3);
       final local = await phone.categories.getById(foodId);

@@ -65,6 +65,11 @@ abstract final class DatabaseMigrations {
   /// months. `monthly_budget_allocations` gets `ends_budget` and
   /// `amount_released` (added last, as on fresh installs), and `money_bag`
   /// adds released amounts back.
+  ///
+  /// Budget rows pulled before this version lost those two columns (the
+  /// pull keeps only the table's columns), and a later pull skips them as not
+  /// newer. So the next pull starts from 0 and replaces every budget row
+  /// (`SyncStore.refreshKey`; rows waiting to be uploaded still win).
   static Future<void> _toVersion6(Transaction txn) async {
     await txn.execute(
       'ALTER TABLE monthly_budget_allocations ADD COLUMN ${DatabaseSchema.budgetAllocationsEndsBudgetColumn};',
@@ -76,5 +81,7 @@ abstract final class DatabaseMigrations {
     for (final view in DatabaseSchema.views) {
       await txn.execute(view);
     }
+    await txn.execute("DELETE FROM sync_state WHERE key = 'pull_cursor';");
+    await txn.execute("INSERT OR REPLACE INTO sync_state (key, value) VALUES ('refresh_budget_allocation', 1);");
   }
 }

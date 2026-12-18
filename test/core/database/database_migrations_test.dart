@@ -6,6 +6,7 @@ import 'package:fundsy/core/database/database_migrations.dart';
 import 'package:fundsy/core/database/database_schema.dart';
 import 'package:fundsy/core/database/db_codecs.dart';
 import 'package:fundsy/core/domain/id_generator.dart';
+import 'package:fundsy/core/sync/sync_store.dart';
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -99,7 +100,7 @@ void main() {
     );
     // Version 4: the pull cursor's table.
     await db.insert('sync_state', {'key': 'pull_cursor', 'value': 7});
-    expect((await db.query('sync_state')).single['value'], 7);
+    expect((await db.query('sync_state', where: "key = 'pull_cursor'")).single['value'], 7);
     await appDatabase.close();
   });
 
@@ -202,6 +203,7 @@ void main() {
       'amount_funded': 1500,
     });
     expect((await v5.query('money_bag')).single['amount'], -1500);
+    await v5.insert('sync_state', {'key': 'pull_cursor', 'value': 40});
     await v5.close();
 
     final migrated = AppDatabase(databaseFactory: databaseFactoryFfi, path: path);
@@ -210,6 +212,13 @@ void main() {
     expect(row, containsPair('ends_budget', 0));
     expect(row, containsPair('amount_released', 0));
     expect((await db.query('money_bag')).single['amount'], -1500);
+    // Budget rows pulled before lost the new columns: the next pull starts
+    // from 0 and replaces them.
+    expect(await SyncStore(migrated).hasPulled(), isFalse);
+    expect(
+      (await db.query('sync_state', where: 'key = ?', whereArgs: [SyncStore.refreshKey('budget_allocation')])),
+      hasLength(1),
+    );
     final columns = (await db.rawQuery('PRAGMA table_info(monthly_budget_allocations)')).map((c) => c['name']).toList();
     final views = await db.rawQuery("SELECT name, sql FROM sqlite_master WHERE type = 'view' ORDER BY name");
     await migrated.close();

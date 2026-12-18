@@ -71,6 +71,14 @@ class SyncStore {
 
   static const String _cursorKey = 'pull_cursor';
 
+  /// `sync_state` keys `refresh_<entity type>`: the next pull replaces that
+  /// type's rows even when their version isn't newer (a live outbox row still
+  /// wins), then the key is removed. A migration sets one, with the cursor
+  /// removed, when rows this device pulled earlier lost columns it didn't
+  /// have yet (version 6: a budget allocation's `ends_budget` and
+  /// `amount_released`).
+  static String refreshKey(String entityType) => 'refresh_$entityType';
+
   /// `OutboxQueue.claim`'s default: failed operations with this many attempts
   /// are never sent again, so they no longer hold back pulled changes.
   static const int maxAttempts = 10;
@@ -139,12 +147,18 @@ class SyncStore {
   ///
   /// A change is skipped while the entity has a live outbox row (the local
   /// edit wins until its push is answered) or when it isn't newer than the
-  /// local row (this device's own pushes coming back).
+  /// local row (this device's own pushes coming back), unless its type is
+  /// marked for a refresh ([refreshKey]); the marks are cleared with this
+  /// pull.
   Future<PullReport> applyPull(List<SyncChange> changes, {required int cursor}) async {
     final database = await _database;
     return database.transaction((txn) async {
       await txn.execute('PRAGMA defer_foreign_keys = ON;');
       final writer = _Writer(txn);
+      final refreshKeys = [
+        for (final row in await txn.query('sync_state', columns: ['key'], where: "key LIKE 'refresh\\_%' ESCAPE '\\'"))
+          row['key']! as String,
+      ];
       final latest = <(String, String), SyncChange>{};
       for (final change in changes) {
         latest[(change.entityType, change.entityId)] = change;
@@ -190,7 +204,9 @@ class SyncStore {
           final id = DbCodecs.encodeId(change.entityId);
           if (await writer.hasLiveOperation(change.entityType, id)) return null;
           final local = await writer.version(change.entityType, id);
-          if (local != null && change.version <= local) return null;
+          if (local != null && change.version <= local && !refreshKeys.contains(refreshKey(change.entityType))) {
+            return null;
+          }
           if (change.entityType == 'profile' && local == null && await writer.hasProfile()) return null;
           return writer.upsert(change.entityType, id, record);
         });
@@ -215,6 +231,9 @@ class SyncStore {
       final missing = await writer.missingParents(written);
       if (missing.isNotEmpty) throw SyncMissingParentsException(missing);
 
+      for (final key in refreshKeys) {
+        await txn.delete('sync_state', where: 'key = ?', whereArgs: [key]);
+      }
       await txn.insert('sync_state', {
         'key': _cursorKey,
         'value': cursor,
