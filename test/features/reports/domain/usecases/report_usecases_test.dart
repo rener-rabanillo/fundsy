@@ -13,17 +13,24 @@ const transportId = '01936f4e-0000-7000-8000-0000000000a3';
 const billsId = '01936f4e-0000-7000-8000-0000000000a4';
 
 void main() {
-  late FakeAccountRepository accounts;
   late FakeTransactionRepository transactions;
   late FakeCategoryRepository categories;
   var nextId = 0;
   final today = DateTime(2026, 12, 11); // Friday; week Dec 6–12
 
-  void add(String categoryId, EntrySide side, int minorUnits, DateTime at, {String accountId = walletId}) {
+  void add(
+    String categoryId,
+    EntrySide side,
+    int minorUnits,
+    DateTime at, {
+    String accountId = walletId,
+    TransactionKind kind = TransactionKind.standard,
+  }) {
     transactions.transactions.add(
       Transaction(
         id: 'tx-${nextId++}',
         accountId: accountId,
+        kind: kind,
         categoryId: categoryId,
         occurredAt: at,
         description: 'Entry',
@@ -34,7 +41,6 @@ void main() {
   }
 
   setUp(() {
-    accounts = FakeAccountRepository();
     transactions = FakeTransactionRepository();
     categories = FakeCategoryRepository();
     for (final category in [
@@ -59,11 +65,6 @@ void main() {
     ]) {
       categories.categories[category.id] = category;
     }
-    accounts.accounts
-      ..[walletId] = wallet()
-      ..[bankId] = bank()
-      ..[cardId] = card()
-      ..[savingsAssetId] = savingsAsset();
   });
 
   group('GetIncomeExpenseReport', () {
@@ -109,6 +110,24 @@ void main() {
 
       expect(report.buckets, hasLength(7));
       expect(report.isEmpty, isTrue);
+    });
+
+    test('paying a credit card does not count its purchases twice; no transfer counts', () async {
+      final day = DateTime(2026, 12, 7);
+      add(foodId, EntrySide.debit, 100000, day, accountId: cardId);
+      add(billsId, EntrySide.debit, 100000, day, kind: TransactionKind.transfer); // the card payment
+      add(salaryId, EntrySide.credit, 50000, day, kind: TransactionKind.transfer); // from savings
+
+      final report = await build()(ReportPeriod.week, day: today, currency: currency);
+      expect(report.totalSpent, php(100000));
+      expect(report.totalReceived, php(0));
+
+      final ranking = await GetMostSpentCategories(transactions, categories)(
+        ReportPeriod.week,
+        day: today,
+        currency: currency,
+      );
+      expect(ranking.categories.map((category) => category.name), ['Food']);
     });
 
     test('a year is summed per month', () async {

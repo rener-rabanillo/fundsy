@@ -178,7 +178,7 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
         titleSpacing: 0.0,
         title: DetailAppBarTitle(
           icon: CategoryIcon(icon: budget.categoryIcon, color: budget.categoryColor),
-          title: budget.categoryName,
+          title: budget.categoryIsHidden ? context.l10n.hiddenSuffix(budget.categoryName) : budget.categoryName,
           subtitle: context.l10n.budgetMonthSubtitle(monthLabel(budget.month)),
         ),
       ),
@@ -226,12 +226,13 @@ class _BudgetDetailsViewState extends ConsumerState<_BudgetDetailsView> {
                         label: context.l10n.moveFunds,
                         onPressed: _busy ? null : _moveFunds,
                       ),
-                      SquareActionButton(
-                        icon: Symbols.visibility_off_rounded,
-                        label: context.l10n.hide,
-                        tooltip: context.l10n.hideCategory,
-                        onPressed: _busy ? null : _hide,
-                      ),
+                      if (!budget.categoryIsHidden)
+                        SquareActionButton(
+                          icon: Symbols.visibility_off_rounded,
+                          label: context.l10n.hide,
+                          tooltip: context.l10n.hideCategory,
+                          onPressed: _busy ? null : _hide,
+                        ),
                       SquareActionButton(
                         icon: Symbols.edit_rounded,
                         label: context.l10n.commonEdit,

@@ -92,7 +92,8 @@ final class ReminderSources {
 ///   goal is achieved or fully funded;
 /// - scheduled transaction: each upcoming occurrence.
 ///
-/// Closed accounts, inactive schedules, disabled reminders and reminders whose
+/// Closed accounts, schedules that use one (their occurrences aren't posted),
+/// inactive schedules, disabled reminders and reminders whose
 /// record is gone produce nothing.
 abstract final class ReminderPlanner {
   static const Duration defaultHorizon = Duration(days: 7);
@@ -170,6 +171,9 @@ abstract final class ReminderPlanner {
           final schedule = schedules[reminder.entityId];
           final next = schedule?.nextOccurrenceAt;
           if (schedule == null || !schedule.isActive || next == null) continue;
+          if ([schedule.sourceAccountId, schedule.destinationAccountId].any((id) => accounts[id]?.isClosed ?? false)) {
+            continue;
+          }
           final category = categories[schedule.categoryId];
           final transfer = schedule.type == TransactionType.transfer;
           final art = category != null

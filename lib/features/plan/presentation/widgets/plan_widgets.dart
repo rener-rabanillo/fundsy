@@ -181,7 +181,8 @@ class BudgetCard extends StatelessWidget {
     return _PlanCard(
       icon: budget.categoryIcon,
       color: budget.categoryColor,
-      title: budget.categoryName,
+      dimmed: budget.categoryIsHidden,
+      title: budget.categoryIsHidden ? context.l10n.hiddenSuffix(budget.categoryName) : budget.categoryName,
       subtitle: budgetFundingLabel(context, budget),
       stats: [
         (label: remainingLabel, amount: remaining, color: budget.isOverspent ? TrackColors.overspent : null),

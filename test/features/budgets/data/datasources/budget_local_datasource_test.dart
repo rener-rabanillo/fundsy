@@ -61,10 +61,10 @@ void main() {
     final food = budgets[foodId]!;
     expect(food.amountSpent, php(45000));
     expect(food.amountFunded, php(60000));
-    expect(food.carryOver, php(-80000), reason: 'November was overspent with no funding');
-    expect(food.totalBudget, php(-20000));
-    expect(food.amountRemaining, php(-65000));
-    expect(food.isOverspent, isTrue);
+    expect(food.carryOver, php(0), reason: 'November was before the budget was added');
+    expect(food.totalBudget, php(60000));
+    expect(food.amountRemaining, php(15000));
+    expect(food.isOverspent, isFalse);
     expect(budgets[_billsId]!.amountSpent, php(0));
     expect(budgets.containsKey(salaryId), isFalse, reason: 'income categories have no budget');
   });
@@ -98,15 +98,29 @@ void main() {
     expect(october.carryOver, php(0), reason: 'the first instant of the month is not carried over');
   });
 
-  test('hidden categories are left out of the list but can be read one by one', () async {
+  test('a budget starts in the month it is added: earlier spending is not charged, later overspending is', () async {
+    final november = YearMonth(2026, 11);
+    final january = YearMonth(2027, 1);
+    await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 500000, DateTime(2026, 10, 5)));
+    expect((await store.budgets.getOne(foodId, december))!.carryOver, php(0), reason: 'not a budget yet');
+
+    await store.plan.createBudget(categoryId: foodId, month: november, amount: php(0));
+    await store.transactions.add(_tx(walletId, foodId, EntrySide.debit, 7000, DateTime(2026, 11, 1)));
+
+    expect((await store.budgets.getOne(foodId, november))!.carryOver, php(0));
+    expect((await store.budgets.getOne(foodId, december))!.carryOver, php(-7000));
+    expect((await store.budgets.getOne(foodId, january))!.carryOver, php(-7000));
+  });
+
+  test('budgets of hidden categories stay listed, marked hidden', () async {
     for (final id in [foodId, _billsId, _giftsId]) {
       await store.plan.createBudget(categoryId: id, month: december, amount: php(0));
     }
-    expect((await store.budgets.getForMonth(december)).map((budget) => budget.categoryName), ['Bills', 'Food']);
+    final listed = await store.budgets.getForMonth(december);
+    expect(listed.map((budget) => budget.categoryName), ['Bills', 'Food', 'Gifts']);
+    expect(listed.map((budget) => budget.categoryIsHidden), [false, false, true]);
 
     await store.transactions.add(_tx(walletId, _giftsId, EntrySide.debit, 1000, DateTime(2026, 12, 20)));
-    expect((await store.budgets.getForMonth(december)).map((budget) => budget.categoryName), ['Bills', 'Food']);
-
     final gifts = (await store.budgets.getOne(_giftsId, december))!;
     expect(gifts.amountSpent, php(1000));
     expect(await store.budgets.getOne(salaryId, december), isNull, reason: 'income categories have no budget');

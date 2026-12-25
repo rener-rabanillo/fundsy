@@ -25,6 +25,7 @@ class BudgetLocalDatasource {
       c.name AS category_name,
       c.icon AS category_icon,
       c.color AS category_color,
+      c.is_hidden AS category_is_hidden,
       ?1 AS month,
       COALESCE(ba.amount_funded, 0) AS amount_funded,
       COALESCE(s.amount_spent, 0) AS amount_spent,
@@ -41,7 +42,8 @@ class BudgetLocalDatasource {
     LEFT JOIN category_monthly_spending s ON s.category_id = c.id AND s.month = ?1
   ''';
 
-  /// The budgets the user added, for visible expense categories only: the
+  /// The budgets the user added, hidden categories included (their funds are
+  /// out of the money bag, so they must stay visible: user, 2026-12-25): the
   /// category's latest allocation row in [month] or earlier exists (so a
   /// budget carries over) and doesn't end the budget (a removal, which keeps
   /// earlier months). [month] is `YYYY-MM`.
@@ -50,7 +52,7 @@ class BudgetLocalDatasource {
     final rows = await database.rawQuery(
       '''
       $_select
-      WHERE c.type = 'expense' AND c.is_hidden = 0
+      WHERE c.type = 'expense'
         AND (
           SELECT a.ends_budget FROM monthly_budget_allocations a
           WHERE a.category_id = c.id AND a.month <= ?1 ORDER BY a.month DESC LIMIT 1

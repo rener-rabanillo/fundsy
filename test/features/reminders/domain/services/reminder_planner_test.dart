@@ -128,6 +128,15 @@ void main() {
     expect(planned.art, const NotificationArt.transfer(color));
   });
 
+  test('a scheduled transaction on a closed account is not announced: it will not be posted', () {
+    final reminder = _reminder(ReminderType.scheduledTransaction, _scheduleId);
+    expect(plan(reminder, accounts: [wallet(isClosed: true), bank()]), isEmpty);
+
+    final transfer = _schedule(type: TransactionType.transfer, categoryId: null);
+    expect(plan(reminder, accounts: [wallet(), bank()], schedules: [transfer]), hasLength(1));
+    expect(plan(reminder, accounts: [wallet(isClosed: true), bank()], schedules: [transfer]), isEmpty);
+  });
+
   test('disabled reminders and missing records produce nothing', () {
     expect(plan(_reminder(ReminderType.dailyLog, null, enabled: false)), isEmpty);
     expect(plan(_reminder(ReminderType.scheduledTransaction, _scheduleId), schedules: const []), isEmpty);

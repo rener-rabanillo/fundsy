@@ -12,6 +12,7 @@ class BudgetModel {
     required this.categoryName,
     required this.categoryIcon,
     required this.categoryColor,
+    this.categoryIsHidden = false,
     required this.month,
     required this.amountFunded,
     required this.amountSpent,
@@ -22,6 +23,7 @@ class BudgetModel {
   final String categoryName;
   final String categoryIcon;
   final int categoryColor;
+  final bool categoryIsHidden;
   final String month;
   final int amountFunded;
   final int amountSpent;
@@ -32,6 +34,7 @@ class BudgetModel {
     categoryName: map['category_name'] as String,
     categoryIcon: map['category_icon'] as String,
     categoryColor: map['category_color'] as int,
+    categoryIsHidden: map['category_is_hidden'] == 1,
     month: map['month'] as String,
     amountFunded: map['amount_funded'] as int,
     amountSpent: map['amount_spent'] as int,
@@ -43,6 +46,7 @@ class BudgetModel {
     categoryName: categoryName,
     categoryIcon: categoryIcon,
     categoryColor: DbCodecs.decodeColor(categoryColor),
+    categoryIsHidden: categoryIsHidden,
     month: DbCodecs.decodeMonth(month),
     amountFunded: DbCodecs.decodeMoney(amountFunded, currency),
     amountSpent: DbCodecs.decodeMoney(amountSpent, currency),

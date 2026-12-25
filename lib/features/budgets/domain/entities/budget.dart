@@ -9,7 +9,7 @@ import 'package:fundsy/core/domain/year_month.dart';
 /// - [amountSpent]: that month's net spending on on-budget accounts (debits
 ///   minus refunds).
 /// - [carryOver]: everything funded in earlier months minus everything spent
-///   in earlier months. Positive is rolled over; negative is an overdraft.
+///   in them, counted from the month the budget was added. Positive is rolled over; negative is an overdraft.
 /// - [totalBudget] = funded + carry-over, [amountRemaining] = total − spent.
 final class Budget {
   const Budget({
@@ -17,6 +17,7 @@ final class Budget {
     required this.categoryName,
     required this.categoryIcon,
     required this.categoryColor,
+    this.categoryIsHidden = false,
     required this.month,
     required this.amountFunded,
     required this.amountSpent,
@@ -27,6 +28,9 @@ final class Budget {
   final String categoryName;
   final String categoryIcon;
   final Color categoryColor;
+
+  /// The category is hidden from forms; its budget stays listed until deleted.
+  final bool categoryIsHidden;
   final YearMonth month;
   final Money amountFunded;
   final Money amountSpent;

@@ -578,23 +578,21 @@ abstract final class DatabaseSchema {
       'CHECK (amount_released >= 0)';
 
   /// SQL for the first month of a budget's current period as seen from
-  /// [month]: `''` (every earlier month counts) until the budget was removed,
-  /// else the first funded month after its latest removal up to [month]
-  /// (`'9999-99'` when there is none). [categoryId] and [month] are SQL
-  /// expressions (a column or a parameter). The carry-over into [month] sums
-  /// funding and spending from this month on.
+  /// [month]: the month it was added, i.e. its first allocation row, or the
+  /// first one after its latest removal up to [month] (`'9999-99'` when there
+  /// is none). Spending from before the budget existed isn't charged to it
+  /// (user, 2026-12-25). [categoryId] and [month] are SQL expressions (a
+  /// column or a parameter). The carry-over into [month] sums funding and
+  /// spending from this month on.
   static String budgetPeriodStart(String categoryId, String month) =>
       '''
-      (CASE WHEN EXISTS (
-        SELECT 1 FROM monthly_budget_allocations e1
-        WHERE e1.category_id = $categoryId AND e1.ends_budget = 1 AND e1.month <= $month
-      ) THEN COALESCE((
+      COALESCE((
         SELECT MIN(s.month) FROM monthly_budget_allocations s
-        WHERE s.category_id = $categoryId AND s.ends_budget = 0 AND s.month > (
-          SELECT MAX(e2.month) FROM monthly_budget_allocations e2
-          WHERE e2.category_id = $categoryId AND e2.ends_budget = 1 AND e2.month <= $month
-        )
-      ), '9999-99') ELSE '' END)''';
+        WHERE s.category_id = $categoryId AND s.ends_budget = 0 AND s.month > COALESCE((
+          SELECT MAX(e.month) FROM monthly_budget_allocations e
+          WHERE e.category_id = $categoryId AND e.ends_budget = 1 AND e.month <= $month
+        ), '')
+      ), '9999-99')''';
 
   static const String transactionsImportFingerprintIndex =
       'CREATE UNIQUE INDEX IF NOT EXISTS uq_transactions_import_fingerprint ON transactions (import_fingerprint) '
