@@ -23,7 +23,7 @@ paths:
 
 ## Localization (2026-12-11)
 
-- **No hardcoded user-visible text** in new or changed screens. Add the key to `lib/l10n/app_en.arb` (with `@key` placeholders) and its Filipino to `app_fil.arb`, run `flutter gen-l10n`, then use `context.l10n.key`. Leave a Filipino translation out when unsure (English shows; it's listed in `untranslated_fil.json`) and tell the user.
+- **No hardcoded user-visible text** in new or changed screens. Add the key to `lib/l10n/app_en.arb` (with `@key` placeholders) and its Filipino to `app_fil.arb`, run `flutter gen-l10n`, then use `context.l10n.key`. Leave a Filipino translation out when unsure (English shows) and tell the user.
 - Enum labels: `x.l10nLabel(context)` from `lib/l10n/enum_labels.dart`, never the domain `.label`. Errors: `appErrorMessage(context, error)`; give new `AppException`s an `AppErrorCode`. Ordinals: `ordinal(context, n)` (`lib/l10n/formatters.dart`).
 - Pass amounts and numbers that aren't plurals as `String` placeholders; plurals take `int`. Filipino plurals: only `other{…}`.
 - `DateFormat` follows `Intl.defaultLocale`, set from the language preference in `app.dart`.

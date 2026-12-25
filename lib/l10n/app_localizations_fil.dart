@@ -440,106 +440,108 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String privacyLastUpdated(String date) {
-    return 'Last updated: $date';
+    return 'Huling na-update: $date';
   }
 
   @override
-  String get privacyIntroTitle => 'About this policy';
+  String get privacyIntroTitle => 'Tungkol sa patakarang ito';
 
   @override
   String get privacyIntroBody =>
-      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore, an independent development team in the Philippines. SquadCore is not a registered business. Fundsy is a capstone project, and this policy covers its evaluation, including data gathering.\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
+      'Ipinapaliwanag ng Patakaran sa Privacy na ito kung anong impormasyon ang kinokolekta ng Fundsy, saan ito itinatago, paano ito ginagamit (kasama ang mga AI feature ng Fundsy) at ang mga pagpipilian mo. Ginawa ang Fundsy ng SquadCore, isang independiyenteng development team sa Pilipinas. Hindi rehistradong negosyo ang SquadCore. Isang capstone project ang Fundsy, at saklaw ng patakarang ito ang ebalwasyon nito, kasama ang pangangalap ng data.\nPinangangasiwaan namin ang iyong personal na impormasyon alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173) ng Pilipinas at sa mga tuntunin sa pagpapatupad nito.';
 
   @override
-  String get privacyCollectTitle => 'Information we collect';
+  String get privacyCollectTitle => 'Impormasyong kinokolekta namin';
 
   @override
   String get privacyCollectBody =>
-      'Information you give us:\n• Your account: your name, your email address and your password. Your password is never kept on your phone, and Fundsy keeps it only in a scrambled form that can\'t be turned back into your password.\n• Your finances: your accounts (names, types, balances, credit limits, interest and loan details), transactions (amounts, dates and times, descriptions, notes, categories), transfers, categories, budgets, goals, scheduled transactions and reminders.\n• Your preferences: theme, language, currency and notification settings.\n• What you give the AI features: your chat messages, the text read from receipts you scan, and the assumptions and estimates you enter for a risk analysis.\n\nInformation created when you use Fundsy:\n• Access logs: log-ins (including failed attempts), verification code requests, log-outs and backups (at most one entry an hour for each phone), each with the time, whether it worked, and your phone\'s Fundsy and Android versions. We don\'t keep your IP address or your location in them.\n• Logged-in phones: one entry for each phone, with its Fundsy and Android versions and when it was last used.\n• Your AI use: how much of your daily chat allowance you\'ve used, and your latest risk analysis results.\n• Notifications sent to you, kept only on your phone.\n\nTo stop abuse, Fundsy counts repeated attempts (such as log-ins) for a short time. The internet address used to count them is kept only in scrambled form, and the count is deleted when the time is up.\nWe don\'t collect your contacts, your precise location, or your photos and other files.';
+      'Impormasyong ibinibigay mo sa amin:\n• Ang iyong account: ang iyong pangalan, email address at password. Hindi kailanman itinatago ang password mo sa iyong phone, at itinatago lang ito ng Fundsy sa ginulong anyo na hindi na maibabalik sa iyong password.\n• Ang iyong pananalapi: ang iyong mga account (pangalan, uri, balanse, credit limit, mga detalye ng interes at loan), transaksyon (halaga, petsa at oras, paglalarawan, tala, kategorya), paglilipat, kategorya, badyet, layunin, nakaiskedyul na transaksyon at paalala.\n• Ang iyong mga kagustuhan: tema, wika, salapi at mga setting ng notification.\n• Ang ibinibigay mo sa mga AI feature: ang iyong mga mensahe sa chat, ang tekstong nabasa mula sa mga resibong ini-scan mo, at ang mga palagay at tantiyang inilalagay mo para sa pagsusuri ng panganib.\n\nImpormasyong nalilikha kapag ginagamit mo ang Fundsy:\n• Mga access log: mga pag-log in (kasama ang mga hindi nagtagumpay), paghingi ng verification code, pag-log out at backup (hindi hihigit sa isang tala kada oras sa bawat phone), kasama ang oras, kung nagtagumpay ito, at ang bersyon ng Fundsy at Android ng iyong phone. Hindi namin itinatago rito ang iyong IP address o lokasyon.\n• Mga naka-log in na phone: isang tala para sa bawat phone, kasama ang bersyon ng Fundsy at Android nito at kung kailan ito huling ginamit.\n• Ang paggamit mo ng AI: kung gaano na karami ang nagamit mo sa iyong araw-araw na limit sa chat, at ang iyong pinakabagong resulta ng pagsusuri ng panganib.\n• Mga notification na ipinadala sa iyo, na nasa phone mo lang.\n\nPara mapigilan ang pang-aabuso, binibilang ng Fundsy sa maikling panahon ang mga paulit-ulit na pagsubok (gaya ng pag-log in). Itinatago lang sa ginulong anyo ang internet address na ginagamit sa pagbilang, at binubura ang bilang kapag tapos na ang panahon.\nHindi namin kinokolekta ang iyong mga contact, eksaktong lokasyon, o mga litrato at iba pang file.';
 
   @override
-  String get privacyUseTitle => 'How we use your information';
+  String get privacyUseTitle => 'Paano namin ginagamit ang iyong impormasyon';
 
   @override
   String get privacyUseBody =>
-      'We use your information to:\n• evaluate Fundsy as a capstone project;\n• show your balances, budgets, goals, reports, calendar and reminders;\n• back up your data and keep it the same on every phone you log in on;\n• run the AI features you choose to use: the chat assistant, receipt scanning and the risk analysis;\n• keep your account safe: verification codes, two-step log-in, access logs, logged-in phones and limits on repeated attempts;\n• email you about your account, such as verification codes. We don\'t send marketing emails.\n\nWe don\'t sell your information, share it for advertising, or use it to build advertising profiles.';
+      'Ginagamit namin ang iyong impormasyon para:\n• suriin ang Fundsy bilang isang capstone project;\n• ipakita ang iyong mga balanse, badyet, layunin, ulat, kalendaryo at paalala;\n• i-backup ang iyong data at panatilihin itong pare-pareho sa bawat phone kung saan ka naka-log in;\n• patakbuhin ang mga AI feature na pinili mong gamitin: ang chat assistant, pag-scan ng resibo at pagsusuri ng panganib;\n• panatilihing ligtas ang iyong account: mga verification code, dalawang hakbang na pag-log in, mga access log, mga naka-log in na phone at limitasyon sa mga paulit-ulit na pagsubok;\n• mag-email sa iyo tungkol sa iyong account, gaya ng mga verification code. Hindi kami nagpapadala ng mga email na pang-marketing.\n\nHindi namin ibinebenta ang iyong impormasyon, ibinabahagi para sa advertising, o ginagamit para gumawa ng mga profile para sa advertising.';
 
   @override
-  String get privacyStorageTitle => 'Where your data is stored';
+  String get privacyStorageTitle => 'Saan itinatago ang iyong data';
 
   @override
   String get privacyStorageBody =>
-      'Fundsy works offline first. Everything you record is saved on your phone first, and the app works without an internet connection.\nWhen you\'re online, your changes are backed up in the background to Fundsy\'s online service, so they\'re safe and your other phones receive them. Fundsy\'s online service and its database are hosted by Render (render.com) in Singapore. Only Fundsy\'s online service can reach the database. This means your data is transferred to and kept in Singapore, outside the Philippines, and protected as this policy describes.\nYour preferences are saved on your phone and backed up the same way. The keys that keep you logged in are kept in your phone\'s secure storage.';
+      'Gumagana ang Fundsy kahit offline. Sine-save muna sa iyong phone ang lahat ng itinatala mo, at gumagana ang app kahit walang koneksyon sa internet.\nKapag online ka, bina-backup ang iyong mga pagbabago sa online service ng Fundsy sa background, para ligtas ang mga ito at matanggap ng iba mo pang phone. Naka-host ang online service ng Fundsy at ang database nito sa Render (render.com) sa Singapore. Ang online service lang ng Fundsy ang nakaka-access sa database. Ibig sabihin, inililipat at itinatago ang iyong data sa Singapore, sa labas ng Pilipinas, at pinoprotektahan ayon sa patakarang ito.\nSine-save sa iyong phone ang iyong mga kagustuhan at bina-backup sa parehong paraan. Nasa secure storage ng iyong phone ang mga susi na nagpapanatili sa iyong naka-log in.';
 
   @override
-  String get privacyAiTitle => 'AI features';
+  String get privacyAiTitle => 'Mga AI feature';
 
   @override
   String get privacyAiBody =>
-      'Fundsy\'s AI features go through Fundsy\'s own online service, which sends requests to DeepSeek, an AI company based in China, where your requests are processed. The app never sends your data to DeepSeek directly. Each feature sends only what it needs:\n• Chat assistant: your conversation (up to the last 20 messages) and a summary of your backed-up data: your name and currency, your accounts with their balances and details (such as credit limits, due dates, loan terms and interest rates), your Money Bag, this month\'s budgets, your goals, your income and spending for the last 3 months, your 30 most recent transactions (date, description, amount, account and category) and your upcoming scheduled transactions. Your email address and your notes are not sent. Changes that aren\'t backed up yet aren\'t included.\n• Receipt scanning: the text read from the receipt on your phone, with the names and types of your open accounts and visible categories, so the AI can suggest which ones to use. The photo is never sent.\n• Risk analysis: the simulation runs on Fundsy\'s own online service, not at DeepSeek. DeepSeek receives only the results (scores, chances and amounts) and the names of the accounts, goals and categories involved, to write the explanations and recommendations. Your name and email address are not sent.\nRequests to DeepSeek carry a random Fundsy user ID, never your email address.\nFundsy doesn\'t store your chat messages or the AI\'s replies: it keeps only how much of your daily chat allowance you\'ve used, for 24 hours. Risk analysis results are kept for 30 days so you can see your latest one. Receipt suggestions are not stored.\nDeepSeek handles these requests under its own terms and privacy policy. As of December 2026, they don\'t give a fixed time for how long requests are kept, and they allow DeepSeek to use requests, after removing what identifies a person, to improve its services. If you don\'t want this, don\'t use the AI features: the rest of Fundsy works without them, and receipts can be typed in by hand.\nAI answers can be wrong. They are suggestions, not financial advice, and Fundsy never changes your transactions or plans from an AI answer: you always confirm first.';
+      'Dumadaan ang mga AI feature ng Fundsy sa sariling online service ng Fundsy, na nagpapadala ng mga kahilingan sa DeepSeek, isang AI company na nakabase sa China, kung saan pinoproseso ang iyong mga kahilingan. Hindi kailanman direktang ipinapadala ng app ang iyong data sa DeepSeek. Ang kailangan lang ng bawat feature ang ipinapadala nito:\n• Chat assistant: ang iyong usapan (hanggang sa huling 20 mensahe) at buod ng iyong naka-backup na data: ang iyong pangalan at salapi, ang iyong mga account kasama ang mga balanse at detalye (gaya ng credit limit, takdang petsa, mga tuntunin ng loan at rate ng interes), ang iyong Money bag, ang mga badyet ngayong buwan, ang iyong mga layunin, ang iyong kita at gastos sa huling 3 buwan, ang iyong 30 pinakabagong transaksyon (petsa, paglalarawan, halaga, account at kategorya) at ang iyong mga paparating na nakaiskedyul na transaksyon. Hindi ipinapadala ang iyong email address at mga tala. Hindi kasama ang mga pagbabagong hindi pa naka-backup.\n• Pag-scan ng resibo: ang tekstong nabasa mula sa resibo sa iyong phone, kasama ang mga pangalan at uri ng iyong mga bukas na account at mga nakikitang kategorya, para maimungkahi ng AI kung alin ang gagamitin. Hindi kailanman ipinapadala ang litrato.\n• Pagsusuri ng panganib: tumatakbo ang simulation sa sariling online service ng Fundsy, hindi sa DeepSeek. Ang mga resulta lang (mga score, tsansa at halaga) at ang mga pangalan ng mga kaugnay na account, layunin at kategorya ang natatanggap ng DeepSeek, para isulat ang mga paliwanag at rekomendasyon. Hindi ipinapadala ang iyong pangalan at email address.\nMay kasamang random na Fundsy user ID ang mga kahilingan sa DeepSeek, hindi kailanman ang iyong email address.\nHindi itinatago ng Fundsy ang iyong mga mensahe sa chat o ang mga sagot ng AI: ang itinatago lang nito ay kung gaano na karami ang nagamit mo sa iyong araw-araw na limit sa chat, sa loob ng 24 na oras. Itinatago nang 30 araw ang mga resulta ng pagsusuri ng panganib para makita mo ang pinakabago. Hindi itinatago ang mga mungkahi mula sa resibo.\nPinangangasiwaan ng DeepSeek ang mga kahilingang ito ayon sa sarili nitong mga tuntunin at patakaran sa privacy. Sa petsang Disyembre 2026, wala silang ibinibigay na tiyak na panahon kung gaano katagal itinatago ang mga kahilingan, at pinapayagan ng mga ito ang DeepSeek na gamitin ang mga kahilingan para pahusayin ang mga serbisyo nito, pagkatapos alisin ang anumang makakatukoy sa isang tao. Kung ayaw mo nito, huwag gamitin ang mga AI feature: gumagana ang ibang bahagi ng Fundsy kahit wala ang mga ito, at puwedeng i-type ang mga resibo.\nPuwedeng magkamali ang mga sagot ng AI. Mga mungkahi ang mga ito, hindi payong pinansyal, at hindi kailanman binabago ng Fundsy ang iyong mga transaksyon o plano batay sa sagot ng AI: ikaw muna ang laging nagkukumpirma.';
 
   @override
-  String get privacyOnDeviceTitle => 'Processing on your device';
+  String get privacyOnDeviceTitle => 'Pagproseso sa iyong device';
 
   @override
   String get privacyOnDeviceBody =>
-      '• Receipt scanning: the text is read from the photo on your phone with Google ML Kit. The photo stays on your phone.\n• Statement import: CSV and PDF files are read on your phone. Only the transactions you confirm are saved (and backed up like any other transaction); the file itself isn\'t sent anywhere.\n• Voice typing (search and chat): your speech is turned into text by your phone\'s speech recognition service (for example, Google\'s on Android), which may process the audio under its own privacy policy. Fundsy receives only the text.\n• Reminders and earned interest are worked out and scheduled on your phone.\n• Fingerprint or face unlock is handled by your phone. Fundsy never receives your fingerprint or face.';
+      '• Pag-scan ng resibo: binabasa ang teksto mula sa litrato sa iyong phone gamit ang Google ML Kit. Nananatili sa iyong phone ang litrato.\n• Pag-import ng statement: binabasa sa iyong phone ang mga CSV at PDF file. Ang mga transaksyong kinumpirma mo lang ang sine-save (at bina-backup gaya ng ibang transaksyon); hindi ipinapadala kahit saan ang mismong file.\n• Voice typing (paghahanap at chat): ginagawang teksto ang iyong pagsasalita ng speech recognition service ng iyong phone (halimbawa, ang sa Google sa Android), na maaaring magproseso ng audio ayon sa sarili nitong patakaran sa privacy. Ang teksto lang ang natatanggap ng Fundsy.\n• Kinukuwenta at iniiskedyul sa iyong phone ang mga paalala at kinitang interes.\n• Ang phone mo ang bahala sa pag-unlock gamit ang fingerprint o mukha. Hindi kailanman natatanggap ng Fundsy ang iyong fingerprint o mukha.';
 
   @override
-  String get privacySharingTitle => 'Sharing your information';
+  String get privacySharingTitle => 'Pagbabahagi ng iyong impormasyon';
 
   @override
   String get privacySharingBody =>
-      'We share your information only:\n• with the service providers that run Fundsy for us: Render (hosting and database), Google (Gmail, which sends your verification codes and so receives your email address) and DeepSeek (the AI features described above). Each receives only what it needs to do this;\n• when the law requires it, such as a valid court order;\n• with your consent.\nWe don\'t sell your information.';
+      'Ibinabahagi lang namin ang iyong impormasyon:\n• sa mga service provider na nagpapatakbo ng Fundsy para sa amin: Render (hosting at database), Google (Gmail, na nagpapadala ng iyong mga verification code kaya natatanggap nito ang iyong email address) at DeepSeek (ang mga AI feature na inilarawan sa itaas). Ang kailangan lang para gawin ito ang natatanggap ng bawat isa;\n• kapag iniaatas ng batas, gaya ng may-bisang utos ng hukuman;\n• kapag may pahintulot mo.\nHindi namin ibinebenta ang iyong impormasyon.';
 
   @override
-  String get privacyRetentionTitle => 'How long we keep your data';
+  String get privacyRetentionTitle =>
+      'Gaano katagal namin itinatago ang iyong data';
 
   @override
   String get privacyRetentionBody =>
-      'We keep all data for as long as necessary during the project evaluation (data gathering). After the project, all data in Fundsy\'s online service will be permanently deleted. The copy on your phone stays until you erase it by logging out, deleting your account or uninstalling Fundsy.\n\nDuring the project, some data is deleted sooner:\n• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept until the project ends or you delete your account, whichever comes first. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results.\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
+      'Itinatago namin ang lahat ng data hangga\'t kinakailangan habang sinusuri ang proyekto (pangangalap ng data). Pagkatapos ng proyekto, permanenteng buburahin ang lahat ng data sa online service ng Fundsy. Mananatili ang kopya sa iyong phone hanggang burahin mo ito sa pamamagitan ng pag-log out, pagbura ng iyong account o pag-uninstall ng Fundsy.\n\nHabang isinasagawa ang proyekto, may data na mas maagang binubura:\n• Sa iyong phone: nananatili ang iyong data hanggang burahin mo ito, mag-log out ka o burahin mo ang iyong account. Kapag nag-log out ka, bina-backup ang anumang hindi pa naka-save na pagbabago, at saka binubura ang data ng Fundsy sa phone na iyon.\n• Ang iyong account at data sa pananalapi sa online backup ng Fundsy: itinatago hanggang matapos ang proyekto o burahin mo ang iyong account, alinman ang mauna. Kapag binura mo ang iyong account, agad na mabubura ang mga ito, kasama ang iyong mga kagustuhan, access log, naka-log in na phone at resulta ng pagsusuri ng panganib.\n• Mga access log: 90 araw.\n• Mga resulta ng pagsusuri ng panganib: 30 araw.\n• Limit sa chat: 24 na oras. Hindi itinatago ang mga mensahe sa chat.\n• Mga verification code: hindi na gumagana pagkalipas ng ilang minuto at binubura pagkatapos ng 1 araw.\n• Mga naka-log in na phone: inaalis kapag nag-log out ka, o 30 araw pagkatapos huling gamitin ang phone.\n• Mga pag-sign up na hindi kailanman na-verify ang email address: binubura pagkatapos ng 7 araw.\n• Mga bilang ng paulit-ulit na pagsubok: binubura kapag tapos na ang kanilang panahon.';
 
   @override
-  String get privacySecurityTitle => 'How we protect your data';
+  String get privacySecurityTitle =>
+      'Paano namin pinoprotektahan ang iyong data';
 
   @override
   String get privacySecurityBody =>
-      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. Render encrypts the stored data.\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
+      '• Dumadaan ang data sa pagitan ng app at ng online service ng Fundsy sa naka-encrypt na koneksyon (HTTPS).\n• Itinatago lang sa ginulong anyo ang mga password, verification code at ang mga susi na nagpapanatili sa iyong naka-log in.\n• May sariling pag-log in ang bawat phone, na natatapos pagkatapos ng 30 araw na hindi ginagamit. Puwede mong i-log out ang anumang phone mula sa Seguridad.\n• Nakahiwalay ang iyong data sa data ng ibang user: ang sa iyo lang ang binabasa at binabago ng Fundsy.\n• Ang online service lang ng Fundsy ang nakaka-access sa database. Ine-encrypt ng Render ang nakaimbak na data.\n• May limitasyon ang mga paulit-ulit na pagsubok (pag-log in, mga code, mga kahilingan sa AI).\n• Pinoprotektahan ng sariling seguridad ng iyong phone ang data na nasa phone mo, kaya gumamit ng screen lock. Puwede mo ring i-on ang dalawang hakbang na pag-log in gamit ang code na ipinapadala sa email, i-lock ang Fundsy gamit ang iyong fingerprint, mukha o PIN ng phone, tingnan ang iyong mga access log, at i-log out ang mga phone na hindi mo kilala.';
 
   @override
-  String get privacyRightsTitle => 'Your rights';
+  String get privacyRightsTitle => 'Ang iyong mga karapatan';
 
   @override
   String get privacyRightsBody =>
-      'Under the Data Privacy Act, you have the right to:\n• be informed about how your data is used (this policy);\n• access your data: everything you\'ve recorded is in the app, and you can ask us for a copy in a common format by writing to noreply.fundsy@gmail.com;\n• correct your data: edit your transactions, accounts and other entries, and your name in Account;\n• object and withdraw your consent: you can stop using the AI features at any time, or delete your account;\n• have your data erased: Delete account in Account erases it from your phone and from Fundsy\'s online backup;\n• file a complaint with the National Privacy Commission (privacy.gov.ph).';
+      'Sa ilalim ng Data Privacy Act, may karapatan kang:\n• malaman kung paano ginagamit ang iyong data (ang patakarang ito);\n• ma-access ang iyong data: nasa app ang lahat ng itinala mo, at puwede kang humingi sa amin ng kopya sa karaniwang format sa pamamagitan ng pagsulat sa noreply.fundsy@gmail.com;\n• itama ang iyong data: i-edit ang iyong mga transaksyon, account at iba pang tala, at ang iyong pangalan sa Account;\n• tumutol at bawiin ang iyong pahintulot: puwede mong itigil ang paggamit ng mga AI feature anumang oras, o burahin ang iyong account;\n• ipabura ang iyong data: binubura ito ng “Burahin ang account” sa Account mula sa iyong phone at sa online backup ng Fundsy;\n• magsampa ng reklamo sa National Privacy Commission (privacy.gov.ph).';
 
   @override
-  String get privacyPermissionsTitle => 'Device permissions';
+  String get privacyPermissionsTitle => 'Mga pahintulot sa device';
 
   @override
   String get privacyPermissionsBody =>
-      'Fundsy asks for a permission only when you use the feature that needs it, and works without it:\n• Camera and photos: to scan receipts.\n• Microphone and speech recognition: for voice typing in search and the chat.\n• Files: only the statement file you choose to import.\n• Notifications: for reminders. You can turn them off in Preferences.\n• Fingerprint or face unlock: for the app lock, if you turn it on in Security.\n• Internet: to back up your data and use the AI features.';
+      'Humihingi lang ng pahintulot ang Fundsy kapag ginamit mo ang feature na nangangailangan nito, at gumagana ito kahit wala ang pahintulot:\n• Camera at mga litrato: para mag-scan ng mga resibo.\n• Mikropono at speech recognition: para sa voice typing sa paghahanap at sa chat.\n• Mga file: ang statement file lang na pinili mong i-import.\n• Mga notification: para sa mga paalala. Puwede mong i-off ang mga ito sa Mga Kagustuhan.\n• Pag-unlock gamit ang fingerprint o mukha: para sa lock ng app, kung i-on mo ito sa Seguridad.\n• Internet: para i-backup ang iyong data at gamitin ang mga AI feature.';
 
   @override
-  String get privacyChildrenTitle => 'Children';
+  String get privacyChildrenTitle => 'Mga bata';
 
   @override
   String get privacyChildrenBody =>
-      'Fundsy is not meant for anyone under 18, and we don\'t knowingly collect their information. If you believe someone under 18 has an account, write to us and we\'ll delete it.';
+      'Hindi para sa sinumang wala pang 18 taong gulang ang Fundsy, at hindi namin sinasadyang kolektahin ang kanilang impormasyon. Kung sa tingin mo ay may account ang isang taong wala pang 18, sumulat sa amin at buburahin namin ito.';
 
   @override
-  String get privacyChangesTitle => 'Changes to this policy';
+  String get privacyChangesTitle => 'Mga pagbabago sa patakarang ito';
 
   @override
   String get privacyChangesBody =>
-      'When we change this policy, we\'ll update the date above and tell you in the app before the changes take effect.';
+      'Kapag binago namin ang patakarang ito, ia-update namin ang petsa sa itaas at sasabihin namin sa iyo sa app bago magkabisa ang mga pagbabago.';
 
   @override
-  String get privacyContactTitle => 'Contact us';
+  String get privacyContactTitle => 'Makipag-ugnayan sa amin';
 
   @override
   String get privacyContactBody =>
-      'For questions about your privacy or to exercise your rights, write to us at noreply.fundsy@gmail.com.';
+      'Para sa mga tanong tungkol sa iyong privacy o para gamitin ang iyong mga karapatan, sumulat sa amin sa noreply.fundsy@gmail.com.';
 
   @override
   String get errorCheckEntries =>
@@ -691,7 +693,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accountTypeAsset => 'Ari-arian';
 
   @override
-  String get accountTypeLiability => 'Liability';
+  String get accountTypeLiability => 'Utang';
 
   @override
   String get accountTypeLoan => 'Loan';
@@ -1503,7 +1505,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get kindCreditCard => 'Credit card';
 
   @override
-  String get kindLiability => 'Liability';
+  String get kindLiability => 'Utang';
 
   @override
   String get kindLoan => 'Loan';
