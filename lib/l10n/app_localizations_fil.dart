@@ -448,7 +448,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get privacyIntroBody =>
-      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore, an independent development team in the Philippines. SquadCore is not a registered business.\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
+      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore, an independent development team in the Philippines. SquadCore is not a registered business. Fundsy is a capstone project, and this policy covers its evaluation, including data gathering.\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
 
   @override
   String get privacyCollectTitle => 'Information we collect';
@@ -462,7 +462,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get privacyUseBody =>
-      'We use your information to:\n• show your balances, budgets, goals, reports, calendar and reminders;\n• back up your data and keep it the same on every phone you log in on;\n• run the AI features you choose to use: the chat assistant, receipt scanning and the risk analysis;\n• keep your account safe: verification codes, two-step log-in, access logs, logged-in phones and limits on repeated attempts;\n• email you about your account, such as verification codes. We don\'t send marketing emails.\n\nWe don\'t sell your information, share it for advertising, or use it to build advertising profiles.';
+      'We use your information to:\n• evaluate Fundsy as a capstone project;\n• show your balances, budgets, goals, reports, calendar and reminders;\n• back up your data and keep it the same on every phone you log in on;\n• run the AI features you choose to use: the chat assistant, receipt scanning and the risk analysis;\n• keep your account safe: verification codes, two-step log-in, access logs, logged-in phones and limits on repeated attempts;\n• email you about your account, such as verification codes. We don\'t send marketing emails.\n\nWe don\'t sell your information, share it for advertising, or use it to build advertising profiles.';
 
   @override
   String get privacyStorageTitle => 'Where your data is stored';
@@ -497,14 +497,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get privacyRetentionBody =>
-      '• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept while your account exists. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results. Copies in Render\'s database backups can remain for up to 7 days after that.\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
+      'We keep all data for as long as necessary during the project evaluation (data gathering). After the project, all data in Fundsy\'s online service will be permanently deleted. The copy on your phone stays until you erase it by logging out, deleting your account or uninstalling Fundsy.\n\nDuring the project, some data is deleted sooner:\n• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept until the project ends or you delete your account, whichever comes first. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results.\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
 
   @override
   String get privacySecurityTitle => 'How we protect your data';
 
   @override
   String get privacySecurityBody =>
-      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. Render encrypts the stored data and its backups.\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
+      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. Render encrypts the stored data.\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
 
   @override
   String get privacyRightsTitle => 'Your rights';
