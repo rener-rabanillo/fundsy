@@ -42,6 +42,10 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
   bool _starting = false;
   bool _busy = false;
 
+  /// Off, flash when taking the photo, or the light kept on. Kept while the
+  /// camera is reopened (after the gallery or the background).
+  FlashMode _flash = FlashMode.off;
+
   @override
   void initState() {
     super.initState();
@@ -95,6 +99,13 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
         await controller.dispose();
         return;
       }
+      if (_flash != FlashMode.off) {
+        try {
+          await controller.setFlashMode(_flash);
+        } on CameraException {
+          _flash = FlashMode.off;
+        }
+      }
       setState(() {
         _controller = controller;
         _problem = null;
@@ -110,6 +121,23 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
       _setProblem(_CameraProblem.unavailable);
     } finally {
       _starting = false;
+    }
+  }
+
+  /// Off → flash when taking the photo → light kept on → off.
+  Future<void> _toggleFlash() async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) return;
+    final next = switch (_flash) {
+      FlashMode.off => FlashMode.always,
+      FlashMode.always => FlashMode.torch,
+      _ => FlashMode.off,
+    };
+    try {
+      await controller.setFlashMode(next);
+      if (mounted) setState(() => _flash = next);
+    } on CameraException {
+      if (mounted) _showError(context.l10n.flashUnavailable);
     }
   }
 
@@ -243,6 +271,27 @@ class _ReceiptCameraScreenState extends ConsumerState<ReceiptCameraScreen> with 
             onPressed: _busy ? null : () => context.pop(),
             icon: const Icon(Symbols.close_rounded, color: foreground),
           ),
+          actions: [
+            if (ready)
+              IconButton(
+                tooltip: switch (_flash) {
+                  FlashMode.always => l10n.flashOn,
+                  FlashMode.torch => l10n.flashTorch,
+                  _ => l10n.flashOff,
+                },
+                onPressed: _busy ? null : _toggleFlash,
+                icon: Icon(
+                  switch (_flash) {
+                    FlashMode.always => Symbols.flash_on_rounded,
+                    FlashMode.torch => Symbols.flashlight_on_rounded,
+                    _ => Symbols.flash_off_rounded,
+                  },
+                  fill: _flash == FlashMode.off ? 0.0 : 1.0,
+                  color: _flash == FlashMode.off ? foreground : context.accent,
+                ),
+              ),
+            const SizedBox(width: 8.0),
+          ],
           title: Text(
             l10n.scanReceipt,
             style: (AppBarTheme.of(context).titleTextStyle ?? context.textStyles.titleMedium!).copyWith(

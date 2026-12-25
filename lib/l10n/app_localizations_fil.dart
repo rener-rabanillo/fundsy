@@ -2643,6 +2643,20 @@ class AppLocalizationsFil extends AppLocalizations {
   String get openGallery => 'Pumili mula sa gallery';
 
   @override
+  String get flashOff =>
+      'Flash: nakapatay. I-tap para mag-flash sa pagkuha ng litrato';
+
+  @override
+  String get flashOn =>
+      'Flash: bubukas sa pagkuha ng litrato. I-tap para panatilihing bukas ang ilaw';
+
+  @override
+  String get flashTorch => 'Flash: laging bukas ang ilaw. I-tap para patayin';
+
+  @override
+  String get flashUnavailable => 'Walang flash ang camera ng teleponong ito.';
+
+  @override
   String get readingReceipt => 'Binabasa ang iyong resibo…';
 
   @override

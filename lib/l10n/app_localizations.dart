@@ -4582,6 +4582,30 @@ abstract class AppLocalizations {
   /// **'Choose from gallery'**
   String get openGallery;
 
+  /// No description provided for @flashOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash: off. Tap to flash when taking the photo'**
+  String get flashOff;
+
+  /// No description provided for @flashOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash: on when taking the photo. Tap to keep the light on'**
+  String get flashOn;
+
+  /// No description provided for @flashTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash: light kept on. Tap to turn it off'**
+  String get flashTorch;
+
+  /// No description provided for @flashUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone’s camera has no flash.'**
+  String get flashUnavailable;
+
   /// No description provided for @readingReceipt.
   ///
   /// In en, this message translates to:

@@ -2638,6 +2638,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openGallery => 'Choose from gallery';
 
   @override
+  String get flashOff => 'Flash: off. Tap to flash when taking the photo';
+
+  @override
+  String get flashOn =>
+      'Flash: on when taking the photo. Tap to keep the light on';
+
+  @override
+  String get flashTorch => 'Flash: light kept on. Tap to turn it off';
+
+  @override
+  String get flashUnavailable => 'This phone’s camera has no flash.';
+
+  @override
   String get readingReceipt => 'Reading your receipt…';
 
   @override
