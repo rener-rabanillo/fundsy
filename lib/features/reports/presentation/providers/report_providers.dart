@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fundsy/core/providers/core_providers.dart';
-import 'package:fundsy/features/accounts/presentation/providers/account_provider.dart';
 import 'package:fundsy/features/categories/presentation/providers/category_providers.dart';
 import 'package:fundsy/features/reports/domain/entities/category_spending.dart';
 import 'package:fundsy/features/reports/domain/entities/income_expense_report.dart';
@@ -18,7 +17,6 @@ final incomeExpenseReportProvider = FutureProvider.autoDispose.family<IncomeExpe
 ) async {
   reloadOnChanges(ref, LocalTables.finance);
   final getReport = GetIncomeExpenseReport(
-    await ref.watch(accountRepositoryProvider.future),
     await ref.watch(transactionRepositoryProvider.future),
     ref.watch(categoryRepositoryProvider),
   );
@@ -33,7 +31,6 @@ final mostSpentCategoriesProvider = FutureProvider.autoDispose.family<MostSpentC
 ) async {
   reloadOnChanges(ref, LocalTables.finance);
   final getRanking = GetMostSpentCategories(
-    await ref.watch(accountRepositoryProvider.future),
     await ref.watch(transactionRepositoryProvider.future),
     ref.watch(categoryRepositoryProvider),
   );

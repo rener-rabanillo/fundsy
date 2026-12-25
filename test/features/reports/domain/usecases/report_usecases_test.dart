@@ -67,7 +67,7 @@ void main() {
   });
 
   group('GetIncomeExpenseReport', () {
-    GetIncomeExpenseReport build() => GetIncomeExpenseReport(accounts, transactions, categories);
+    GetIncomeExpenseReport build() => GetIncomeExpenseReport(transactions, categories);
 
     test('a month is summed per Sunday-to-Saturday week', () async {
       add(salaryId, EntrySide.credit, 5000000, DateTime(2026, 12, 1));
@@ -75,18 +75,20 @@ void main() {
       add(foodId, EntrySide.debit, 20000, DateTime(2026, 12, 6), accountId: bankId);
       add(foodId, EntrySide.credit, 5000, DateTime(2026, 12, 7)); // refund
       add(salaryId, EntrySide.credit, 100000, DateTime(2026, 12, 31, 18));
-      // Ignored: off-budget accounts (credit cards included) and other months.
-      add(foodId, EntrySide.debit, 99900, DateTime(2026, 12, 8), accountId: savingsAssetId);
-      add(foodId, EntrySide.debit, 99900, DateTime(2026, 12, 9), accountId: cardId);
+      // Off-budget accounts count too (user, 2026-12-19).
+      add(foodId, EntrySide.debit, 40000, DateTime(2026, 12, 8), accountId: savingsAssetId);
+      add(foodId, EntrySide.debit, 60000, DateTime(2026, 12, 9), accountId: cardId);
+      add(salaryId, EntrySide.credit, 7000, DateTime(2026, 12, 10), accountId: savingsAssetId);
+      // Ignored: other months.
       add(foodId, EntrySide.debit, 99900, DateTime(2026, 11, 30, 23, 59));
       add(foodId, EntrySide.debit, 99900, DateTime(2027, 1, 1));
 
       final report = await build()(ReportPeriod.month, day: today, currency: currency);
 
-      expect(report.buckets.map((bucket) => bucket.received), [php(5000000), php(0), php(0), php(0), php(100000)]);
-      expect(report.buckets.map((bucket) => bucket.spent), [php(30000), php(15000), php(0), php(0), php(0)]);
-      expect(report.totalReceived, php(5100000));
-      expect(report.totalSpent, php(45000));
+      expect(report.buckets.map((bucket) => bucket.received), [php(5000000), php(7000), php(0), php(0), php(100000)]);
+      expect(report.buckets.map((bucket) => bucket.spent), [php(30000), php(115000), php(0), php(0), php(0)]);
+      expect(report.totalReceived, php(5107000));
+      expect(report.totalSpent, php(145000));
       expect(report.isEmpty, isFalse);
     });
 
@@ -122,25 +124,25 @@ void main() {
   });
 
   group('GetMostSpentCategories', () {
-    GetMostSpentCategories build() => GetMostSpentCategories(accounts, transactions, categories);
+    GetMostSpentCategories build() => GetMostSpentCategories(transactions, categories);
 
     test('ranks expense categories by net spending with their shares', () async {
       add(foodId, EntrySide.debit, 60000, DateTime(2026, 12, 2));
       add(foodId, EntrySide.credit, 10000, DateTime(2026, 12, 3)); // refund
       add(transportId, EntrySide.debit, 30000, DateTime(2026, 12, 4), accountId: bankId);
-      add(transportId, EntrySide.debit, 99900, DateTime(2026, 12, 5), accountId: cardId); // credit: off-budget
+      add(transportId, EntrySide.debit, 100000, DateTime(2026, 12, 5), accountId: cardId); // off-budget counts
       add(billsId, EntrySide.debit, 20000, DateTime(2026, 12, 9)); // hidden still counts
       add(salaryId, EntrySide.credit, 900000, DateTime(2026, 12, 1)); // income ignored
 
       final ranking = await build()(ReportPeriod.month, day: today, currency: currency);
 
-      expect(ranking.categories.map((category) => category.name), ['Food', 'Transport', 'Bills']);
-      expect(ranking.categories.map((category) => category.spent), [php(50000), php(30000), php(20000)]);
-      expect(ranking.totalSpent, php(100000));
+      expect(ranking.categories.map((category) => category.name), ['Transport', 'Food', 'Bills']);
+      expect(ranking.categories.map((category) => category.spent), [php(130000), php(50000), php(20000)]);
+      expect(ranking.totalSpent, php(200000));
       expect(ranking.categories.map((category) => category.share), [
-        Fixed.parse('0.5'),
-        Fixed.parse('0.3'),
-        Fixed.parse('0.2'),
+        Fixed.parse('0.65'),
+        Fixed.parse('0.25'),
+        Fixed.parse('0.1'),
       ]);
     });
 
