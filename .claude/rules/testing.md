@@ -13,7 +13,7 @@ paths:
   - Financial calculations (interest, amortization, budgets, goals): table-driven tests with hand-verified expected values in minor units.
 - Widget tests are optional. When written, wrap the widget in `ProviderScope` with overridden providers instead of real databases.
 - Prefer hand-written fakes that implement the domain repository interfaces. Shared fakes and fixtures live in `test/helpers/` (`fakes.dart`, `fixtures.dart`). `fakes.dart` has `FakeAccountRepository`, `FakeCategoryRepository` and `FakeTransactionRepository` (applies `accountId`/`from`/`to` filters like the real one; transfers are read-only: add a `Transfer` to `transfers` and its two legs to `transactions`; transfer writes throw `UnimplementedError`). Ask before adding a mocking package (`mocktail`).
-- For date-bounded logic, test the boundaries: the first instant of the period is included, the first instant of the next period is excluded (see `get_home_summary_test.dart`).
+- For date-bounded logic, test the boundaries: the first instant of the period is included, the first instant of the next period is excluded (see `report_usecases_test.dart`).
 - Never compare money as `double`. Compare `Money` values built with the `php(minorUnits)` fixture helper (PHP, the CurrencySettings default).
-- Run `flutter test test/core test/features` (the root `widget_test.dart` is a stale template).
+- Run `flutter test test/core test/features`.
 - Run `flutter test` (or the specific file) and report the real pass/fail output before saying work is done.

@@ -1,6 +1,7 @@
 ---
 paths:
-  - "lib/features/insights/**"
+  - "lib/features/chat/**"
+  - "lib/features/risk_analysis/**"
   - "lib/core/constants/api_constants.dart"
   - "lib/**/remote/**"
   - "lib/**/*remote*"
@@ -16,4 +17,3 @@ paths:
 - **Offline-first.** Local SQLite stays the source of truth. Writes go local first and enqueue a `sync_outbox` row (`operation_type`, `entity_type`, `payload`, `base_version`). Conflicts use the `version` columns and are settled by newest edit wins (`SyncStore`). Changes to the sync protocol need the user's approval.
 - **Privacy.** Financial data is sensitive. Send the backend only the fields an AI feature needs, and never log amounts, account names or tokens in release builds (`debugPrint` only behind `kDebugMode`).
 - AI output is advisory. Never auto-create, edit or delete transactions, budgets or goals from an AI response without explicit user confirmation in the UI.
-- The current Insights chat (`insights_chat_tab.dart`) and forecasting charts use mocked responses and are part of the legacy prototype.

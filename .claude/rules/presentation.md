@@ -7,10 +7,9 @@ paths:
 
 # Presentation layer rules
 
-## Legacy vs new
+## App shell and protected files
 
-- Most existing pages and widgets, and everything in `lib/app/navigation/**`, are a **mock-data prototype**. Use them as visual references for layout and copy. **Don't extend or refactor them.** Build replacements fresh, following the rules below.
-- The live app shell is `core/layouts/main_app_layout.dart` driven by `app/routes/app_router.dart`. `MainAppNavigator` is dead code.
+- The live app shell is `core/layouts/main_app_layout.dart` driven by `app/routes/app_router.dart`.
 - **`lib/app/themes/**` and `core/layouts/main_app_layout.dart` are read-only.** Don't edit or reformat them (exceptions: 2026-12-10, the amount colors in `AppColors` and the `AmountColors` extension in `app_themes.dart`; 2026-12-11, the app bar title weight (w700), the navigation bar and FAB colors in `AppComponents`, and the light-blue brand palette in `AppColors`: `primary` #5DBFF8, `onPrimary`, `primaryDark`, `primaryLight`, hover/focus shades, and the Net Worth card's `netWorthGradientCenter`/`netWorthGradientEdge`). Approved exceptions (2026-12-11): the layout's `drawer` param and its localized titles/FAB tooltip. Approved exceptions (2026-12-10): per-tab app bar actions go through `MainAppLayout.actionsFor` (set in `app_router.dart`), and the layout owns the shared FAB and the navigation bar label overflow (see Shell, FAB and navigation).
 
 ## Routing (`go_router`)
