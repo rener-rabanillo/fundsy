@@ -104,9 +104,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log out and log in again to set up your account.';
 
   @override
-  String get profileManage => 'Manage';
-
-  @override
   String get deleteAccount => 'Delete account';
 
   @override
@@ -220,9 +217,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preferencesAppearance => 'Appearance';
-
-  @override
-  String get preferencesTheme => 'Theme';
 
   @override
   String get themeSystem => 'System';
@@ -460,14 +454,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get privacyToBeConfirmed => 'To be confirmed';
-
-  @override
   String get privacyIntroTitle => 'About this policy';
 
   @override
   String get privacyIntroBody =>
-      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore [To be confirmed: registered business name and address].\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
+      'This Privacy Policy explains what information Fundsy collects, where it is kept, how it is used (including by Fundsy\'s AI features) and the choices you have. Fundsy is developed by SquadCore, an independent development team in the Philippines. SquadCore is not a registered business.\nWe handle your personal information in line with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines and its implementing rules.';
 
   @override
   String get privacyCollectTitle => 'Information we collect';
@@ -488,14 +479,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyStorageBody =>
-      'Fundsy works offline first. Everything you record is saved on your phone first, and the app works without an internet connection.\nWhen you\'re online, your changes are backed up in the background to Fundsy\'s online service, so they\'re safe and your other phones receive them. Fundsy\'s online service and its database are hosted by Render (render.com) in [To be confirmed: Render region, e.g. Singapore or Oregon, USA]. Only Fundsy\'s online service can reach the database. If it is hosted outside the Philippines, your data is transferred there and protected as this policy describes.\nYour preferences are saved on your phone and backed up the same way. The keys that keep you logged in are kept in your phone\'s secure storage.';
+      'Fundsy works offline first. Everything you record is saved on your phone first, and the app works without an internet connection.\nWhen you\'re online, your changes are backed up in the background to Fundsy\'s online service, so they\'re safe and your other phones receive them. Fundsy\'s online service and its database are hosted by Render (render.com) in Singapore. Only Fundsy\'s online service can reach the database. This means your data is transferred to and kept in Singapore, outside the Philippines, and protected as this policy describes.\nYour preferences are saved on your phone and backed up the same way. The keys that keep you logged in are kept in your phone\'s secure storage.';
 
   @override
   String get privacyAiTitle => 'AI features';
 
   @override
   String get privacyAiBody =>
-      'Fundsy\'s AI features go through Fundsy\'s own online service, which sends requests to DeepSeek, an AI company based in China, where your requests are processed. The app never sends your data to DeepSeek directly. Each feature sends only what it needs:\n• Chat assistant: your conversation (up to the last 20 messages) and a summary of your backed-up data: your name and currency, your accounts with their balances, your Money Bag, this month\'s budgets, your goals, your income and spending for the last 3 months, your 30 most recent transactions (date, description, amount, account and category) and your upcoming scheduled transactions. Your email address and your notes are not sent. Changes that aren\'t backed up yet aren\'t included.\n• Receipt scanning: the text read from the receipt on your phone, with the names and types of your open accounts and visible categories, so the AI can suggest which ones to use. The photo is never sent.\n• Risk analysis: the simulation runs on Fundsy\'s own online service, not at DeepSeek. DeepSeek receives only the results (scores, chances and amounts) and the names of the accounts, goals and categories involved, to write the explanations and recommendations. Your name and email address are not sent.\nRequests to DeepSeek carry a random Fundsy user ID, never your email address.\nFundsy doesn\'t store your chat messages or the AI\'s replies: it keeps only how much of your daily chat allowance you\'ve used, for 24 hours. Risk analysis results are kept for 30 days so you can see your latest one. Receipt suggestions are not stored.\n[To be confirmed: how long DeepSeek keeps API requests and whether it may use them to improve its models, from DeepSeek\'s current terms]\nAI answers can be wrong. They are suggestions, not financial advice, and Fundsy never changes your transactions or plans from an AI answer: you always confirm first.';
+      'Fundsy\'s AI features go through Fundsy\'s own online service, which sends requests to DeepSeek, an AI company based in China, where your requests are processed. The app never sends your data to DeepSeek directly. Each feature sends only what it needs:\n• Chat assistant: your conversation (up to the last 20 messages) and a summary of your backed-up data: your name and currency, your accounts with their balances, your Money Bag, this month\'s budgets, your goals, your income and spending for the last 3 months, your 30 most recent transactions (date, description, amount, account and category) and your upcoming scheduled transactions. Your email address and your notes are not sent. Changes that aren\'t backed up yet aren\'t included.\n• Receipt scanning: the text read from the receipt on your phone, with the names and types of your open accounts and visible categories, so the AI can suggest which ones to use. The photo is never sent.\n• Risk analysis: the simulation runs on Fundsy\'s own online service, not at DeepSeek. DeepSeek receives only the results (scores, chances and amounts) and the names of the accounts, goals and categories involved, to write the explanations and recommendations. Your name and email address are not sent.\nRequests to DeepSeek carry a random Fundsy user ID, never your email address.\nFundsy doesn\'t store your chat messages or the AI\'s replies: it keeps only how much of your daily chat allowance you\'ve used, for 24 hours. Risk analysis results are kept for 30 days so you can see your latest one. Receipt suggestions are not stored.\nDeepSeek handles these requests under its own terms and privacy policy. As of December 2026, they don\'t give a fixed time for how long requests are kept, and they allow DeepSeek to use requests, after removing what identifies a person, to improve its services. If you don\'t want this, don\'t use the AI features: the rest of Fundsy works without them, and receipts can be typed in by hand.\nAI answers can be wrong. They are suggestions, not financial advice, and Fundsy never changes your transactions or plans from an AI answer: you always confirm first.';
 
   @override
   String get privacyOnDeviceTitle => 'Processing on your device';
@@ -509,28 +500,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySharingBody =>
-      'We share your information only:\n• with the service providers that run Fundsy for us: Render (hosting and database), [To be confirmed: email service name] (sending verification codes) and DeepSeek (the AI features described above). Each receives only what it needs to do this;\n• when the law requires it, such as a valid court order;\n• with your consent.\nWe don\'t sell your information.';
+      'We share your information only:\n• with the service providers that run Fundsy for us: Render (hosting and database), Google (Gmail, which sends your verification codes and so receives your email address) and DeepSeek (the AI features described above). Each receives only what it needs to do this;\n• when the law requires it, such as a valid court order;\n• with your consent.\nWe don\'t sell your information.';
 
   @override
   String get privacyRetentionTitle => 'How long we keep your data';
 
   @override
   String get privacyRetentionBody =>
-      '• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept while your account exists. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results. [To be confirmed: how long the hosting provider\'s database backups keep copies after that]\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
+      '• On your phone: your data stays until you delete it, log out or delete your account. Logging out backs up any unsaved changes, then erases Fundsy\'s data from that phone.\n• Your account and financial data in Fundsy\'s online backup: kept while your account exists. Deleting your account erases them right away, with your preferences, access logs, logged-in phones and risk analysis results. Copies in Render\'s database backups can remain for up to 7 days after that.\n• Access logs: 90 days.\n• Risk analysis results: 30 days.\n• Chat allowance: 24 hours. Chat messages aren\'t stored.\n• Verification codes: they stop working within minutes and are deleted after 1 day.\n• Logged-in phones: removed when you log out, or 30 days after the phone was last used.\n• Sign-ups whose email address is never verified: deleted after 7 days.\n• Counts of repeated attempts: deleted when their time is up.';
 
   @override
   String get privacySecurityTitle => 'How we protect your data';
 
   @override
   String get privacySecurityBody =>
-      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. [To be confirmed: whether the hosting provider encrypts stored data]\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
+      '• Data travels between the app and Fundsy\'s online service over an encrypted connection (HTTPS).\n• Passwords, verification codes and the keys that keep you logged in are kept only in scrambled form.\n• Each phone has its own log-in, which ends after 30 days without use. You can log out any phone from Security.\n• Your data is kept apart from other users\' data: Fundsy only ever reads and changes your own.\n• Only Fundsy\'s online service can reach the database. Render encrypts the stored data and its backups.\n• Repeated attempts (log-ins, codes, AI requests) are limited.\n• Data on your phone is protected by your phone\'s own security, so use a screen lock. You can also turn on two-step log-in with an emailed code, lock Fundsy with your fingerprint, face or phone PIN, review your access logs, and log out phones you don\'t recognize.';
 
   @override
   String get privacyRightsTitle => 'Your rights';
 
   @override
   String get privacyRightsBody =>
-      'Under the Data Privacy Act, you have the right to:\n• be informed about how your data is used (this policy);\n• access your data: everything you\'ve recorded is in the app, and you can ask us for a copy in a common format [To be confirmed: how to request it];\n• correct your data: edit your transactions, accounts and other entries, and your name in Account;\n• object and withdraw your consent: you can stop using the AI features at any time, or delete your account;\n• have your data erased: Delete account in Account erases it from your phone and from Fundsy\'s online backup;\n• file a complaint with the National Privacy Commission (privacy.gov.ph).';
+      'Under the Data Privacy Act, you have the right to:\n• be informed about how your data is used (this policy);\n• access your data: everything you\'ve recorded is in the app, and you can ask us for a copy in a common format by writing to noreply.fundsy@gmail.com;\n• correct your data: edit your transactions, accounts and other entries, and your name in Account;\n• object and withdraw your consent: you can stop using the AI features at any time, or delete your account;\n• have your data erased: Delete account in Account erases it from your phone and from Fundsy\'s online backup;\n• file a complaint with the National Privacy Commission (privacy.gov.ph).';
 
   @override
   String get privacyPermissionsTitle => 'Device permissions';
@@ -544,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyChildrenBody =>
-      'Fundsy is not meant for children under [To be confirmed: minimum age], and we don\'t knowingly collect their information.';
+      'Fundsy is not meant for anyone under 18, and we don\'t knowingly collect their information. If you believe someone under 18 has an account, write to us and we\'ll delete it.';
 
   @override
   String get privacyChangesTitle => 'Changes to this policy';
@@ -558,7 +549,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyContactBody =>
-      'For questions about your privacy or to exercise your rights, contact our Data Protection Officer at [To be confirmed: email address].';
+      'For questions about your privacy or to exercise your rights, write to us at noreply.fundsy@gmail.com.';
 
   @override
   String get errorCheckEntries =>
@@ -1054,12 +1045,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonAdd => 'Add';
 
   @override
-  String get commonNext => 'Next';
-
-  @override
-  String get commonBack => 'Back';
-
-  @override
   String get commonName => 'Name';
 
   @override
@@ -1091,9 +1076,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationChooseDay => 'Choose a day.';
-
-  @override
-  String get rateHint => 'e.g. 2.5';
 
   @override
   String get semiMonthlyFirstAndFifteenth => '1st and 15th day of the month';
@@ -1253,29 +1235,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interestStartRequired => 'Pick the date interest starts.';
-
-  @override
-  String get categoriesLoadFailed => 'Couldn’t load your categories.';
-
-  @override
-  String get interestCategory => 'Interest category';
-
-  @override
-  String get interestCategoryNeedsIncome =>
-      'Earned interest is recorded as income. Add an income category first.';
-
-  @override
-  String get addIncomeCategory => 'Add income category';
-
-  @override
-  String get interestCategoryMissing =>
-      'Add an income category for earned interest.';
-
-  @override
-  String get interestCategoryHint => 'Income category for interest';
-
-  @override
-  String get chooseIncomeCategory => 'Choose an income category.';
 
   @override
   String get creditLimit => 'Credit limit';
@@ -2047,11 +2006,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String estimatedSuffix(String label) {
-    return '$label · Estimated';
-  }
-
-  @override
   String get transaction => 'Transaction';
 
   @override
@@ -2123,7 +2077,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hideCategoryBody =>
-      'It will disappear from Budgets, but its transactions are kept. To bring it back, tap the eye icon on the Categories page.';
+      'It will no longer appear when you choose a category, but its transactions and budget are kept. To bring it back, tap the eye icon on the Categories page.';
 
   @override
   String get hide => 'Hide';
@@ -2475,9 +2429,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cannotDeleteCategory => 'Can’t delete category';
-
-  @override
-  String get select => 'Select';
 
   @override
   String get chooseIcon => 'Choose icon';
